@@ -42,7 +42,7 @@ Questions, feature requests and ideas for new tools are welcome in [issues](http
 ## More Mac tools by the same developer
 
 - [Shotbox](https://github.com/depthsky2016/shotbox): a screenshot tool that reads the text in every capture on-device, so you can find it later by any word. Free and open source.
-- [Filewise](https://filewise.gatheon.com/en/): a file manager that reads file contents and suggests readable names. Free.
+- [Filewise](https://github.com/depthsky2016/filewise): a file manager that reads file contents and suggests readable names. Free and open source.
 
 ## License
 

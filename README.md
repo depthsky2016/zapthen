@@ -76,7 +76,7 @@ packs/<id>/
 ## 同一个开发者的其他 Mac 工具
 
 - [Shotbox](https://github.com/depthsky2016/shotbox)：截图后在本机识别图里的字，记得一个词就能搜回原图。免费，开源。
-- [Filewise](https://filewise.gatheon.com)：会读文件内容的文件管理器，把「下载 (3).pdf」改成看得懂的名字。免费。
+- [Filewise](https://github.com/depthsky2016/filewise)：会读文件内容的文件管理器，把「下载 (3).pdf」改成看得懂的名字。免费，开源。
 
 ## 许可
 
