@@ -1,0 +1,224 @@
+{
+  "id": "meeting-cost",
+  "version": "1.0.0",
+  "api": 1,
+  "minApp": "0.53.1",
+  "title": {
+    "zh-Hans": "会议成本",
+    "zh-Hant": "會議成本",
+    "en": "Meeting Cost",
+    "ja": "会議コスト",
+    "ko": "회의 비용",
+    "de": "Meetingkosten",
+    "fr": "Coût d’une réunion",
+    "es": "Coste de reuniones"
+  },
+  "subtitle": {
+    "zh-Hans": "这场会烧掉了多少钱",
+    "zh-Hant": "這場會燒掉了多少錢",
+    "en": "What this meeting has burned",
+    "ja": "この会議でいくら使った？",
+    "ko": "이 회의로 얼마가 사라졌을까",
+    "de": "Was dieses Meeting gerade kostet",
+    "fr": "Ce que cette réunion a déjà coûté",
+    "es": "Cuánto ha costado esta reunión"
+  },
+  "aliases": [
+    {
+      "zh-Hans": "这场会多少钱",
+      "zh-Hant": "這場會多少錢",
+      "en": "meeting cost",
+      "ja": "会議のコスト",
+      "ko": "회의 비용",
+      "de": "Meeting kosten",
+      "fr": "coût de réunion",
+      "es": "coste de reunión"
+    },
+    {
+      "zh-Hans": "开会多少钱",
+      "zh-Hant": "開會多少錢",
+      "en": "price of a meeting",
+      "ja": "会議の値段",
+      "ko": "회의 값",
+      "de": "Preis eines Meetings",
+      "fr": "prix d’une réunion",
+      "es": "precio de una reunión"
+    },
+    {
+      "zh-Hans": "会议烧钱",
+      "zh-Hant": "會議燒錢",
+      "en": "meeting burn",
+      "ja": "会議の浪費",
+      "ko": "회의 낭비",
+      "de": "Meeting-Verbrauch",
+      "fr": "réunion qui coûte",
+      "es": "reunión cara"
+    }
+  ],
+  "icon": {
+    "path": "M8 28 H56 M14 28 V50 M50 28 V50 M20 18 H44 V28 M32 36 C36 36 36 42 32 42 C28 42 28 36 32 36 Z",
+    "tint": "quotes"
+  },
+  "category": "work",
+  "triggers": {
+    "keyword": [
+      "这场会多少钱",
+      "這場會多少錢",
+      "会议成本",
+      "會議成本",
+      "开会多少钱",
+      "開會多少錢",
+      "meeting cost"
+    ],
+    "prefix": [
+      "会议成本",
+      "會議成本",
+      "meeting cost"
+    ],
+    "pinyin": [
+      "会议成本",
+      "这场会多少钱"
+    ]
+  },
+  "surfaces": [
+    "row",
+    "form",
+    "share"
+  ],
+  "capabilities": [
+    "workProfile",
+    "meetings",
+    "store"
+  ],
+  "refresh": 5,
+  "defaultOn": false,
+  "settings": [
+    {
+      "id": "monthly",
+      "kind": "number",
+      "label": {
+        "zh-Hans": "人均月薪（不填 = 用你自己的）",
+        "zh-Hant": "人均月薪（不填 = 用你自己的）",
+        "en": "Average monthly pay per person (empty = yours)",
+        "ja": "1人あたりの月給（空欄 = あなたの月給）",
+        "ko": "1인당 월급 (비우면 내 월급)",
+        "de": "Durchschnittliches Monatsgehalt (leer = deins)",
+        "fr": "Salaire mensuel moyen par personne (vide = le vôtre)",
+        "es": "Sueldo mensual medio por persona (vacío = el tuyo)"
+      },
+      "placeholder": {
+        "zh-Hans": "只在这台 Mac 上",
+        "zh-Hant": "只在這台 Mac 上",
+        "en": "Stays on this Mac",
+        "ja": "この Mac の中だけ",
+        "ko": "이 Mac에만 저장",
+        "de": "Bleibt auf diesem Mac",
+        "fr": "Reste sur ce Mac",
+        "es": "Se queda en este Mac"
+      }
+    },
+    {
+      "id": "showAmountsInShare",
+      "kind": "choice",
+      "default": "no",
+      "label": {
+        "zh-Hans": "分享图显示金额",
+        "zh-Hant": "分享圖顯示金額",
+        "en": "Show amounts in the share image",
+        "ja": "シェア画像に金額を表示",
+        "ko": "공유 이미지에 금액 표시",
+        "de": "Beträge im Bild zeigen",
+        "fr": "Afficher les montants sur l’image",
+        "es": "Mostrar importes en la imagen"
+      },
+      "choices": [
+        {
+          "value": "no",
+          "label": {
+            "zh-Hans": "不显示（打码，只露换算）",
+            "zh-Hant": "不顯示（打碼，只露換算）",
+            "en": "Hide (masked, only the fun comparison shows)",
+            "ja": "表示しない（伏せ字・換算だけ表示）",
+            "ko": "표시 안 함 (가림, 환산만 표시)",
+            "de": "Nicht zeigen (maskiert, nur der Vergleich)",
+            "fr": "Masquer (seule la comparaison apparaît)",
+            "es": "Ocultar (solo se ve la comparación)"
+          }
+        },
+        {
+          "value": "yes",
+          "label": {
+            "zh-Hans": "显示",
+            "zh-Hant": "顯示",
+            "en": "Show",
+            "ja": "表示する",
+            "ko": "표시",
+            "de": "Zeigen",
+            "fr": "Afficher",
+            "es": "Mostrar"
+          }
+        }
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "id": "people",
+      "kind": "number",
+      "label": {
+        "zh-Hans": "参会人数",
+        "zh-Hant": "參會人數",
+        "en": "Attendees",
+        "ja": "参加人数",
+        "ko": "참석 인원",
+        "de": "Teilnehmer",
+        "fr": "Participants",
+        "es": "Asistentes"
+      },
+      "suffix": {
+        "zh-Hans": "人",
+        "zh-Hant": "人",
+        "en": "people",
+        "ja": "人",
+        "ko": "명",
+        "de": "Pers.",
+        "fr": "pers.",
+        "es": "pers."
+      },
+      "placeholder": {
+        "zh-Hans": "没有日历权限时手填",
+        "zh-Hant": "沒有日曆權限時手填",
+        "en": "Fill in without calendar access",
+        "ja": "カレンダー権限がないときに入力",
+        "ko": "캘린더 권한이 없을 때 직접 입력",
+        "de": "Ohne Kalenderzugriff eintragen",
+        "fr": "À saisir sans accès au calendrier",
+        "es": "Rellénalo sin acceso al calendario"
+      }
+    },
+    {
+      "id": "minutes",
+      "kind": "number",
+      "label": {
+        "zh-Hans": "时长",
+        "zh-Hant": "時長",
+        "en": "Length",
+        "ja": "時間",
+        "ko": "시간",
+        "de": "Dauer",
+        "fr": "Durée",
+        "es": "Duración"
+      },
+      "suffix": {
+        "zh-Hans": "分钟",
+        "zh-Hant": "分鐘",
+        "en": "min",
+        "ja": "分",
+        "ko": "분",
+        "de": "Min.",
+        "fr": "min",
+        "es": "min"
+      }
+    }
+  ]
+}

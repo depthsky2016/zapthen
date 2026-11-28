@@ -1,0 +1,173 @@
+{
+  "id": "earn-back",
+  "version": "1.0.0",
+  "api": 1,
+  "minApp": "0.53.1",
+  "title": {
+    "zh-Hans": "赚回来换算",
+    "zh-Hant": "賺回來換算",
+    "en": "Earn-Back",
+    "ja": "何日働けば買える？",
+    "ko": "며칠 일하면 살까",
+    "de": "Wie lange arbeiten?",
+    "fr": "Combien de jours de travail ?",
+    "es": "¿Cuánto trabajo cuesta?"
+  },
+  "subtitle": {
+    "zh-Hans": "买点东西，要上几天班？",
+    "zh-Hant": "買點東西，要上幾天班？",
+    "en": "How many workdays does it cost?",
+    "ja": "それ、何日分の勤務？",
+    "ko": "그거 며칠 치 근무일까요?",
+    "de": "Wie viele Arbeitstage kostet das?",
+    "fr": "Ça vaut combien de jours de travail ?",
+    "es": "¿Cuántos días de trabajo cuesta?"
+  },
+  "aliases": [
+    {
+      "zh-Hans": "多久赚回",
+      "zh-Hant": "多久賺回",
+      "en": "earn back",
+      "ja": "何日分",
+      "ko": "며칠 치",
+      "de": "Arbeitstage",
+      "fr": "jours de travail",
+      "es": "días de trabajo"
+    },
+    {
+      "zh-Hans": "要上几天班",
+      "zh-Hant": "要上幾天班",
+      "en": "workdays",
+      "ja": "勤務日数",
+      "ko": "근무일",
+      "de": "Arbeitszeit",
+      "fr": "temps de travail",
+      "es": "tiempo de trabajo"
+    },
+    {
+      "zh-Hans": "手机要上几天班",
+      "zh-Hant": "手機要上幾天班",
+      "en": "price in workdays",
+      "ja": "価格を勤務日数で",
+      "ko": "가격을 근무일로",
+      "de": "Preis in Arbeitstagen",
+      "fr": "prix en jours de travail",
+      "es": "precio en días de trabajo"
+    }
+  ],
+  "icon": {
+    "path": "M10 32 L32 10 H54 V32 L32 54 Z M44 20 C46 20 46 22 44 22 C42 22 42 20 44 20 Z M26 34 L32 28 L38 34 M32 28 V42",
+    "tint": "quotes"
+  },
+  "category": "work",
+  "triggers": {
+    "keyword": [
+      "赚回来",
+      "賺回來",
+      "要上几天班",
+      "要上多久班",
+      "要上幾天班",
+      "earn back"
+    ],
+    "prefix": [
+      "买",
+      "買",
+      "多久赚回",
+      "多久賺回",
+      "赚回",
+      "賺回",
+      "iphone",
+      "手机",
+      "手機",
+      "新手机",
+      "buy",
+      "afford"
+    ],
+    "pinyin": [
+      "赚回来",
+      "要上几天班"
+    ]
+  },
+  "surfaces": [
+    "row",
+    "form",
+    "share"
+  ],
+  "capabilities": [
+    "workProfile",
+    "calendar",
+    "store"
+  ],
+  "defaultOn": false,
+  "settings": [
+    {
+      "id": "showAmountsInShare",
+      "kind": "choice",
+      "default": "no",
+      "label": {
+        "zh-Hans": "分享图显示金额",
+        "zh-Hant": "分享圖顯示金額",
+        "en": "Show amounts in the share image",
+        "ja": "シェア画像に金額を表示",
+        "ko": "공유 이미지에 금액 표시",
+        "de": "Beträge im Bild zeigen",
+        "fr": "Afficher les montants sur l’image",
+        "es": "Mostrar importes en la imagen"
+      },
+      "choices": [
+        {
+          "value": "no",
+          "label": {
+            "zh-Hans": "不显示（打码，只露换算）",
+            "zh-Hant": "不顯示（打碼，只露換算）",
+            "en": "Hide (masked, only the fun comparison shows)",
+            "ja": "表示しない（伏せ字・換算だけ表示）",
+            "ko": "표시 안 함 (가림, 환산만 표시)",
+            "de": "Nicht zeigen (maskiert, nur der Vergleich)",
+            "fr": "Masquer (seule la comparaison apparaît)",
+            "es": "Ocultar (solo se ve la comparación)"
+          }
+        },
+        {
+          "value": "yes",
+          "label": {
+            "zh-Hans": "显示",
+            "zh-Hant": "顯示",
+            "en": "Show",
+            "ja": "表示する",
+            "ko": "표시",
+            "de": "Zeigen",
+            "fr": "Afficher",
+            "es": "Mostrar"
+          }
+        }
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "id": "price",
+      "kind": "number",
+      "label": {
+        "zh-Hans": "价格",
+        "zh-Hant": "價格",
+        "en": "Price",
+        "ja": "価格",
+        "ko": "가격",
+        "de": "Preis",
+        "fr": "Prix",
+        "es": "Precio"
+      },
+      "placeholder": {
+        "zh-Hans": "比如 3999",
+        "zh-Hant": "比如 3999",
+        "en": "e.g. 3999",
+        "ja": "例：3999",
+        "ko": "예: 3999",
+        "de": "z. B. 3999",
+        "fr": "p. ex. 3999",
+        "es": "p. ej. 3999"
+      }
+    }
+  ]
+}

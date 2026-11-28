@@ -1,0 +1,1408 @@
+{
+ "_说明": "由 scripts/gen_salary_tests.py 独立复算生成，勿手改。expect 的键是点分路径（blocks.0.text），值可以是 {approx,tol}；键 \"\" 表示整个返回值，null 表示返回 null",
+ "cases": [
+  {
+   "name": "工作日上午 10:00",
+   "fn": "render",
+   "now": "2026-11-03T10:00:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "expect": {
+    "blocks.0.type": "hero",
+    "blocks.0.text": "¥86.2069",
+    "blocks.0.caption": "今天已赚",
+    "blocks.0.sensitive": true,
+    "blocks.1.type": "note",
+    "blocks.1.text": "再过 9 分钟，一件 T 恤就赚回来了",
+    "blocks.1.tone": "accent",
+    "blocks.2.label": "每秒赚",
+    "blocks.2.text": "¥0.0239",
+    "blocks.2.sensitive": true,
+    "blocks.3.label": "距下班",
+    "blocks.3.text": "08:00:00",
+    "blocks.4.type": "progress",
+    "blocks.4.value": {
+     "approx": 0.125,
+     "tol": 1e-09
+    },
+    "blocks.5.type": "divider",
+    "blocks.6.label": "本月累计",
+    "blocks.6.text": "¥775.86",
+    "blocks.6.sensitive": true,
+    "blocks.7.label": "时薪",
+    "blocks.7.text": "¥86.21 / 小时",
+    "blocks.7.sensitive": true,
+    "blocks.8.label": "今日满勤可得",
+    "blocks.8.text": "¥689.66",
+    "blocks.8.sensitive": true,
+    "blocks.9.type": "button",
+    "blocks.9.payload": "¥86.21"
+   }
+  },
+  {
+   "name": "工作日上午 带毫秒 10:00:30.500",
+   "fn": "render",
+   "now": "2026-11-03T10:00:30.500+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "expect": {
+    "blocks.0.type": "hero",
+    "blocks.0.text": "¥86.9373",
+    "blocks.0.caption": "今天已赚",
+    "blocks.0.sensitive": true,
+    "blocks.1.type": "note",
+    "blocks.1.text": "再过 9 分钟，一件 T 恤就赚回来了",
+    "blocks.1.tone": "accent",
+    "blocks.2.label": "每秒赚",
+    "blocks.2.text": "¥0.0239",
+    "blocks.2.sensitive": true,
+    "blocks.3.label": "距下班",
+    "blocks.3.text": "07:59:29",
+    "blocks.4.type": "progress",
+    "blocks.4.value": {
+     "approx": 0.12605902777777778,
+     "tol": 1e-09
+    },
+    "blocks.5.type": "divider",
+    "blocks.6.label": "本月累计",
+    "blocks.6.text": "¥776.59",
+    "blocks.6.sensitive": true,
+    "blocks.7.label": "时薪",
+    "blocks.7.text": "¥86.21 / 小时",
+    "blocks.7.sensitive": true,
+    "blocks.8.label": "今日满勤可得",
+    "blocks.8.text": "¥689.66",
+    "blocks.8.sensitive": true,
+    "blocks.9.type": "button",
+    "blocks.9.payload": "¥86.94"
+   }
+  },
+  {
+   "name": "上班途中已赚过一件 T 恤 10:23:45（换算句改说够买几件）",
+   "fn": "render",
+   "now": "2026-11-03T10:23:45+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "expect": {
+    "blocks.0.type": "hero",
+    "blocks.0.text": "¥120.3305",
+    "blocks.0.caption": "今天已赚",
+    "blocks.0.sensitive": true,
+    "blocks.1.type": "note",
+    "blocks.1.text": "今天赚到的，够买 1 件 T 恤",
+    "blocks.1.tone": "accent",
+    "blocks.2.label": "每秒赚",
+    "blocks.2.text": "¥0.0239",
+    "blocks.2.sensitive": true,
+    "blocks.3.label": "距下班",
+    "blocks.3.text": "07:36:15",
+    "blocks.4.type": "progress",
+    "blocks.4.value": {
+     "approx": 0.17447916666666666,
+     "tol": 1e-09
+    },
+    "blocks.5.type": "divider",
+    "blocks.6.label": "本月累计",
+    "blocks.6.text": "¥809.99",
+    "blocks.6.sensitive": true,
+    "blocks.7.label": "时薪",
+    "blocks.7.text": "¥86.21 / 小时",
+    "blocks.7.sensitive": true,
+    "blocks.8.label": "今日满勤可得",
+    "blocks.8.text": "¥689.66",
+    "blocks.8.sensitive": true,
+    "blocks.9.type": "button",
+    "blocks.9.payload": "¥120.33"
+   }
+  },
+  {
+   "name": "时薪 1 元 满勤也买不起奶茶（没有换算句）",
+   "fn": "render",
+   "now": "2026-11-03T10:00:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥",
+    "hourlyWage": "1"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "expect": {
+    "blocks.0.type": "hero",
+    "blocks.0.text": "¥1.0000",
+    "blocks.0.caption": "今天已赚",
+    "blocks.0.sensitive": true,
+    "blocks.1.label": "每秒赚",
+    "blocks.1.text": "¥0.0003",
+    "blocks.1.sensitive": true,
+    "blocks.2.label": "距下班",
+    "blocks.2.text": "08:00:00",
+    "blocks.3.type": "progress",
+    "blocks.3.value": {
+     "approx": 0.125,
+     "tol": 1e-09
+    },
+    "blocks.4.type": "divider",
+    "blocks.5.label": "本月累计",
+    "blocks.5.text": "¥9.00",
+    "blocks.5.sensitive": true,
+    "blocks.6.label": "时薪",
+    "blocks.6.text": "¥1.00 / 小时",
+    "blocks.6.sensitive": true,
+    "blocks.7.label": "今日满勤可得",
+    "blocks.7.text": "¥8.00",
+    "blocks.7.sensitive": true,
+    "blocks.8.type": "button",
+    "blocks.8.payload": "¥1.00"
+   }
+  },
+  {
+   "name": "上午 9:20 还没赚到一杯奶茶（再过 N 分钟奶茶）",
+   "fn": "render",
+   "now": "2026-11-03T09:20:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "expect": {
+    "blocks.0.type": "hero",
+    "blocks.0.text": "¥28.7356",
+    "blocks.0.caption": "今天已赚",
+    "blocks.0.sensitive": true,
+    "blocks.1.type": "note",
+    "blocks.1.text": "再过 1 分钟，一份外卖就赚回来了",
+    "blocks.1.tone": "accent",
+    "blocks.2.label": "每秒赚",
+    "blocks.2.text": "¥0.0239",
+    "blocks.2.sensitive": true,
+    "blocks.3.label": "距下班",
+    "blocks.3.text": "08:40:00",
+    "blocks.4.type": "progress",
+    "blocks.4.value": {
+     "approx": 0.041666666666666664,
+     "tol": 1e-09
+    },
+    "blocks.5.type": "divider",
+    "blocks.6.label": "本月累计",
+    "blocks.6.text": "¥718.39",
+    "blocks.6.sensitive": true,
+    "blocks.7.label": "时薪",
+    "blocks.7.text": "¥86.21 / 小时",
+    "blocks.7.sensitive": true,
+    "blocks.8.label": "今日满勤可得",
+    "blocks.8.text": "¥689.66",
+    "blocks.8.sensitive": true,
+    "blocks.9.type": "button",
+    "blocks.9.payload": "¥28.74"
+   }
+  },
+  {
+   "name": "午休中 12:30",
+   "fn": "render",
+   "now": "2026-11-03T12:30:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "expect": {
+    "blocks.0.type": "hero",
+    "blocks.0.text": "¥258.6207",
+    "blocks.0.caption": "今天已赚",
+    "blocks.0.sensitive": true,
+    "blocks.1.type": "note",
+    "blocks.1.text": "今天赚到的，够买 2 件 T 恤",
+    "blocks.1.tone": "accent",
+    "blocks.2.label": "每秒赚",
+    "blocks.2.text": "¥0.0239",
+    "blocks.2.sensitive": true,
+    "blocks.3.label": "距下班",
+    "blocks.3.text": "午休中",
+    "blocks.4.type": "progress",
+    "blocks.4.value": {
+     "approx": 0.375,
+     "tol": 1e-09
+    },
+    "blocks.5.type": "divider",
+    "blocks.6.label": "本月累计",
+    "blocks.6.text": "¥948.28",
+    "blocks.6.sensitive": true,
+    "blocks.7.label": "时薪",
+    "blocks.7.text": "¥86.21 / 小时",
+    "blocks.7.sensitive": true,
+    "blocks.8.label": "今日满勤可得",
+    "blocks.8.text": "¥689.66",
+    "blocks.8.sensitive": true,
+    "blocks.9.type": "button",
+    "blocks.9.payload": "¥258.62"
+   }
+  },
+  {
+   "name": "午休刚结束 13:00:00",
+   "fn": "render",
+   "now": "2026-11-03T13:00:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "expect": {
+    "blocks.0.type": "hero",
+    "blocks.0.text": "¥258.6207",
+    "blocks.0.caption": "今天已赚",
+    "blocks.0.sensitive": true,
+    "blocks.1.type": "note",
+    "blocks.1.text": "今天赚到的，够买 2 件 T 恤",
+    "blocks.1.tone": "accent",
+    "blocks.2.label": "每秒赚",
+    "blocks.2.text": "¥0.0239",
+    "blocks.2.sensitive": true,
+    "blocks.3.label": "距下班",
+    "blocks.3.text": "05:00:00",
+    "blocks.4.type": "progress",
+    "blocks.4.value": {
+     "approx": 0.375,
+     "tol": 1e-09
+    },
+    "blocks.5.type": "divider",
+    "blocks.6.label": "本月累计",
+    "blocks.6.text": "¥948.28",
+    "blocks.6.sensitive": true,
+    "blocks.7.label": "时薪",
+    "blocks.7.text": "¥86.21 / 小时",
+    "blocks.7.sensitive": true,
+    "blocks.8.label": "今日满勤可得",
+    "blocks.8.text": "¥689.66",
+    "blocks.8.sensitive": true,
+    "blocks.9.type": "button",
+    "blocks.9.payload": "¥258.62"
+   }
+  },
+  {
+   "name": "下班后 19:00",
+   "fn": "render",
+   "now": "2026-11-03T19:00:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "expect": {
+    "blocks.0.type": "hero",
+    "blocks.0.text": "¥689.6552",
+    "blocks.0.caption": "今天已赚",
+    "blocks.0.sensitive": true,
+    "blocks.1.type": "note",
+    "blocks.1.text": "今天赚到的，够买 6 件 T 恤",
+    "blocks.1.tone": "accent",
+    "blocks.2.label": "每秒赚",
+    "blocks.2.text": "¥0.0239",
+    "blocks.2.sensitive": true,
+    "blocks.3.label": "距下班",
+    "blocks.3.text": "已下班",
+    "blocks.4.type": "progress",
+    "blocks.4.value": {
+     "approx": 1.0,
+     "tol": 1e-09
+    },
+    "blocks.5.type": "divider",
+    "blocks.6.label": "本月累计",
+    "blocks.6.text": "¥1,379.31",
+    "blocks.6.sensitive": true,
+    "blocks.7.label": "时薪",
+    "blocks.7.text": "¥86.21 / 小时",
+    "blocks.7.sensitive": true,
+    "blocks.8.label": "今日满勤可得",
+    "blocks.8.text": "¥689.66",
+    "blocks.8.sensitive": true,
+    "blocks.9.type": "button",
+    "blocks.9.payload": "¥689.66"
+   }
+  },
+  {
+   "name": "上班前 08:30",
+   "fn": "render",
+   "now": "2026-11-03T08:30:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "expect": {
+    "blocks.0.type": "hero",
+    "blocks.0.text": "¥0.0000",
+    "blocks.0.caption": "今天已赚",
+    "blocks.0.sensitive": true,
+    "blocks.1.type": "note",
+    "blocks.1.text": "再过 43 分钟，一杯奶茶就赚回来了",
+    "blocks.1.tone": "accent",
+    "blocks.2.label": "每秒赚",
+    "blocks.2.text": "¥0.0239",
+    "blocks.2.sensitive": true,
+    "blocks.3.label": "距上班",
+    "blocks.3.text": "00:30:00",
+    "blocks.4.type": "progress",
+    "blocks.4.value": {
+     "approx": 0.0,
+     "tol": 1e-09
+    },
+    "blocks.5.type": "divider",
+    "blocks.6.label": "本月累计",
+    "blocks.6.text": "¥689.66",
+    "blocks.6.sensitive": true,
+    "blocks.7.label": "时薪",
+    "blocks.7.text": "¥86.21 / 小时",
+    "blocks.7.sensitive": true,
+    "blocks.8.label": "今日满勤可得",
+    "blocks.8.text": "¥689.66",
+    "blocks.8.sensitive": true,
+    "blocks.9.type": "button",
+    "blocks.9.payload": "¥0.00"
+   }
+  },
+  {
+   "name": "周末 周六 11:00",
+   "fn": "render",
+   "now": "2026-11-07T11:00:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "expect": {
+    "blocks.0.type": "hero",
+    "blocks.0.text": "今天休息",
+    "blocks.1.label": "本月累计",
+    "blocks.1.text": "¥3,448.28",
+    "blocks.1.sensitive": true,
+    "blocks.2.label": "时薪",
+    "blocks.2.text": "¥86.21 / 小时",
+    "blocks.2.sensitive": true,
+    "blocks.3.label": "今日满勤可得",
+    "blocks.3.text": "¥689.66",
+    "blocks.3.sensitive": true
+   }
+  },
+  {
+   "name": "调休上班的周六 10:00",
+   "fn": "render",
+   "now": "2026-11-07T10:00:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {
+    "2026-11-07": "work"
+   },
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "expect": {
+    "blocks.0.type": "hero",
+    "blocks.0.text": "¥86.2069",
+    "blocks.0.caption": "今天已赚",
+    "blocks.0.sensitive": true,
+    "blocks.1.type": "note",
+    "blocks.1.text": "再过 9 分钟，一件 T 恤就赚回来了",
+    "blocks.1.tone": "accent",
+    "blocks.2.label": "每秒赚",
+    "blocks.2.text": "¥0.0239",
+    "blocks.2.sensitive": true,
+    "blocks.3.label": "距下班",
+    "blocks.3.text": "08:00:00",
+    "blocks.4.type": "progress",
+    "blocks.4.value": {
+     "approx": 0.125,
+     "tol": 1e-09
+    },
+    "blocks.5.type": "divider",
+    "blocks.6.label": "本月累计",
+    "blocks.6.text": "¥3,534.48",
+    "blocks.6.sensitive": true,
+    "blocks.7.label": "时薪",
+    "blocks.7.text": "¥86.21 / 小时",
+    "blocks.7.sensitive": true,
+    "blocks.8.label": "今日满勤可得",
+    "blocks.8.text": "¥689.66",
+    "blocks.8.sensitive": true,
+    "blocks.9.type": "button",
+    "blocks.9.payload": "¥86.21"
+   }
+  },
+  {
+   "name": "法定假日 国庆 10:00",
+   "fn": "render",
+   "now": "2026-10-01T10:00:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {
+    "2026-10-01": "off",
+    "2026-10-02": "off",
+    "2026-10-05": "off"
+   },
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "expect": {
+    "blocks.0.type": "hero",
+    "blocks.0.text": "今天休息",
+    "blocks.1.label": "本月累计",
+    "blocks.1.text": "¥0.00",
+    "blocks.1.sensitive": true,
+    "blocks.2.label": "时薪",
+    "blocks.2.text": "¥86.21 / 小时",
+    "blocks.2.sensitive": true,
+    "blocks.3.label": "今日满勤可得",
+    "blocks.3.text": "¥689.66",
+    "blocks.3.sensitive": true
+   }
+  },
+  {
+   "name": "跨月第一天 12-01 10:00",
+   "fn": "render",
+   "now": "2026-12-01T10:00:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "expect": {
+    "blocks.0.type": "hero",
+    "blocks.0.text": "¥86.2069",
+    "blocks.0.caption": "今天已赚",
+    "blocks.0.sensitive": true,
+    "blocks.1.type": "note",
+    "blocks.1.text": "再过 9 分钟，一件 T 恤就赚回来了",
+    "blocks.1.tone": "accent",
+    "blocks.2.label": "每秒赚",
+    "blocks.2.text": "¥0.0239",
+    "blocks.2.sensitive": true,
+    "blocks.3.label": "距下班",
+    "blocks.3.text": "08:00:00",
+    "blocks.4.type": "progress",
+    "blocks.4.value": {
+     "approx": 0.125,
+     "tol": 1e-09
+    },
+    "blocks.5.type": "divider",
+    "blocks.6.label": "本月累计",
+    "blocks.6.text": "¥86.21",
+    "blocks.6.sensitive": true,
+    "blocks.7.label": "时薪",
+    "blocks.7.text": "¥86.21 / 小时",
+    "blocks.7.sensitive": true,
+    "blocks.8.label": "今日满勤可得",
+    "blocks.8.text": "¥689.66",
+    "blocks.8.sensitive": true,
+    "blocks.9.type": "button",
+    "blocks.9.payload": "¥86.21"
+   }
+  },
+  {
+   "name": "本月中段 有假日 11-20 15:00",
+   "fn": "render",
+   "now": "2026-11-20T15:00:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {
+    "2026-11-09": "off",
+    "2026-11-14": "work"
+   },
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "expect": {
+    "blocks.0.type": "hero",
+    "blocks.0.text": "¥431.0345",
+    "blocks.0.caption": "今天已赚",
+    "blocks.0.sensitive": true,
+    "blocks.1.type": "note",
+    "blocks.1.text": "今天赚到的，够买 4 件 T 恤",
+    "blocks.1.tone": "accent",
+    "blocks.2.label": "每秒赚",
+    "blocks.2.text": "¥0.0239",
+    "blocks.2.sensitive": true,
+    "blocks.3.label": "距下班",
+    "blocks.3.text": "03:00:00",
+    "blocks.4.type": "progress",
+    "blocks.4.value": {
+     "approx": 0.625,
+     "tol": 1e-09
+    },
+    "blocks.5.type": "divider",
+    "blocks.6.label": "本月累计",
+    "blocks.6.text": "¥10,086.21",
+    "blocks.6.sensitive": true,
+    "blocks.7.label": "时薪",
+    "blocks.7.text": "¥86.21 / 小时",
+    "blocks.7.sensitive": true,
+    "blocks.8.label": "今日满勤可得",
+    "blocks.8.text": "¥689.66",
+    "blocks.8.sensitive": true,
+    "blocks.9.type": "button",
+    "blocks.9.payload": "¥431.03"
+   }
+  },
+  {
+   "name": "国庆后第一个上班日 10-08（假日算在月内）",
+   "fn": "render",
+   "now": "2026-10-08T14:20:10+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {
+    "2026-10-01": "off",
+    "2026-10-02": "off",
+    "2026-10-05": "off",
+    "2026-10-06": "off",
+    "2026-10-07": "off",
+    "2026-10-10": "work"
+   },
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "expect": {
+    "blocks.0.type": "hero",
+    "blocks.0.text": "¥373.8027",
+    "blocks.0.caption": "今天已赚",
+    "blocks.0.sensitive": true,
+    "blocks.1.type": "note",
+    "blocks.1.text": "今天赚到的，够买 3 件 T 恤",
+    "blocks.1.tone": "accent",
+    "blocks.2.label": "每秒赚",
+    "blocks.2.text": "¥0.0239",
+    "blocks.2.sensitive": true,
+    "blocks.3.label": "距下班",
+    "blocks.3.text": "03:39:50",
+    "blocks.4.type": "progress",
+    "blocks.4.value": {
+     "approx": 0.5420138888888889,
+     "tol": 1e-09
+    },
+    "blocks.5.type": "divider",
+    "blocks.6.label": "本月累计",
+    "blocks.6.text": "¥373.80",
+    "blocks.6.sensitive": true,
+    "blocks.7.label": "时薪",
+    "blocks.7.text": "¥86.21 / 小时",
+    "blocks.7.sensitive": true,
+    "blocks.8.label": "今日满勤可得",
+    "blocks.8.text": "¥689.66",
+    "blocks.8.sensitive": true,
+    "blocks.9.type": "button",
+    "blocks.9.payload": "¥373.80"
+   }
+  },
+  {
+   "name": "未填月薪 render",
+   "fn": "render",
+   "now": "2026-11-03T10:00:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "expect": {
+    "blocks.0.type": "note",
+    "blocks.1.type": "button",
+    "blocks.1.action": "open-settings"
+   }
+  },
+  {
+   "name": "时薪制 100/小时 11:15",
+   "fn": "render",
+   "now": "2026-11-03T11:15:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥",
+    "hourlyWage": "100"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "expect": {
+    "blocks.0.type": "hero",
+    "blocks.0.text": "¥225.0000",
+    "blocks.0.caption": "今天已赚",
+    "blocks.0.sensitive": true,
+    "blocks.1.type": "note",
+    "blocks.1.text": "今天赚到的，够买 2 件 T 恤",
+    "blocks.1.tone": "accent",
+    "blocks.2.label": "每秒赚",
+    "blocks.2.text": "¥0.0278",
+    "blocks.2.sensitive": true,
+    "blocks.3.label": "距下班",
+    "blocks.3.text": "06:45:00",
+    "blocks.4.type": "progress",
+    "blocks.4.value": {
+     "approx": 0.28125,
+     "tol": 1e-09
+    },
+    "blocks.5.type": "divider",
+    "blocks.6.label": "本月累计",
+    "blocks.6.text": "¥1,025.00",
+    "blocks.6.sensitive": true,
+    "blocks.7.label": "时薪",
+    "blocks.7.text": "¥100.00 / 小时",
+    "blocks.7.sensitive": true,
+    "blocks.8.label": "今日满勤可得",
+    "blocks.8.text": "¥800.00",
+    "blocks.8.sensitive": true,
+    "blocks.9.type": "button",
+    "blocks.9.payload": "¥225.00"
+   }
+  },
+  {
+   "name": "下班取 workday 17:00",
+   "fn": "render",
+   "now": "2026-11-03T16:00:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": 1020,
+    "lunch": null
+   },
+   "expect": {
+    "blocks.0.type": "hero",
+    "blocks.0.text": "¥591.1330",
+    "blocks.0.caption": "今天已赚",
+    "blocks.0.sensitive": true,
+    "blocks.1.type": "note",
+    "blocks.1.text": "今天赚到的，够买 5 件 T 恤",
+    "blocks.1.tone": "accent",
+    "blocks.2.label": "每秒赚",
+    "blocks.2.text": "¥0.0274",
+    "blocks.2.sensitive": true,
+    "blocks.3.label": "距下班",
+    "blocks.3.text": "01:00:00",
+    "blocks.4.type": "progress",
+    "blocks.4.value": {
+     "approx": 0.8571428571428571,
+     "tol": 1e-09
+    },
+    "blocks.5.type": "divider",
+    "blocks.6.label": "本月累计",
+    "blocks.6.text": "¥1,280.79",
+    "blocks.6.sensitive": true,
+    "blocks.7.label": "时薪",
+    "blocks.7.text": "¥98.52 / 小时",
+    "blocks.7.sensitive": true,
+    "blocks.8.label": "今日满勤可得",
+    "blocks.8.text": "¥689.66",
+    "blocks.8.sensitive": true,
+    "blocks.9.type": "button",
+    "blocks.9.payload": "¥591.13"
+   }
+  },
+  {
+   "name": "下班填 19:00 压过 workday",
+   "fn": "render",
+   "now": "2026-11-03T18:30:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "19:00",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": 1020,
+    "lunch": null
+   },
+   "expect": {
+    "blocks.0.type": "hero",
+    "blocks.0.text": "¥651.3410",
+    "blocks.0.caption": "今天已赚",
+    "blocks.0.sensitive": true,
+    "blocks.1.type": "note",
+    "blocks.1.text": "今天赚到的，够买 6 件 T 恤",
+    "blocks.1.tone": "accent",
+    "blocks.2.label": "每秒赚",
+    "blocks.2.text": "¥0.0213",
+    "blocks.2.sensitive": true,
+    "blocks.3.label": "距下班",
+    "blocks.3.text": "00:30:00",
+    "blocks.4.type": "progress",
+    "blocks.4.value": {
+     "approx": 0.9444444444444444,
+     "tol": 1e-09
+    },
+    "blocks.5.type": "divider",
+    "blocks.6.label": "本月累计",
+    "blocks.6.text": "¥1,341.00",
+    "blocks.6.sensitive": true,
+    "blocks.7.label": "时薪",
+    "blocks.7.text": "¥76.63 / 小时",
+    "blocks.7.sensitive": true,
+    "blocks.8.label": "今日满勤可得",
+    "blocks.8.text": "¥689.66",
+    "blocks.8.sensitive": true,
+    "blocks.9.type": "button",
+    "blocks.9.payload": "¥651.34"
+   }
+  },
+  {
+   "name": "午休取 workday 11:30-12:30",
+   "fn": "render",
+   "now": "2026-11-03T12:00:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": [
+     690,
+     750
+    ]
+   },
+   "expect": {
+    "blocks.0.type": "hero",
+    "blocks.0.text": "¥215.5172",
+    "blocks.0.caption": "今天已赚",
+    "blocks.0.sensitive": true,
+    "blocks.1.type": "note",
+    "blocks.1.text": "今天赚到的，够买 2 件 T 恤",
+    "blocks.1.tone": "accent",
+    "blocks.2.label": "每秒赚",
+    "blocks.2.text": "¥0.0239",
+    "blocks.2.sensitive": true,
+    "blocks.3.label": "距下班",
+    "blocks.3.text": "午休中",
+    "blocks.4.type": "progress",
+    "blocks.4.value": {
+     "approx": 0.3125,
+     "tol": 1e-09
+    },
+    "blocks.5.type": "divider",
+    "blocks.6.label": "本月累计",
+    "blocks.6.text": "¥905.17",
+    "blocks.6.sensitive": true,
+    "blocks.7.label": "时薪",
+    "blocks.7.text": "¥86.21 / 小时",
+    "blocks.7.sensitive": true,
+    "blocks.8.label": "今日满勤可得",
+    "blocks.8.text": "¥689.66",
+    "blocks.8.sensitive": true,
+    "blocks.9.type": "button",
+    "blocks.9.payload": "¥215.52"
+   }
+  },
+  {
+   "name": "午休不扣除",
+   "fn": "render",
+   "now": "2026-11-03T12:30:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "no",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "expect": {
+    "blocks.0.type": "hero",
+    "blocks.0.text": "¥268.1992",
+    "blocks.0.caption": "今天已赚",
+    "blocks.0.sensitive": true,
+    "blocks.1.type": "note",
+    "blocks.1.text": "今天赚到的，够买 2 件 T 恤",
+    "blocks.1.tone": "accent",
+    "blocks.2.label": "每秒赚",
+    "blocks.2.text": "¥0.0213",
+    "blocks.2.sensitive": true,
+    "blocks.3.label": "距下班",
+    "blocks.3.text": "05:30:00",
+    "blocks.4.type": "progress",
+    "blocks.4.value": {
+     "approx": 0.3888888888888889,
+     "tol": 1e-09
+    },
+    "blocks.5.type": "divider",
+    "blocks.6.label": "本月累计",
+    "blocks.6.text": "¥957.85",
+    "blocks.6.sensitive": true,
+    "blocks.7.label": "时薪",
+    "blocks.7.text": "¥76.63 / 小时",
+    "blocks.7.sensitive": true,
+    "blocks.8.label": "今日满勤可得",
+    "blocks.8.text": "¥689.66",
+    "blocks.8.sensitive": true,
+    "blocks.9.type": "button",
+    "blocks.9.payload": "¥268.20"
+   }
+  },
+  {
+   "name": "每月计薪 22 天、上班 8:30",
+   "fn": "render",
+   "now": "2026-11-03T09:45:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "22",
+    "startTime": "8:30",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "expect": {
+    "blocks.0.type": "hero",
+    "blocks.0.text": "¥100.2674",
+    "blocks.0.caption": "今天已赚",
+    "blocks.0.sensitive": true,
+    "blocks.1.type": "note",
+    "blocks.1.text": "今天赚到的，够买 1 件 T 恤",
+    "blocks.1.tone": "accent",
+    "blocks.2.label": "每秒赚",
+    "blocks.2.text": "¥0.0223",
+    "blocks.2.sensitive": true,
+    "blocks.3.label": "距下班",
+    "blocks.3.text": "08:15:00",
+    "blocks.4.type": "progress",
+    "blocks.4.value": {
+     "approx": 0.14705882352941177,
+     "tol": 1e-09
+    },
+    "blocks.5.type": "divider",
+    "blocks.6.label": "本月累计",
+    "blocks.6.text": "¥782.09",
+    "blocks.6.sensitive": true,
+    "blocks.7.label": "时薪",
+    "blocks.7.text": "¥80.21 / 小时",
+    "blocks.7.sensitive": true,
+    "blocks.8.label": "今日满勤可得",
+    "blocks.8.text": "¥681.82",
+    "blocks.8.sensitive": true,
+    "blocks.9.type": "button",
+    "blocks.9.payload": "¥100.27"
+   }
+  },
+  {
+   "name": "英文界面 10:00",
+   "fn": "render",
+   "now": "2026-11-03T10:00:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "en",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "expect": {
+    "blocks.0.type": "hero",
+    "blocks.0.text": "¥86.2069",
+    "blocks.0.caption": "Earned today",
+    "blocks.0.sensitive": true,
+    "blocks.1.type": "note",
+    "blocks.1.text": "In 9 min you’ll have earned back a T-shirt",
+    "blocks.1.tone": "accent",
+    "blocks.2.label": "Per second",
+    "blocks.2.text": "¥0.0239",
+    "blocks.2.sensitive": true,
+    "blocks.3.label": "Until off work",
+    "blocks.3.text": "08:00:00",
+    "blocks.4.type": "progress",
+    "blocks.4.value": {
+     "approx": 0.125,
+     "tol": 1e-09
+    },
+    "blocks.5.type": "divider",
+    "blocks.6.label": "This month",
+    "blocks.6.text": "¥775.86",
+    "blocks.6.sensitive": true,
+    "blocks.7.label": "Hourly rate",
+    "blocks.7.text": "¥86.21 / hour",
+    "blocks.7.sensitive": true,
+    "blocks.8.label": "Full day pays",
+    "blocks.8.text": "¥689.66",
+    "blocks.8.sensitive": true,
+    "blocks.9.type": "button",
+    "blocks.9.payload": "¥86.21"
+   }
+  },
+  {
+   "name": "英文界面 下班后",
+   "fn": "render",
+   "now": "2026-11-03T19:00:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "en",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "expect": {
+    "blocks.0.type": "hero",
+    "blocks.0.text": "¥689.6552",
+    "blocks.0.caption": "Earned today",
+    "blocks.0.sensitive": true,
+    "blocks.1.type": "note",
+    "blocks.1.text": "Today’s pay covers 6 T-shirts",
+    "blocks.1.tone": "accent",
+    "blocks.2.label": "Per second",
+    "blocks.2.text": "¥0.0239",
+    "blocks.2.sensitive": true,
+    "blocks.3.label": "Until off work",
+    "blocks.3.text": "Off work",
+    "blocks.4.type": "progress",
+    "blocks.4.value": {
+     "approx": 1.0,
+     "tol": 1e-09
+    },
+    "blocks.5.type": "divider",
+    "blocks.6.label": "This month",
+    "blocks.6.text": "¥1,379.31",
+    "blocks.6.sensitive": true,
+    "blocks.7.label": "Hourly rate",
+    "blocks.7.text": "¥86.21 / hour",
+    "blocks.7.sensitive": true,
+    "blocks.8.label": "Full day pays",
+    "blocks.8.text": "¥689.66",
+    "blocks.8.sensitive": true,
+    "blocks.9.type": "button",
+    "blocks.9.payload": "¥689.66"
+   }
+  },
+  {
+   "name": "answer 赚了多少",
+   "fn": "answer",
+   "now": "2026-11-03T10:00:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "赚了多少"
+   ],
+   "expect": {
+    "0.title": "今天已赚 ¥86.21",
+    "0.detail": "每秒 ¥0.0239 · 距下班 08:00:00",
+    "0.copy": "¥86.21",
+    "0.opens": true
+   }
+  },
+  {
+   "name": "answer 时薪",
+   "fn": "answer",
+   "now": "2026-11-03T10:00:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "时薪"
+   ],
+   "expect": {
+    "0.title": "时薪 ¥86.21 / 小时",
+    "0.copy": "¥86.21"
+   }
+  },
+  {
+   "name": "answer 休息日",
+   "fn": "answer",
+   "now": "2026-11-07T10:00:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "牛马"
+   ],
+   "expect": {
+    "0.title": "今天休息，赚的是自由"
+   }
+  },
+  {
+   "name": "answer 未填月薪",
+   "fn": "answer",
+   "now": "2026-11-03T10:00:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "赚了多少"
+   ],
+   "expect": {
+    "0.title": "先填月薪，才能算今天赚了多少",
+    "0.opens": true
+   }
+  },
+  {
+   "name": "answer 英文",
+   "fn": "answer",
+   "now": "2026-11-03T10:00:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "en",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "salary"
+   ],
+   "expect": {
+    "0.title": "Earned today ¥86.21",
+    "0.detail": "¥0.0239 per second · Until off work 08:00:00",
+    "0.copy": "¥86.21",
+    "0.opens": true
+   }
+  },
+  {
+   "name": "readout 工作日",
+   "fn": "readout",
+   "now": "2026-11-03T10:00:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    {}
+   ],
+   "expect": {
+    "title": "今日已赚",
+    "value": "今日已赚 ¥86",
+    "tone": "positive"
+   }
+  },
+  {
+   "name": "readout 周末为空",
+   "fn": "readout",
+   "now": "2026-11-07T10:00:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    {}
+   ],
+   "expect": {
+    "": null
+   }
+  }
+ ]
+}

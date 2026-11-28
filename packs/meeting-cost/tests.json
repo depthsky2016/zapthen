@@ -1,0 +1,664 @@
+{
+ "_说明": "由 scripts/gen_fun_pack_tests.py 独立复算生成，勿手改。expect 的键是点分路径（blocks.0.text），值可以是 {approx,tol}；键 \"\" 表示整个返回值",
+ "cases": [
+  {
+   "name": "正在开：本场已烧（6 人，开了 31 分钟）",
+   "fn": "answer",
+   "now": "2026-11-03T10:30:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "这场会多少钱"
+   ],
+   "expect": {
+    "0.title": "本场已烧 ¥263（6 人，已开 31 分钟）",
+    "0.detail": "≈ 43 个包子",
+    "0.copy": "本场已烧 ¥263（6 人，已开 31 分钟） ≈ 43 个包子"
+   },
+   "meetings": [
+    {
+     "start": 1793671200000,
+     "end": 1793674800000,
+     "attendees": 6
+    }
+   ]
+  },
+  {
+   "name": "刚开完：8 人 45 分钟",
+   "fn": "answer",
+   "now": "2026-11-03T14:00:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "这场会多少钱"
+   ],
+   "expect": {
+    "0.title": "这场会 8 人 45 分钟 ≈ ¥517",
+    "0.detail": "≈ 86 个包子"
+   },
+   "meetings": [
+    {
+     "start": 1793669400000,
+     "end": 1793672100000,
+     "attendees": 8
+    }
+   ]
+  },
+  {
+   "name": "还没开：下一场",
+   "fn": "answer",
+   "now": "2026-11-03T08:00:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "会议成本"
+   ],
+   "expect": {
+    "0.title": "下一场 5 人 1 小时 30 分钟 ≈ ¥647",
+    "0.detail": "≈ 53 份早餐"
+   },
+   "meetings": [
+    {
+     "start": 1793671200000,
+     "end": 1793676600000,
+     "attendees": 5
+    }
+   ]
+  },
+  {
+   "name": "开完两场：说最近开完的那场",
+   "fn": "answer",
+   "now": "2026-11-03T16:00:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "这场会多少钱"
+   ],
+   "expect": {
+    "0.title": "这场会 3 人 1 小时 ≈ ¥259"
+   },
+   "meetings": [
+    {
+     "start": 1793674800000,
+     "end": 1793678400000,
+     "attendees": 3
+    },
+    {
+     "start": 1793667600000,
+     "end": 1793669400000,
+     "attendees": 10
+    }
+   ]
+  },
+  {
+   "name": "参会人数读到 0 当 1 人",
+   "fn": "answer",
+   "now": "2026-11-03T16:00:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "这场会多少钱"
+   ],
+   "expect": {
+    "0.title": "这场会 1 人 1 小时 ≈ ¥86.21"
+   },
+   "meetings": [
+    {
+     "start": 1793667600000,
+     "end": 1793671200000,
+     "attendees": 0
+    }
+   ]
+  },
+  {
+   "name": "今天没有会议",
+   "fn": "answer",
+   "now": "2026-11-03T10:00:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "这场会多少钱"
+   ],
+   "expect": {
+    "0.title": "今天没有会议",
+    "0.detail": "填上人数和时长也能算，比如「会议成本 8 人 45 分钟」"
+   },
+   "meetings": []
+  },
+  {
+   "name": "没给日历权限（null）",
+   "fn": "answer",
+   "now": "2026-11-03T10:00:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "这场会多少钱"
+   ],
+   "expect": {
+    "0.title": "读不到今天的会议（没给日历权限）"
+   }
+  },
+  {
+   "name": "手填：会议成本 8 人 45 分钟（没有日历权限也能算）",
+   "fn": "answer",
+   "now": "2026-11-03T10:00:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "会议成本 8 人 45 分钟"
+   ],
+   "expect": {
+    "0.title": "这场会 8 人 45 分钟 ≈ ¥517",
+    "0.detail": "≈ 86 个包子"
+   }
+  },
+  {
+   "name": "手填：English 3 people 1.5 hours",
+   "fn": "answer",
+   "now": "2026-11-03T10:00:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "en",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "meeting cost 3 people 1.5 hours"
+   ],
+   "expect": {
+    "0.title": "This meeting: 3 people, 1 h 30 min ≈ ¥388"
+   }
+  },
+  {
+   "name": "包设置填了人均月薪 30000：盖过自己的",
+   "fn": "answer",
+   "now": "2026-11-03T14:00:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {
+    "monthly": "30000"
+   },
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "这场会多少钱"
+   ],
+   "expect": {
+    "0.title": "这场会 8 人 45 分钟 ≈ ¥1,034"
+   },
+   "meetings": [
+    {
+     "start": 1793669400000,
+     "end": 1793672100000,
+     "attendees": 8
+    }
+   ]
+  },
+  {
+   "name": "没填月薪、包设置里填了人均月薪：也能算（币种 ¥，8 小时 21.75 天）",
+   "fn": "answer",
+   "now": "2026-11-03T14:00:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {
+    "monthly": "15000"
+   },
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "这场会多少钱"
+   ],
+   "expect": {
+    "0.title": "这场会 8 人 45 分钟 ≈ ¥517"
+   },
+   "meetings": [
+    {
+     "start": 1793669400000,
+     "end": 1793672100000,
+     "attendees": 8
+    }
+   ]
+  },
+  {
+   "name": "两处都没填：去填月薪",
+   "fn": "answer",
+   "now": "2026-11-03T14:00:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "这场会多少钱"
+   ],
+   "expect": {
+    "0.title": "先填月薪（或在包设置里填人均月薪），才能算会议成本"
+   },
+   "meetings": [
+    {
+     "start": 1793669400000,
+     "end": 1793672100000,
+     "attendees": 8
+    }
+   ]
+  },
+  {
+   "name": "English 面板",
+   "fn": "answer",
+   "now": "2026-11-03T14:00:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "en",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "meeting cost"
+   ],
+   "expect": {
+    "0.title": "This meeting: 8 people, 45 min ≈ ¥517"
+   },
+   "meetings": [
+    {
+     "start": 1793669400000,
+     "end": 1793672100000,
+     "attendees": 8
+    }
+   ]
+  },
+  {
+   "name": "窗口：正在开，金额块都标 sensitive",
+   "fn": "render",
+   "now": "2026-11-03T10:30:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    {}
+   ],
+   "expect": {
+    "blocks.0.type": "hero",
+    "blocks.0.text": "¥263",
+    "blocks.0.caption": "本场已烧",
+    "blocks.0.sensitive": true,
+    "blocks.1.text": "≈ 43 个包子",
+    "blocks.1.tone": "accent",
+    "blocks.2.text": "6 人",
+    "blocks.3.text": "1 小时",
+    "blocks.4.type": "progress",
+    "blocks.4.value": {
+     "approx": 0.5083333333333333,
+     "tol": 1e-09
+    },
+    "blocks.5.label": "全场预计",
+    "blocks.5.text": "¥517",
+    "blocks.5.sensitive": true,
+    "blocks.6.label": "人均时薪",
+    "blocks.6.text": "¥86.21",
+    "blocks.6.sensitive": true
+   },
+   "meetings": [
+    {
+     "start": 1793671200000,
+     "end": 1793674800000,
+     "attendees": 6
+    }
+   ]
+  },
+  {
+   "name": "窗口：手填 8 人 45 分钟",
+   "fn": "render",
+   "now": "2026-11-03T10:00:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    {
+     "people": "8",
+     "minutes": "45"
+    }
+   ],
+   "expect": {
+    "blocks.0.text": "¥517",
+    "blocks.0.caption": "这场会",
+    "blocks.2.text": "8 人",
+    "blocks.3.text": "45 分钟",
+    "blocks.4.sensitive": true,
+    "blocks.5.action": "copy"
+   }
+  },
+  {
+   "name": "窗口：面板里刚敲的 8 人 45 分钟接着算（store.q）",
+   "fn": "render",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    {}
+   ],
+   "expect": {
+    "blocks.0.text": "¥517",
+    "blocks.2.text": "8 人"
+   },
+   "store": {
+    "q": "8|45|1793671200000"
+   }
+  },
+  {
+   "name": "窗口：面板里的数据过期（超过 5 分钟）不用",
+   "fn": "render",
+   "now": "2026-11-03T10:10:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    {}
+   ],
+   "expect": {
+    "blocks.0.text": "—",
+    "blocks.1.text": "没有日历权限时，在上面填人数和时长"
+   },
+   "store": {
+    "q": "8|45|1793671200000"
+   }
+  },
+  {
+   "name": "窗口：今天两场会，合计人时",
+   "fn": "render",
+   "now": "2026-11-03T16:00:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    {}
+   ],
+   "expect": {
+    "blocks.5.type": "divider",
+    "blocks.6.label": "今天一共",
+    "blocks.6.text": "2 场 · 8 人时",
+    "blocks.7.label": "今天合计",
+    "blocks.7.text": "¥690",
+    "blocks.7.sensitive": true
+   },
+   "meetings": [
+    {
+     "start": 1793674800000,
+     "end": 1793678400000,
+     "attendees": 3
+    },
+    {
+     "start": 1793667600000,
+     "end": 1793669400000,
+     "attendees": 10
+    }
+   ]
+  },
+  {
+   "name": "窗口：今天没有会议",
+   "fn": "render",
+   "now": "2026-11-03T10:00:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    {}
+   ],
+   "expect": {
+    "blocks.0.text": "—",
+    "blocks.0.caption": "今天没有会议"
+   },
+   "meetings": []
+  },
+  {
+   "name": "窗口：没填月薪",
+   "fn": "render",
+   "now": "2026-11-03T10:00:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    {}
+   ],
+   "expect": {
+    "blocks.0.type": "note",
+    "blocks.1.action": "open-settings"
+   }
+  }
+ ]
+}

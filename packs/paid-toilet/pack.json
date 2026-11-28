@@ -1,0 +1,137 @@
+{
+  "id": "paid-toilet",
+  "version": "1.0.0",
+  "api": 1,
+  "minApp": "0.53.1",
+  "title": {
+    "zh-Hans": "带薪如厕",
+    "zh-Hant": "帶薪如廁",
+    "en": "Paid Break",
+    "ja": "休憩タイマー",
+    "ko": "유급 휴식",
+    "de": "Bezahlte Pause",
+    "fr": "Pause payée",
+    "es": "Pausa pagada"
+  },
+  "subtitle": {
+    "zh-Hans": "进去计时，出来算这一趟赚了多少",
+    "zh-Hant": "進去計時，出來算這一趟賺了多少",
+    "en": "Start the clock, then see what that break earned",
+    "ja": "押して計測、終わったら稼ぎを表示",
+    "ko": "시작하고 끝나면 이번에 번 돈이 나와요",
+    "de": "Uhr starten, danach sehen, was die Pause gebracht hat",
+    "fr": "Lancez le chrono et voyez ce que la pause a rapporté",
+    "es": "Pon el cronómetro y mira cuánto dio la pausa"
+  },
+  "aliases": [
+    {
+      "zh-Hans": "带薪拉屎",
+      "zh-Hant": "帶薪拉屎",
+      "en": "paid break",
+      "ja": "有給休憩",
+      "ko": "유급 휴식",
+      "de": "bezahlte Pause",
+      "fr": "pause payée",
+      "es": "pausa pagada"
+    },
+    {
+      "zh-Hans": "蹲坑",
+      "zh-Hant": "蹲坑",
+      "en": "break timer",
+      "ja": "休憩タイマー",
+      "ko": "휴식 타이머",
+      "de": "Pausen-Timer",
+      "fr": "minuteur de pause",
+      "es": "cronómetro de pausa"
+    },
+    {
+      "zh-Hans": "如厕计时",
+      "zh-Hant": "如廁計時",
+      "en": "toilet timer",
+      "ja": "トイレタイマー",
+      "ko": "화장실 타이머",
+      "de": "Toiletten-Timer",
+      "fr": "minuteur toilettes",
+      "es": "cronómetro del baño"
+    }
+  ],
+  "icon": {
+    "path": "M32 14 C42 14 50 22 50 32 C50 42 42 50 32 50 C22 50 14 42 14 32 C14 22 22 14 32 14 Z M32 32 V22 M32 32 L40 36 M26 8 H38 M32 8 V14",
+    "tint": "timer"
+  },
+  "category": "work",
+  "triggers": {
+    "keyword": [
+      "带薪拉屎",
+      "帶薪拉屎",
+      "带薪如厕",
+      "帶薪如廁",
+      "带薪蹲坑",
+      "帶薪蹲坑",
+      "蹲坑",
+      "如厕计时",
+      "如廁計時",
+      "paid break"
+    ],
+    "pinyin": [
+      "带薪如厕",
+      "带薪拉屎"
+    ]
+  },
+  "surfaces": [
+    "row",
+    "live",
+    "share"
+  ],
+  "capabilities": [
+    "workProfile",
+    "store"
+  ],
+  "refresh": 1,
+  "defaultOn": false,
+  "settings": [
+    {
+      "id": "showAmountsInShare",
+      "kind": "choice",
+      "default": "no",
+      "label": {
+        "zh-Hans": "分享图显示金额",
+        "zh-Hant": "分享圖顯示金額",
+        "en": "Show amounts in the share image",
+        "ja": "シェア画像に金額を表示",
+        "ko": "공유 이미지에 금액 표시",
+        "de": "Beträge im Bild zeigen",
+        "fr": "Afficher les montants sur l’image",
+        "es": "Mostrar importes en la imagen"
+      },
+      "choices": [
+        {
+          "value": "no",
+          "label": {
+            "zh-Hans": "不显示（打码，只露换算）",
+            "zh-Hant": "不顯示（打碼，只露換算）",
+            "en": "Hide (masked, only the fun comparison shows)",
+            "ja": "表示しない（伏せ字・換算だけ表示）",
+            "ko": "표시 안 함 (가림, 환산만 표시)",
+            "de": "Nicht zeigen (maskiert, nur der Vergleich)",
+            "fr": "Masquer (seule la comparaison apparaît)",
+            "es": "Ocultar (solo se ve la comparación)"
+          }
+        },
+        {
+          "value": "yes",
+          "label": {
+            "zh-Hans": "显示",
+            "zh-Hant": "顯示",
+            "en": "Show",
+            "ja": "表示する",
+            "ko": "표시",
+            "de": "Zeigen",
+            "fr": "Afficher",
+            "es": "Mostrar"
+          }
+        }
+      ]
+    }
+  ]
+}

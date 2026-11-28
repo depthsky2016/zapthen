@@ -1,0 +1,95 @@
+{
+  "id": "weekends-left",
+  "version": "1.0.0",
+  "api": 1,
+  "minApp": "0.53.1",
+  "title": {
+    "zh-Hans": "今年还剩",
+    "zh-Hant": "今年還剩",
+    "en": "Left This Year",
+    "ja": "今年の残り",
+    "ko": "올해 남은 날",
+    "de": "Noch in diesem Jahr",
+    "fr": "Reste de l’année",
+    "es": "Lo que queda del año"
+  },
+  "subtitle": {
+    "zh-Hans": "几个周末、几天班、几天法定假日",
+    "zh-Hant": "幾個週末、幾天班、幾天法定假日",
+    "en": "Weekends, workdays and public holidays left",
+    "ja": "週末・出勤日・祝日の残り",
+    "ko": "남은 주말·출근일·공휴일",
+    "de": "Wochenenden, Arbeitstage und Feiertage",
+    "fr": "Week-ends, jours travaillés et jours fériés restants",
+    "es": "Fines de semana, días laborables y festivos que quedan"
+  },
+  "aliases": [
+    {
+      "zh-Hans": "还剩几个周末",
+      "zh-Hant": "還剩幾個週末",
+      "en": "weekends left",
+      "ja": "週末の残り",
+      "ko": "남은 주말",
+      "de": "übrige Wochenenden",
+      "fr": "week-ends restants",
+      "es": "fines de semana restantes"
+    },
+    {
+      "zh-Hans": "今年还要上几天班",
+      "zh-Hant": "今年還要上幾天班",
+      "en": "workdays left",
+      "ja": "出勤日の残り",
+      "ko": "남은 출근일",
+      "de": "übrige Arbeitstage",
+      "fr": "jours travaillés restants",
+      "es": "días laborables restantes"
+    },
+    {
+      "zh-Hans": "还剩几个假",
+      "zh-Hant": "還剩幾個假",
+      "en": "holidays left",
+      "ja": "祝日の残り",
+      "ko": "남은 공휴일",
+      "de": "übrige Feiertage",
+      "fr": "jours fériés restants",
+      "es": "festivos restantes"
+    }
+  ],
+  "icon": {
+    "path": "M12 14 H52 V52 H12 Z M12 26 H52 M24 26 V52 M38 26 V52 M12 39 H52 M20 8 V18 M44 8 V18",
+    "tint": "dateTime"
+  },
+  "category": "life",
+  "triggers": {
+    "keyword": [
+      "今年还剩几个周末",
+      "今年還剩幾個週末",
+      "还剩几个周末",
+      "還剩幾個週末",
+      "今年还有几个周末",
+      "今年還有幾個週末",
+      "今年还剩多少个周末",
+      "今年还剩几个假",
+      "还剩几个假",
+      "還剩幾個假",
+      "今年还要上几天班",
+      "今年還要上幾天班",
+      "今年还要上多少天班",
+      "weekends left",
+      "workdays left"
+    ],
+    "pinyin": [
+      "今年还剩几个周末",
+      "今年还要上几天班"
+    ]
+  },
+  "surfaces": [
+    "row",
+    "form",
+    "share"
+  ],
+  "capabilities": [
+    "calendar"
+  ],
+  "defaultOn": false
+}

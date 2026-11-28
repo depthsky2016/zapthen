@@ -1,0 +1,138 @@
+{
+  "id": "holiday-countdown",
+  "version": "1.0.0",
+  "api": 1,
+  "minApp": "0.53.1",
+  "title": {
+    "zh-Hans": "还有几天放假",
+    "zh-Hant": "還有幾天放假",
+    "en": "Holiday Countdown",
+    "ja": "次の休みまで",
+    "ko": "다음 휴일까지",
+    "de": "Bis zum nächsten Feiertag",
+    "fr": "Avant les vacances",
+    "es": "Hasta el próximo festivo"
+  },
+  "subtitle": {
+    "zh-Hans": "数的是真要上几天班，不是自然日",
+    "zh-Hant": "數的是真要上幾天班，不是自然日",
+    "en": "Counts the workdays you really have left, make-up days included",
+    "ja": "本当に出勤する日数で数えます（振替出勤込み）",
+    "ko": "진짜 출근해야 하는 날로 셉니다 (대체 근무 포함)",
+    "de": "Zählt die echten Arbeitstage, inklusive Ausgleichstage",
+    "fr": "Compte les vrais jours travaillés, rattrapages inclus",
+    "es": "Cuenta los días laborables reales, con los de recuperación"
+  },
+  "aliases": [
+    {
+      "zh-Hans": "下个假期",
+      "zh-Hant": "下個假期",
+      "en": "next holiday",
+      "ja": "次の祝日",
+      "ko": "다음 휴일",
+      "de": "nächster Feiertag",
+      "fr": "prochain jour férié",
+      "es": "próximo festivo"
+    },
+    {
+      "zh-Hans": "发薪日",
+      "zh-Hant": "發薪日",
+      "en": "payday",
+      "ja": "給料日",
+      "ko": "월급날",
+      "de": "Zahltag",
+      "fr": "jour de paie",
+      "es": "día de cobro"
+    },
+    {
+      "zh-Hans": "放假倒计时",
+      "zh-Hant": "放假倒數",
+      "en": "holiday countdown",
+      "ja": "休みカウントダウン",
+      "ko": "휴일 카운트다운",
+      "de": "Feiertags-Countdown",
+      "fr": "compte à rebours des congés",
+      "es": "cuenta atrás de vacaciones"
+    }
+  ],
+  "icon": {
+    "path": "M12 16 H52 V52 H12 Z M12 28 H52 M22 10 V20 M42 10 V20 M24 40 L30 46 L42 34",
+    "tint": "dateTime"
+  },
+  "category": "life",
+  "triggers": {
+    "keyword": [
+      "還有幾天放假",
+      "几天放假",
+      "下个假期",
+      "下個假期",
+      "放假倒计时",
+      "放假倒數",
+      "發薪日",
+      "发薪日",
+      "还有几天发工资",
+      "還有幾天發工資",
+      "还有几天发薪",
+      "payday",
+      "放假前还要上几天班",
+      "还要上几天班才放假",
+      "离放假还要上几天班",
+      "假期倒计时",
+      "假期倒數",
+      "下个假期还有几天",
+      "下個假期還有幾天",
+      "workdays until holiday"
+    ],
+    "pinyin": [
+      "下个假期",
+      "发薪日",
+      "放假倒计时"
+    ]
+  },
+  "surfaces": [
+    "row",
+    "live",
+    "share"
+  ],
+  "capabilities": [
+    "calendar"
+  ],
+  "refresh": 1,
+  "defaultOn": true,
+  "settings": [
+    {
+      "id": "payday",
+      "kind": "number",
+      "label": {
+        "zh-Hans": "发薪日（每月几号，可不填）",
+        "zh-Hant": "發薪日（每月幾號，可不填）",
+        "en": "Payday (day of the month, optional)",
+        "ja": "給料日（毎月何日・空欄可）",
+        "ko": "월급날 (매달 며칠, 비워도 됨)",
+        "de": "Zahltag (Tag des Monats, optional)",
+        "fr": "Jour de paie (jour du mois, facultatif)",
+        "es": "Día de cobro (día del mes, opcional)"
+      },
+      "suffix": {
+        "zh-Hans": "号",
+        "zh-Hant": "號",
+        "en": "th",
+        "ja": "日",
+        "ko": "일",
+        "de": ". des Monats",
+        "fr": "du mois",
+        "es": "del mes"
+      },
+      "placeholder": {
+        "zh-Hans": "遇周末或假日自动提前",
+        "zh-Hant": "遇週末或假日自動提前",
+        "en": "Moves earlier on weekends and holidays",
+        "ja": "休日の場合は前倒し",
+        "ko": "주말·휴일이면 앞당겨요",
+        "de": "Fällt auf Wochenende oder Feiertag: früher",
+        "fr": "Avancé si week-end ou jour férié",
+        "es": "Se adelanta en fin de semana o festivo"
+      }
+    }
+  ]
+}

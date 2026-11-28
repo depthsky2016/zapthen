@@ -1,0 +1,146 @@
+{
+  "id": "leave-planner",
+  "version": "1.0.0",
+  "api": 1,
+  "minApp": "0.53.1",
+  "title": {
+    "zh-Hans": "拼假",
+    "zh-Hant": "拼假",
+    "en": "Bridge-Day Planner",
+    "ja": "連休プランナー",
+    "ko": "연휴 만들기",
+    "de": "Brückentag-Planer",
+    "fr": "Ponts et congés",
+    "es": "Planificador de puentes"
+  },
+  "subtitle": {
+    "zh-Hans": "请 3 休 13：怎么请假最划算",
+    "zh-Hant": "請 3 休 13：怎麼請假最划算",
+    "en": "Take 3 days, get 13 off: the best way to use your leave",
+    "ja": "3 日休んで 13 連休。一番お得な休み方",
+    "ko": "3일 쉬고 13일 연휴, 가장 알뜰한 휴가 계획",
+    "de": "3 Tage nehmen, 13 frei: so lohnt sich der Urlaub",
+    "fr": "Poser 3 jours pour 13 de repos : le meilleur plan",
+    "es": "Pide 3 días y descansa 13: el mejor plan"
+  },
+  "aliases": [
+    {
+      "zh-Hans": "请几天休几天",
+      "zh-Hant": "請幾天休幾天",
+      "en": "bridge days",
+      "ja": "連休の取り方",
+      "ko": "연휴 계획",
+      "de": "Brückentage",
+      "fr": "ponts",
+      "es": "puentes"
+    },
+    {
+      "zh-Hans": "怎么请假最划算",
+      "zh-Hant": "怎麼請假最划算",
+      "en": "best way to take leave",
+      "ja": "お得な休み方",
+      "ko": "휴가 잘 쓰는 법",
+      "de": "Urlaub clever planen",
+      "fr": "meilleur plan de congés",
+      "es": "mejor plan de vacaciones"
+    },
+    {
+      "zh-Hans": "国庆怎么请",
+      "zh-Hant": "國慶怎麼請",
+      "en": "holiday leave plan",
+      "ja": "連休プラン",
+      "ko": "연휴 휴가 계획",
+      "de": "Feiertags-Urlaubsplan",
+      "fr": "plan de congés",
+      "es": "plan de vacaciones"
+    }
+  ],
+  "icon": {
+    "path": "M6 44 H58 M12 44 V32 C12 18 24 14 32 24 C40 14 52 18 52 32 V44 M32 24 V44 M22 44 V36 M42 44 V36",
+    "tint": "dateTime"
+  },
+  "category": "life",
+  "triggers": {
+    "keyword": [
+      "拼假",
+      "拼假攻略",
+      "请几天休几天",
+      "請幾天休幾天",
+      "怎么请假最划算",
+      "怎麼請假最划算",
+      "请假攻略",
+      "請假攻略",
+      "请假方案",
+      "假期攻略",
+      "bridge days",
+      "leave planner"
+    ],
+    "prefix": [
+      "拼假",
+      "国庆怎么请",
+      "國慶怎麼請",
+      "五一怎么请",
+      "五一怎麼請",
+      "春节怎么请",
+      "春節怎麼請",
+      "端午怎么请",
+      "端午怎麼請",
+      "中秋怎么请",
+      "中秋怎麼請",
+      "清明怎么请",
+      "清明怎麼請",
+      "元旦怎么请",
+      "元旦怎麼請"
+    ],
+    "pinyin": [
+      "拼假",
+      "请几天休几天"
+    ]
+  },
+  "surfaces": [
+    "row",
+    "form",
+    "share"
+  ],
+  "capabilities": [
+    "calendar"
+  ],
+  "defaultOn": false,
+  "settings": [
+    {
+      "id": "maxLeave",
+      "kind": "number",
+      "default": "5",
+      "label": {
+        "zh-Hans": "最多愿意请几天",
+        "zh-Hant": "最多願意請幾天",
+        "en": "Most days you’re willing to take",
+        "ja": "休めるのは最大何日",
+        "ko": "최대 며칠까지 쓸 수 있나요",
+        "de": "Höchstens so viele Urlaubstage",
+        "fr": "Jours posables au maximum",
+        "es": "Máximo de días que pides"
+      },
+      "suffix": {
+        "zh-Hans": "天",
+        "zh-Hant": "天",
+        "en": "days",
+        "ja": "日",
+        "ko": "일",
+        "de": "Tage",
+        "fr": "jours",
+        "es": "días"
+      },
+      "placeholder": {
+        "zh-Hans": "默认 5，最多 15",
+        "zh-Hant": "預設 5，最多 15",
+        "en": "Default 5, up to 15",
+        "ja": "初期値 5、最大 15",
+        "ko": "기본 5, 최대 15",
+        "de": "Standard 5, höchstens 15",
+        "fr": "5 par défaut, 15 au plus",
+        "es": "5 por defecto, hasta 15"
+      }
+    }
+  ]
+}

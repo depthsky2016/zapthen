@@ -1,0 +1,554 @@
+{
+ "_说明": "由 scripts/gen_fun_pack_tests.py 独立复算生成，勿手改。expect 的键是点分路径（blocks.0.text），值可以是 {approx,tol}；键 \"\" 表示整个返回值",
+ "cases": [
+  {
+   "name": "中午 12 点：今天吃什么 → 午饭",
+   "fn": "answer",
+   "now": "2026-11-03T12:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {
+    "diet": "none"
+   },
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "今天吃什么"
+   ],
+   "expect": {
+    "0.title": "中午吃：披萨加例汤",
+    "0.detail": "不辣 · 回车打开，可以再抽一个、生成分享图",
+    "0.copy": "今天中午吃披萨加例汤",
+    "0.opens": true
+   }
+  },
+  {
+   "name": "早上 8 点 → 早饭",
+   "fn": "answer",
+   "now": "2026-11-03T08:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {
+    "diet": "none"
+   },
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "今天吃什么"
+   ],
+   "expect": {
+    "0.title": "早上吃：锅贴",
+    "0.detail": "不辣 · 回车打开，可以再抽一个、生成分享图",
+    "0.copy": "今天早上吃锅贴",
+    "0.opens": true
+   }
+  },
+  {
+   "name": "晚上 19 点 → 晚饭",
+   "fn": "answer",
+   "now": "2026-11-03T19:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {
+    "diet": "none"
+   },
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "今天吃什么"
+   ],
+   "expect": {
+    "0.title": "晚上吃：糖醋排骨",
+    "0.detail": "不辣 · 回车打开，可以再抽一个、生成分享图",
+    "0.copy": "今天晚上吃糖醋排骨",
+    "0.opens": true
+   }
+  },
+  {
+   "name": "下午 4 点 → 饮品",
+   "fn": "answer",
+   "now": "2026-11-03T16:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {
+    "diet": "none"
+   },
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "喝点什么"
+   ],
+   "expect": {
+    "0.title": "喝：拿铁",
+    "0.detail": "回车打开，可以再抽一个、生成分享图",
+    "0.copy": "今天喝拿铁",
+    "0.opens": true
+   }
+  },
+  {
+   "name": "中午问「晚饭吃什么」→ 以问的为准",
+   "fn": "answer",
+   "now": "2026-11-03T12:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {
+    "diet": "none"
+   },
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "晚饭吃什么"
+   ],
+   "expect": {
+    "0.title": "晚上吃：糖醋排骨",
+    "0.detail": "不辣 · 回车打开，可以再抽一个、生成分享图",
+    "0.copy": "今天晚上吃糖醋排骨",
+    "0.opens": true
+   }
+  },
+  {
+   "name": "夜里 23 点 → 夜宵归晚饭",
+   "fn": "answer",
+   "now": "2026-11-03T23:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {
+    "diet": "none"
+   },
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "吃什么"
+   ],
+   "expect": {
+    "0.title": "晚上吃：糖醋排骨",
+    "0.detail": "不辣 · 回车打开，可以再抽一个、生成分享图",
+    "0.copy": "今天晚上吃糖醋排骨",
+    "0.opens": true
+   }
+  },
+  {
+   "name": "凌晨 2 点 → 夜宵归晚饭",
+   "fn": "answer",
+   "now": "2026-11-04T02:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {
+    "diet": "none"
+   },
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "吃啥"
+   ],
+   "expect": {
+    "0.title": "晚上吃：韩式烤肉",
+    "0.detail": "不辣 · 回车打开，可以再抽一个、生成分享图",
+    "0.copy": "今天晚上吃韩式烤肉",
+    "0.opens": true
+   }
+  },
+  {
+   "name": "素食 + 午饭：只出素的",
+   "fn": "answer",
+   "now": "2026-11-03T12:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {
+    "diet": "veg"
+   },
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "中午吃啥"
+   ],
+   "expect": {
+    "0.title": "中午吃：素菜便当",
+    "0.detail": "素 · 回车打开，可以再抽一个、生成分享图",
+    "0.copy": "今天中午吃素菜便当",
+    "0.opens": true
+   }
+  },
+  {
+   "name": "不吃辣 + 晚饭",
+   "fn": "answer",
+   "now": "2026-11-03T19:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {
+    "diet": "noSpicy"
+   },
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "晚饭吃什么"
+   ],
+   "expect": {
+    "0.title": "晚上吃：红烧鸡翅",
+    "0.detail": "不辣 · 回车打开，可以再抽一个、生成分享图",
+    "0.copy": "今天晚上吃红烧鸡翅",
+    "0.opens": true
+   }
+  },
+  {
+   "name": "不吃辣也不吃海鲜 + 晚饭（另一天）",
+   "fn": "answer",
+   "now": "2026-11-05T19:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {
+    "diet": "noSpicySeafood"
+   },
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "晚饭吃什么"
+   ],
+   "expect": {
+    "0.title": "晚上吃：韩式烤肉",
+    "0.detail": "不辣 · 回车打开，可以再抽一个、生成分享图",
+    "0.copy": "今天晚上吃韩式烤肉",
+    "0.opens": true
+   }
+  },
+  {
+   "name": "最近吃过的不再出现（把第一次的结果放进历史）",
+   "fn": "answer",
+   "now": "2026-11-03T12:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {
+    "diet": "none"
+   },
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "今天吃什么"
+   ],
+   "expect": {
+    "0.title": "中午吃：土豆牛腩饭",
+    "0.detail": "不辣 · 回车打开，可以再抽一个、生成分享图",
+    "0.copy": "今天中午吃土豆牛腩饭",
+    "0.opens": true
+   },
+   "store": {
+    "h": "披萨加例汤"
+   }
+  },
+  {
+   "name": "最近 7 次都在历史里：从剩下的里面抽",
+   "fn": "answer",
+   "now": "2026-11-03T12:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {
+    "diet": "none"
+   },
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "今天吃什么"
+   ],
+   "expect": {
+    "0.title": "中午吃：素菜便当",
+    "0.detail": "素 · 回车打开，可以再抽一个、生成分享图",
+    "0.copy": "今天中午吃素菜便当",
+    "0.opens": true
+   },
+   "store": {
+    "h": "兰州拉面|黄焖鸡米饭|麻辣烫|蒸饺配拌面|卤肉饭|牛肉面|重庆小面"
+   }
+  },
+  {
+   "name": "今天这顿已经抽中过：沿用，不重抽",
+   "fn": "answer",
+   "now": "2026-11-03T12:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "今天吃什么"
+   ],
+   "expect": {
+    "0.title": "中午吃：黄焖鸡米饭",
+    "0.detail": "不辣 · 回车打开，可以再抽一个、生成分享图"
+   },
+   "store": {
+    "cur": "20261103:l|0|黄焖鸡米饭"
+   }
+  },
+  {
+   "name": "English：只说一句，不出行",
+   "fn": "answer",
+   "now": "2026-11-03T12:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "en",
+   "settings": {},
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "what to eat"
+   ],
+   "expect": {
+    "": []
+   }
+  },
+  {
+   "name": "English render：说明这是中文饮食",
+   "fn": "render",
+   "now": "2026-11-03T12:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "en",
+   "settings": {},
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    {}
+   ],
+   "expect": {
+    "blocks.0.type": "note",
+    "blocks.0.text": "This tool’s menu is Chinese cuisine and only works in the Chinese interface"
+   }
+  },
+  {
+   "name": "小窗：午饭，大字 + 一句话 + 再抽 / 复制",
+   "fn": "render",
+   "now": "2026-11-03T12:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    {}
+   ],
+   "expect": {
+    "blocks.0.type": "hero",
+    "blocks.0.text": "披萨加例汤",
+    "blocks.0.caption": "中午吃这个",
+    "blocks.1.text": "中午就它了，吃完记得起来走两步。",
+    "blocks.1.tone": "accent",
+    "blocks.2.label": "口味",
+    "blocks.2.text": "不辣",
+    "blocks.3.action": "reroll",
+    "blocks.3.text": "再抽一个",
+    "blocks.4.action": "copy",
+    "blocks.4.payload": "今天中午吃披萨加例汤"
+   }
+  },
+  {
+   "name": "小窗：再抽一个（nonce 1，不重复刚才那个）",
+   "fn": "render",
+   "now": "2026-11-03T12:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    {
+     "event": "reroll"
+    }
+   ],
+   "expect": {
+    "blocks.0.text": "烧鸭饭",
+    "blocks.2.text": "不辣",
+    "blocks.3.label": "最近吃过",
+    "blocks.3.text": "披萨加例汤"
+   },
+   "store": {
+    "cur": "20261103:l|0|披萨加例汤",
+    "h": "披萨加例汤"
+   }
+  },
+  {
+   "name": "小窗：没点再抽，重复渲染结果不变",
+   "fn": "render",
+   "now": "2026-11-03T12:00:45+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    {}
+   ],
+   "expect": {
+    "blocks.0.text": "披萨加例汤",
+    "blocks.0.caption": "中午吃这个"
+   },
+   "store": {
+    "cur": "20261103:l|0|披萨加例汤",
+    "h": "披萨加例汤"
+   }
+  },
+  {
+   "name": "小窗：面板里刚问过晚饭（5 分钟内），接着给晚饭",
+   "fn": "render",
+   "now": "2026-11-03T12:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    {}
+   ],
+   "expect": {
+    "blocks.0.text": "糖醋排骨",
+    "blocks.0.caption": "晚上吃这个"
+   },
+   "store": {
+    "q": "d|1793678310000"
+   }
+  },
+  {
+   "name": "小窗：面板里的餐次过期（超过 5 分钟）按现在的时间",
+   "fn": "render",
+   "now": "2026-11-03T12:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    {}
+   ],
+   "expect": {
+    "blocks.0.text": "披萨加例汤",
+    "blocks.0.caption": "中午吃这个"
+   },
+   "store": {
+    "q": "d|1793677200000"
+   }
+  },
+  {
+   "name": "小窗：下拉选了饮品，盖过面板的餐次",
+   "fn": "render",
+   "now": "2026-11-03T12:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    {
+     "meal": "k"
+    }
+   ],
+   "expect": {
+    "blocks.0.text": "拿铁",
+    "blocks.0.caption": "来一杯这个"
+   },
+   "store": {
+    "q": "d|1793678370000"
+   }
+  },
+  {
+   "name": "繁体界面也能用",
+   "fn": "answer",
+   "now": "2026-11-03T12:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hant",
+   "settings": {},
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "今天吃什麼"
+   ],
+   "expect": {
+    "0.title": "中午吃：披萨加例汤"
+   }
+  }
+ ]
+}

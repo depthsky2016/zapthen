@@ -1,0 +1,275 @@
+{
+  "id": "what-to-eat",
+  "version": "1.0.0",
+  "api": 1,
+  "minApp": "0.53.1",
+  "title": {
+    "zh-Hans": "今天吃什么",
+    "zh-Hant": "今天吃什麼",
+    "en": "What to Eat",
+    "ja": "今日のごはん",
+    "ko": "오늘 뭐 먹지",
+    "de": "Was essen wir?",
+    "fr": "On mange quoi ?",
+    "es": "¿Qué comemos?"
+  },
+  "subtitle": {
+    "zh-Hans": "替你抽一个，最近 7 次不重复",
+    "zh-Hant": "替你抽一個，最近 7 次不重複",
+    "en": "Picks one for you, no repeats in the last 7",
+    "ja": "代わりに1つ選びます（直近7回は重複なし）",
+    "ko": "대신 골라 드려요 (최근 7번은 겹치지 않아요)",
+    "de": "Wählt eins für dich, keine Wiederholung der letzten 7",
+    "fr": "Choisit pour vous, sans répéter les 7 derniers",
+    "es": "Elige por ti, sin repetir los últimos 7"
+  },
+  "aliases": [
+    {
+      "zh-Hans": "中午吃啥",
+      "zh-Hant": "中午吃啥",
+      "en": "lunch idea",
+      "ja": "お昼ごはん",
+      "ko": "점심 메뉴",
+      "de": "Mittagessen",
+      "fr": "idée de déjeuner",
+      "es": "idea de comida"
+    },
+    {
+      "zh-Hans": "晚饭吃什么",
+      "zh-Hant": "晚飯吃什麼",
+      "en": "dinner idea",
+      "ja": "夕ごはん",
+      "ko": "저녁 메뉴",
+      "de": "Abendessen",
+      "fr": "idée de dîner",
+      "es": "idea de cena"
+    },
+    {
+      "zh-Hans": "喝点什么",
+      "zh-Hant": "喝點什麼",
+      "en": "what to drink",
+      "ja": "何を飲む",
+      "ko": "뭐 마실까",
+      "de": "Was trinken?",
+      "fr": "quoi boire",
+      "es": "qué beber"
+    }
+  ],
+  "icon": {
+    "path": "M10 30 H54 C54 44 44 54 32 54 C20 54 10 44 10 30 Z M24 12 C20 18 28 20 24 26 M36 12 C32 18 40 20 36 26 M6 30 H58",
+    "tint": "fun"
+  },
+  "category": "life",
+  "triggers": {
+    "keyword": [
+      "今天吃什么",
+      "今天吃啥",
+      "今天吃什麼",
+      "中午吃啥",
+      "中午吃什么",
+      "中午吃什麼",
+      "午饭吃什么",
+      "午飯吃什麼",
+      "午餐吃什么",
+      "晚饭吃什么",
+      "晚飯吃什麼",
+      "晚餐吃什么",
+      "晚上吃什么",
+      "晚饭吃啥",
+      "早饭吃什么",
+      "早餐吃什么",
+      "早飯吃什麼",
+      "夜宵吃什么",
+      "宵夜吃什麼",
+      "吃什么",
+      "吃什麼",
+      "吃啥",
+      "喝点什么",
+      "喝點什麼",
+      "喝什么",
+      "喝什麼"
+    ],
+    "pinyin": [
+      "今天吃什么",
+      "中午吃啥",
+      "喝点什么"
+    ]
+  },
+  "surfaces": [
+    "row",
+    "form",
+    "share"
+  ],
+  "capabilities": [
+    "store"
+  ],
+  "defaultOn": true,
+  "settings": [
+    {
+      "id": "diet",
+      "kind": "choice",
+      "default": "none",
+      "label": {
+        "zh-Hans": "忌口",
+        "zh-Hant": "忌口",
+        "en": "Dietary limits",
+        "ja": "食べ物の制限",
+        "ko": "식단 제한",
+        "de": "Ernährung",
+        "fr": "Régime",
+        "es": "Restricciones"
+      },
+      "choices": [
+        {
+          "value": "none",
+          "label": {
+            "zh-Hans": "都吃",
+            "zh-Hant": "都吃",
+            "en": "Eat anything",
+            "ja": "なんでも食べる",
+            "ko": "다 먹어요",
+            "de": "Alles",
+            "fr": "Tout",
+            "es": "De todo"
+          }
+        },
+        {
+          "value": "noSpicy",
+          "label": {
+            "zh-Hans": "不吃辣",
+            "zh-Hant": "不吃辣",
+            "en": "No spicy food",
+            "ja": "辛いものなし",
+            "ko": "매운 것 제외",
+            "de": "Nichts Scharfes",
+            "fr": "Pas de piquant",
+            "es": "Nada picante"
+          }
+        },
+        {
+          "value": "noSeafood",
+          "label": {
+            "zh-Hans": "不吃海鲜",
+            "zh-Hant": "不吃海鮮",
+            "en": "No seafood",
+            "ja": "海鮮なし",
+            "ko": "해산물 제외",
+            "de": "Keine Meeresfrüchte",
+            "fr": "Pas de fruits de mer",
+            "es": "Sin marisco"
+          }
+        },
+        {
+          "value": "noSpicySeafood",
+          "label": {
+            "zh-Hans": "不吃辣也不吃海鲜",
+            "zh-Hant": "不吃辣也不吃海鮮",
+            "en": "No spicy food, no seafood",
+            "ja": "辛いものも海鮮もなし",
+            "ko": "매운 것·해산물 제외",
+            "de": "Nichts Scharfes, keine Meeresfrüchte",
+            "fr": "Ni piquant ni fruits de mer",
+            "es": "Sin picante ni marisco"
+          }
+        },
+        {
+          "value": "veg",
+          "label": {
+            "zh-Hans": "素食",
+            "zh-Hant": "素食",
+            "en": "Vegetarian",
+            "ja": "ベジタリアン",
+            "ko": "채식",
+            "de": "Vegetarisch",
+            "fr": "Végétarien",
+            "es": "Vegetariano"
+          }
+        }
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "id": "meal",
+      "kind": "choice",
+      "default": "auto",
+      "label": {
+        "zh-Hans": "吃哪一顿",
+        "zh-Hant": "吃哪一頓",
+        "en": "Which meal",
+        "ja": "どの食事",
+        "ko": "어느 끼니",
+        "de": "Welche Mahlzeit",
+        "fr": "Quel repas",
+        "es": "Qué comida"
+      },
+      "choices": [
+        {
+          "value": "auto",
+          "label": {
+            "zh-Hans": "按现在的时间",
+            "zh-Hant": "按現在的時間",
+            "en": "By the current time",
+            "ja": "今の時間で",
+            "ko": "지금 시간 기준",
+            "de": "Nach der Uhrzeit",
+            "fr": "Selon l’heure",
+            "es": "Según la hora"
+          }
+        },
+        {
+          "value": "b",
+          "label": {
+            "zh-Hans": "早饭",
+            "zh-Hant": "早飯",
+            "en": "Breakfast",
+            "ja": "朝ごはん",
+            "ko": "아침",
+            "de": "Frühstück",
+            "fr": "Petit-déjeuner",
+            "es": "Desayuno"
+          }
+        },
+        {
+          "value": "l",
+          "label": {
+            "zh-Hans": "午饭",
+            "zh-Hant": "午飯",
+            "en": "Lunch",
+            "ja": "昼ごはん",
+            "ko": "점심",
+            "de": "Mittagessen",
+            "fr": "Déjeuner",
+            "es": "Almuerzo"
+          }
+        },
+        {
+          "value": "d",
+          "label": {
+            "zh-Hans": "晚饭",
+            "zh-Hant": "晚飯",
+            "en": "Dinner",
+            "ja": "夕ごはん",
+            "ko": "저녁",
+            "de": "Abendessen",
+            "fr": "Dîner",
+            "es": "Cena"
+          }
+        },
+        {
+          "value": "k",
+          "label": {
+            "zh-Hans": "饮品",
+            "zh-Hant": "飲品",
+            "en": "A drink",
+            "ja": "飲み物",
+            "ko": "음료",
+            "de": "Ein Getränk",
+            "fr": "Une boisson",
+            "es": "Una bebida"
+          }
+        }
+      ]
+    }
+  ]
+}

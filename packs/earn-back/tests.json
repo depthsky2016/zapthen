@@ -1,0 +1,742 @@
+{
+ "_说明": "由 scripts/gen_fun_pack_tests.py 独立复算生成，勿手改。expect 的键是点分路径（blocks.0.text），值可以是 {approx,tol}；键 \"\" 表示整个返回值",
+ "cases": [
+  {
+   "name": "买 3999 要上多久班（周二 10:00）",
+   "fn": "answer",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "买 3999 要上多久班"
+   ],
+   "expect": {
+    "0.title": "买 ¥3,999 要上 5.8 天班",
+    "0.detail": "约 46.4 小时的工资 · 从今天开始攒，11月10日 周二攒够",
+    "0.copy": "买 ¥3,999 要上 5.8 天班",
+    "0.opens": true
+   }
+  },
+  {
+   "name": "iPhone 要上几天班（用一部新手机的参考价，月薪 16000）",
+   "fn": "answer",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "16000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "iPhone 要上几天班"
+   ],
+   "expect": {
+    "0.title": "买 ¥5,000 要上 6.8 天班",
+    "0.detail": "约 54.4 小时的工资 · 从今天开始攒，11月11日 周三攒够",
+    "0.copy": "买 ¥5,000 要上 6.8 天班",
+    "0.opens": true
+   }
+  },
+  {
+   "name": "买 3.5万（万 = 10000）",
+   "fn": "answer",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "买 3.5万 要上多久班"
+   ],
+   "expect": {
+    "0.title": "买 ¥35,000 要上 50.8 天班",
+    "0.detail": "约 406 小时的工资 · 从今天开始攒，1月12日 周二攒够",
+    "0.copy": "买 ¥35,000 要上 50.8 天班",
+    "0.opens": true
+   }
+  },
+  {
+   "name": "买 30：不到一小时，按分钟说",
+   "fn": "answer",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "买 30"
+   ],
+   "expect": {
+    "0.title": "买 ¥30 要上 21 分钟",
+    "0.detail": "约 0.3 小时的工资 · 从今天开始攒，11月3日 周二攒够",
+    "0.copy": "买 ¥30 要上 21 分钟",
+    "0.opens": true
+   }
+  },
+  {
+   "name": "买 400：几小时几分钟",
+   "fn": "answer",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "买 400"
+   ],
+   "expect": {
+    "0.title": "买 ¥400 要上 4 小时 38 分钟",
+    "0.detail": "约 4.6 小时的工资 · 从今天开始攒，11月3日 周二攒够",
+    "0.copy": "买 ¥400 要上 4 小时 38 分钟",
+    "0.opens": true
+   }
+  },
+  {
+   "name": "买菜：撞上前缀但没有价格，不出行",
+   "fn": "answer",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "买菜"
+   ],
+   "expect": {
+    "": []
+   }
+  },
+  {
+   "name": "手机壳：不是在问要上几天班，不出行",
+   "fn": "answer",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "手机壳"
+   ],
+   "expect": {
+    "": []
+   }
+  },
+  {
+   "name": "没填月薪（answer）",
+   "fn": "answer",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "买 3999"
+   ],
+   "expect": {
+    "0.title": "先填月薪，才能算要上多久班",
+    "0.opens": true
+   }
+  },
+  {
+   "name": "没填月薪（render）：一句话 + 去设置按钮",
+   "fn": "render",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    {}
+   ],
+   "expect": {
+    "blocks.0.type": "note",
+    "blocks.1.type": "button",
+    "blocks.1.action": "open-settings"
+   }
+  },
+  {
+   "name": "周六起算：从下周一数起",
+   "fn": "answer",
+   "now": "2026-11-07T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {
+    "2026-01-01": "off:元旦",
+    "2026-01-02": "off:元旦",
+    "2026-01-03": "off:元旦",
+    "2026-01-04": "work:元旦",
+    "2026-02-14": "work:春节",
+    "2026-02-15": "off:春节",
+    "2026-02-16": "off:春节",
+    "2026-02-17": "off:春节",
+    "2026-02-18": "off:春节",
+    "2026-02-19": "off:春节",
+    "2026-02-20": "off:春节",
+    "2026-02-21": "off:春节",
+    "2026-02-22": "off:春节",
+    "2026-02-23": "off:春节",
+    "2026-02-28": "work:春节",
+    "2026-04-04": "off:清明节",
+    "2026-04-05": "off:清明节",
+    "2026-04-06": "off:清明节",
+    "2026-05-01": "off:劳动节",
+    "2026-05-02": "off:劳动节",
+    "2026-05-03": "off:劳动节",
+    "2026-05-04": "off:劳动节",
+    "2026-05-05": "off:劳动节",
+    "2026-05-09": "work:劳动节",
+    "2026-06-19": "off:端午节",
+    "2026-06-20": "off:端午节",
+    "2026-06-21": "off:端午节",
+    "2026-09-20": "work:国庆节",
+    "2026-09-25": "off:中秋节",
+    "2026-09-26": "off:中秋节",
+    "2026-09-27": "off:中秋节",
+    "2026-10-01": "off:国庆节",
+    "2026-10-02": "off:国庆节",
+    "2026-10-03": "off:国庆节",
+    "2026-10-04": "off:国庆节",
+    "2026-10-05": "off:国庆节",
+    "2026-10-06": "off:国庆节",
+    "2026-10-07": "off:国庆节",
+    "2026-10-10": "work:国庆节"
+   },
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "买 3999"
+   ],
+   "expect": {
+    "0.title": "买 ¥3,999 要上 5.8 天班",
+    "0.detail": "约 46.4 小时的工资 · 从今天开始攒，11月16日 周一攒够",
+    "0.copy": "买 ¥3,999 要上 5.8 天班",
+    "0.opens": true
+   }
+  },
+  {
+   "name": "国庆前：数到的上班日跳过放假（2000 → 9/30）",
+   "fn": "answer",
+   "now": "2026-09-28T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {
+    "2026-01-01": "off:元旦",
+    "2026-01-02": "off:元旦",
+    "2026-01-03": "off:元旦",
+    "2026-01-04": "work:元旦",
+    "2026-02-14": "work:春节",
+    "2026-02-15": "off:春节",
+    "2026-02-16": "off:春节",
+    "2026-02-17": "off:春节",
+    "2026-02-18": "off:春节",
+    "2026-02-19": "off:春节",
+    "2026-02-20": "off:春节",
+    "2026-02-21": "off:春节",
+    "2026-02-22": "off:春节",
+    "2026-02-23": "off:春节",
+    "2026-02-28": "work:春节",
+    "2026-04-04": "off:清明节",
+    "2026-04-05": "off:清明节",
+    "2026-04-06": "off:清明节",
+    "2026-05-01": "off:劳动节",
+    "2026-05-02": "off:劳动节",
+    "2026-05-03": "off:劳动节",
+    "2026-05-04": "off:劳动节",
+    "2026-05-05": "off:劳动节",
+    "2026-05-09": "work:劳动节",
+    "2026-06-19": "off:端午节",
+    "2026-06-20": "off:端午节",
+    "2026-06-21": "off:端午节",
+    "2026-09-20": "work:国庆节",
+    "2026-09-25": "off:中秋节",
+    "2026-09-26": "off:中秋节",
+    "2026-09-27": "off:中秋节",
+    "2026-10-01": "off:国庆节",
+    "2026-10-02": "off:国庆节",
+    "2026-10-03": "off:国庆节",
+    "2026-10-04": "off:国庆节",
+    "2026-10-05": "off:国庆节",
+    "2026-10-06": "off:国庆节",
+    "2026-10-07": "off:国庆节",
+    "2026-10-10": "work:国庆节"
+   },
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "买 2000"
+   ],
+   "expect": {
+    "0.title": "买 ¥2,000 要上 2.9 天班",
+    "0.detail": "约 23.2 小时的工资 · 从今天开始攒，9月30日 周三攒够",
+    "0.copy": "买 ¥2,000 要上 2.9 天班",
+    "0.opens": true
+   }
+  },
+  {
+   "name": "国庆前：3000 要数过 7 天长假（→ 10/9）",
+   "fn": "answer",
+   "now": "2026-09-28T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {
+    "2026-01-01": "off:元旦",
+    "2026-01-02": "off:元旦",
+    "2026-01-03": "off:元旦",
+    "2026-01-04": "work:元旦",
+    "2026-02-14": "work:春节",
+    "2026-02-15": "off:春节",
+    "2026-02-16": "off:春节",
+    "2026-02-17": "off:春节",
+    "2026-02-18": "off:春节",
+    "2026-02-19": "off:春节",
+    "2026-02-20": "off:春节",
+    "2026-02-21": "off:春节",
+    "2026-02-22": "off:春节",
+    "2026-02-23": "off:春节",
+    "2026-02-28": "work:春节",
+    "2026-04-04": "off:清明节",
+    "2026-04-05": "off:清明节",
+    "2026-04-06": "off:清明节",
+    "2026-05-01": "off:劳动节",
+    "2026-05-02": "off:劳动节",
+    "2026-05-03": "off:劳动节",
+    "2026-05-04": "off:劳动节",
+    "2026-05-05": "off:劳动节",
+    "2026-05-09": "work:劳动节",
+    "2026-06-19": "off:端午节",
+    "2026-06-20": "off:端午节",
+    "2026-06-21": "off:端午节",
+    "2026-09-20": "work:国庆节",
+    "2026-09-25": "off:中秋节",
+    "2026-09-26": "off:中秋节",
+    "2026-09-27": "off:中秋节",
+    "2026-10-01": "off:国庆节",
+    "2026-10-02": "off:国庆节",
+    "2026-10-03": "off:国庆节",
+    "2026-10-04": "off:国庆节",
+    "2026-10-05": "off:国庆节",
+    "2026-10-06": "off:国庆节",
+    "2026-10-07": "off:国庆节",
+    "2026-10-10": "work:国庆节"
+   },
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "买 3000"
+   ],
+   "expect": {
+    "0.title": "买 ¥3,000 要上 4.4 天班",
+    "0.detail": "约 34.8 小时的工资 · 从今天开始攒，10月9日 周五攒够",
+    "0.copy": "买 ¥3,000 要上 4.4 天班",
+    "0.opens": true
+   }
+  },
+  {
+   "name": "调休上班的周六也算上班日（10/10）",
+   "fn": "answer",
+   "now": "2026-10-08T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {
+    "2026-01-01": "off:元旦",
+    "2026-01-02": "off:元旦",
+    "2026-01-03": "off:元旦",
+    "2026-01-04": "work:元旦",
+    "2026-02-14": "work:春节",
+    "2026-02-15": "off:春节",
+    "2026-02-16": "off:春节",
+    "2026-02-17": "off:春节",
+    "2026-02-18": "off:春节",
+    "2026-02-19": "off:春节",
+    "2026-02-20": "off:春节",
+    "2026-02-21": "off:春节",
+    "2026-02-22": "off:春节",
+    "2026-02-23": "off:春节",
+    "2026-02-28": "work:春节",
+    "2026-04-04": "off:清明节",
+    "2026-04-05": "off:清明节",
+    "2026-04-06": "off:清明节",
+    "2026-05-01": "off:劳动节",
+    "2026-05-02": "off:劳动节",
+    "2026-05-03": "off:劳动节",
+    "2026-05-04": "off:劳动节",
+    "2026-05-05": "off:劳动节",
+    "2026-05-09": "work:劳动节",
+    "2026-06-19": "off:端午节",
+    "2026-06-20": "off:端午节",
+    "2026-06-21": "off:端午节",
+    "2026-09-20": "work:国庆节",
+    "2026-09-25": "off:中秋节",
+    "2026-09-26": "off:中秋节",
+    "2026-09-27": "off:中秋节",
+    "2026-10-01": "off:国庆节",
+    "2026-10-02": "off:国庆节",
+    "2026-10-03": "off:国庆节",
+    "2026-10-04": "off:国庆节",
+    "2026-10-05": "off:国庆节",
+    "2026-10-06": "off:国庆节",
+    "2026-10-07": "off:国庆节",
+    "2026-10-10": "work:国庆节"
+   },
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "买 1800"
+   ],
+   "expect": {
+    "0.title": "买 ¥1,800 要上 2.6 天班",
+    "0.detail": "约 20.9 小时的工资 · 从今天开始攒，10月10日 周六攒够",
+    "0.copy": "买 ¥1,800 要上 2.6 天班",
+    "0.opens": true
+   }
+  },
+  {
+   "name": "只填时薪：时薪 100 → 一天 700",
+   "fn": "answer",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "hourlyWage": "100"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "买 1400"
+   ],
+   "expect": {
+    "0.title": "买 ¥1,400 要上 1.8 天班",
+    "0.detail": "约 14 小时的工资 · 从今天开始攒，11月4日 周三攒够",
+    "0.copy": "买 ¥1,400 要上 1.8 天班",
+    "0.opens": true
+   }
+  },
+  {
+   "name": "太远了：三年都攒不够",
+   "fn": "answer",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "3000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "买 600000"
+   ],
+   "expect": {
+    "0.title": "买 ¥600,000 要上 4350 天班",
+    "0.detail": "约 34800 小时的工资 · 按现在的节奏，要攒 17 年以上"
+   }
+  },
+  {
+   "name": "English",
+   "fn": "answer",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "en",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "buy 3999"
+   ],
+   "expect": {
+    "0.title": "¥3,999 takes 5.8 workdays",
+    "0.detail": "About 46.4 hours of pay · Saving from today, you’re there on 11/10 Tue"
+   }
+  },
+  {
+   "name": "render：带价格输入，金额块都标 sensitive",
+   "fn": "render",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    {
+     "price": "3999"
+    }
+   ],
+   "expect": {
+    "blocks.0.type": "hero",
+    "blocks.0.text": "5.8 天班",
+    "blocks.0.caption": "买这件东西，要上",
+    "blocks.1.tone": "accent",
+    "blocks.2.text": "¥3,999",
+    "blocks.2.sensitive": true,
+    "blocks.3.text": "¥86.21",
+    "blocks.3.sensitive": true,
+    "blocks.6.items.0": "222 杯奶茶",
+    "blocks.7.payload": "买 ¥3,999 要上 5.8 天班"
+   }
+  },
+  {
+   "name": "render：只写 iPhone，用一部新手机的参考价",
+   "fn": "render",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "16000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    {
+     "price": "iPhone"
+    }
+   ],
+   "expect": {
+    "blocks.0.caption": "买一部新手机，要上",
+    "blocks.0.text": "6.8 天班",
+    "blocks.2.text": "¥5,000"
+   }
+  },
+  {
+   "name": "render：没价格，说一小时一天班约等于什么",
+   "fn": "render",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    {}
+   ],
+   "expect": {
+    "blocks.0.text": "一顿一个人的火锅",
+    "blocks.0.caption": "上 1 小时班",
+    "blocks.1.text": "上 1 天班 ≈ 一张演唱会门票"
+   }
+  },
+  {
+   "name": "render：面板里问过的价格交给小窗（store.q）",
+   "fn": "render",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    {}
+   ],
+   "expect": {
+    "blocks.0.text": "5.8 天班",
+    "blocks.2.text": "¥3,999"
+   },
+   "store": {
+    "q": "3999"
+   }
+  }
+ ]
+}

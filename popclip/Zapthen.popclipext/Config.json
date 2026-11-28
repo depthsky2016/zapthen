@@ -1,0 +1,7 @@
+{
+  "name": "Zapthen",
+  "identifier": "com.gatheon.zapthen.popclip",
+  "description": "选中之后的下一步：把选中文字、来源 App、浏览器地址交给 Zapthen，在鼠标旁弹出排好序的下一步。",
+  "popclipVersion": 4069,
+  "module": "zapthen.js"
+}

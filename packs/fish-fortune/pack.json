@@ -1,0 +1,91 @@
+{
+  "id": "fish-fortune",
+  "version": "1.0.0",
+  "api": 1,
+  "minApp": "0.53.1",
+  "title": {
+    "zh-Hans": "摸鱼运势",
+    "zh-Hant": "摸魚運勢",
+    "en": "Slacking Index",
+    "ja": "サボり指数",
+    "ko": "농땡이 지수",
+    "de": "Bummel-Index",
+    "fr": "Indice de flânerie",
+    "es": "Índice de escaqueo"
+  },
+  "subtitle": {
+    "zh-Hans": "每天一签：今天的摸鱼指数",
+    "zh-Hant": "每天一籤：今天的摸魚指數",
+    "en": "One draw a day: today’s slacking index",
+    "ja": "毎日ひと引き。今日のサボり指数",
+    "ko": "하루 한 번, 오늘의 농땡이 지수",
+    "de": "Eine Ziehung am Tag: der heutige Bummel-Index",
+    "fr": "Un tirage par jour : l’indice de flânerie du jour",
+    "es": "Una suerte al día: el índice de escaqueo de hoy"
+  },
+  "aliases": [
+    {
+      "zh-Hans": "今日运势",
+      "zh-Hant": "今日運勢",
+      "en": "daily slacking",
+      "ja": "今日のサボり",
+      "ko": "오늘의 농땡이",
+      "de": "Tages-Bummel",
+      "fr": "flânerie du jour",
+      "es": "escaqueo de hoy"
+    },
+    {
+      "zh-Hans": "抽一签",
+      "zh-Hant": "抽一籤",
+      "en": "draw a sign",
+      "ja": "おみくじ",
+      "ko": "한 장 뽑기",
+      "de": "Zeichen ziehen",
+      "fr": "tirer un signe",
+      "es": "sacar una señal"
+    },
+    {
+      "zh-Hans": "摸鱼指数",
+      "zh-Hant": "摸魚指數",
+      "en": "slacking index",
+      "ja": "サボり指数",
+      "ko": "농땡이 지수",
+      "de": "Bummel-Index",
+      "fr": "indice de flânerie",
+      "es": "índice de escaqueo"
+    }
+  ],
+  "icon": {
+    "path": "M10 32 C20 20 36 20 46 32 C36 44 20 44 10 32 Z M46 32 L56 22 V42 Z M22 29 H24 M28 36 C31 38 34 38 37 36",
+    "tint": "fun"
+  },
+  "category": "life",
+  "triggers": {
+    "keyword": [
+      "摸鱼运势",
+      "摸魚運勢",
+      "今日运势",
+      "今日運勢",
+      "抽一签",
+      "抽一籤",
+      "今日签",
+      "今日籤",
+      "摸鱼指数",
+      "摸魚指數"
+    ],
+    "pinyin": [
+      "摸鱼运势",
+      "今日运势"
+    ]
+  },
+  "surfaces": [
+    "row",
+    "form",
+    "share"
+  ],
+  "capabilities": [
+    "calendar",
+    "store"
+  ],
+  "defaultOn": true
+}

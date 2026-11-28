@@ -1,0 +1,455 @@
+{
+ "_说明": "由 scripts/gen_fun_pack_tests.py 独立复算生成，勿手改。expect 的键是点分路径（blocks.0.text），值可以是 {approx,tol}；键 \"\" 表示整个返回值",
+ "cases": [
+  {
+   "name": "抓手什么意思",
+   "fn": "answer",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "抓手什么意思"
+   ],
+   "expect": {
+    "0.title": "抓手：做一件事时可以先动手的切入点。",
+    "0.detail": "例句：目标有点大，先找个抓手，从登录页开始改。",
+    "0.copy": "抓手：做一件事时可以先动手的切入点。例：目标有点大，先找个抓手，从登录页开始改。",
+    "0.opens": true
+   }
+  },
+  {
+   "name": "赋能是什么梗（另一种问法）",
+   "fn": "answer",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "赋能是什么梗"
+   ],
+   "expect": {
+    "0.title": "赋能：帮别人把事做得更顺手。",
+    "0.detail": "例句：我们把模板共享出来，给其他小组赋能。",
+    "0.copy": "赋能：帮别人把事做得更顺手。例：我们把模板共享出来，给其他小组赋能。",
+    "0.opens": true
+   }
+  },
+  {
+   "name": "黑话 + 词 + 问句",
+   "fn": "answer",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "黑话 赋能 是什么意思"
+   ],
+   "expect": {
+    "0.title": "赋能：帮别人把事做得更顺手。",
+    "0.detail": "例句：我们把模板共享出来，给其他小组赋能。",
+    "0.copy": "赋能：帮别人把事做得更顺手。例：我们把模板共享出来，给其他小组赋能。",
+    "0.opens": true
+   }
+  },
+  {
+   "name": "别名：栓q 就是 栓Q",
+   "fn": "answer",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "黑话 栓q"
+   ],
+   "expect": {
+    "0.title": "栓Q：谢谢的谐音，常带着一点无奈。",
+    "0.detail": "例句：又让我改第八版，栓Q。",
+    "0.copy": "栓Q：谢谢的谐音，常带着一点无奈。例：又让我改第八版，栓Q。",
+    "0.opens": true
+   }
+  },
+  {
+   "name": "大小写和空格不影响：City Walk",
+   "fn": "answer",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "黑话 City Walk"
+   ],
+   "expect": {
+    "0.title": "citywalk：随性在城市里走走看看。",
+    "0.detail": "例句：周末约朋友 citywalk。",
+    "0.copy": "citywalk：随性在城市里走走看看。例：周末约朋友 citywalk。",
+    "0.opens": true
+   }
+  },
+  {
+   "name": "只敲一个字：按词条顺序给前三个以它开头的",
+   "fn": "answer",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "黑话 对"
+   ],
+   "expect": {
+    "0.title": "对齐：把各方对一件事的理解统一起来。",
+    "0.detail": "例句：开会前先对齐一下范围，免得各做各的。",
+    "0.copy": "对齐：把各方对一件事的理解统一起来。例：开会前先对齐一下范围，免得各做各的。",
+    "0.opens": true,
+    "1.title": "对标：拿别人做得好的当参照。",
+    "1.detail": "例句：这个功能对标同类里最顺手的那个。",
+    "1.copy": "对标：拿别人做得好的当参照。例：这个功能对标同类里最顺手的那个。",
+    "1.opens": true,
+    "2.title": "对焦：把注意力集中到同一个目标上。",
+    "2.detail": "例句：我们花十分钟对焦一下本周的重点。",
+    "2.copy": "对焦：把注意力集中到同一个目标上。例：我们花十分钟对焦一下本周的重点。",
+    "2.opens": true
+   }
+  },
+  {
+   "name": "问句里带着词：抓手到底是什么",
+   "fn": "answer",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "黑话 抓手到底是什么"
+   ],
+   "expect": {
+    "0.title": "抓手：做一件事时可以先动手的切入点。",
+    "0.detail": "例句：目标有点大，先找个抓手，从登录页开始改。",
+    "0.copy": "抓手：做一件事时可以先动手的切入点。例：目标有点大，先找个抓手，从登录页开始改。",
+    "0.opens": true
+   }
+  },
+  {
+   "name": "繁体界面也能查",
+   "fn": "answer",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hant",
+   "settings": {},
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "抓手什么意思"
+   ],
+   "expect": {
+    "0.title": "抓手：做一件事时可以先动手的切入点。",
+    "0.detail": "例句：目标有点大，先找个抓手，从登录页开始改。",
+    "0.copy": "抓手：做一件事时可以先动手的切入点。例：目标有点大，先找个抓手，从登录页开始改。",
+    "0.opens": true
+   }
+  },
+  {
+   "name": "只敲「黑话」：今日一条",
+   "fn": "answer",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "黑话"
+   ],
+   "expect": {
+    "0.title": "触达：让信息或服务送到用户面前。",
+    "0.detail": "例句：这条通知要触达所有老用户。"
+   }
+  },
+  {
+   "name": "词典里没有：不开窗",
+   "fn": "answer",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "黑话 我不存在的词"
+   ],
+   "expect": {
+    "0.title": "词典里还没有「我不存在的词」",
+    "0.opens": false
+   }
+  },
+  {
+   "name": "English：不出行",
+   "fn": "answer",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "en",
+   "settings": {},
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "jargon"
+   ],
+   "expect": {
+    "": []
+   }
+  },
+  {
+   "name": "English render：说明",
+   "fn": "render",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "en",
+   "settings": {},
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    {}
+   ],
+   "expect": {
+    "blocks.0.text": "This tool’s entries are Chinese workplace slang and only work in the Chinese interface"
+   }
+  },
+  {
+   "name": "窗口：输入「赋能」",
+   "fn": "render",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    {
+     "term": "赋能"
+    }
+   ],
+   "expect": {
+    "blocks.0.type": "hero",
+    "blocks.0.text": "赋能",
+    "blocks.0.caption": "黑话词典",
+    "blocks.1.text": "帮别人把事做得更顺手。",
+    "blocks.1.tone": "accent",
+    "blocks.2.label": "例句",
+    "blocks.2.text": "我们把模板共享出来，给其他小组赋能。",
+    "blocks.3.action": "copy",
+    "blocks.3.payload": "赋能：帮别人把事做得更顺手。例：我们把模板共享出来，给其他小组赋能。"
+   }
+  },
+  {
+   "name": "窗口：输入「对」：主词条 + 另外两条",
+   "fn": "render",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    {
+     "term": "对"
+    }
+   ],
+   "expect": {
+    "blocks.0.text": "对齐",
+    "blocks.3.type": "list",
+    "blocks.3.items.0": "对标：拿别人做得好的当参照。",
+    "blocks.3.items.1": "对焦：把注意力集中到同一个目标上。"
+   }
+  },
+  {
+   "name": "窗口：输入的词不在词典里",
+   "fn": "render",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    {
+     "term": "不存在的词"
+    }
+   ],
+   "expect": {
+    "blocks.0.type": "note",
+    "blocks.0.text": "词典里还没有「不存在的词」，换个说法试试。"
+   }
+  },
+  {
+   "name": "窗口：没输入也没查过：今日黑话 + 换一个",
+   "fn": "render",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    {}
+   ],
+   "expect": {
+    "blocks.0.text": "触达",
+    "blocks.0.caption": "今日黑话",
+    "blocks.1.text": "让信息或服务送到用户面前。",
+    "blocks.2.text": "这条通知要触达所有老用户。",
+    "blocks.3.action": "reroll",
+    "blocks.3.text": "换一个",
+    "blocks.4.action": "copy"
+   }
+  },
+  {
+   "name": "窗口：点了三次换一个（nonce 3）",
+   "fn": "render",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    {
+     "nonce": 3,
+     "event": "reroll"
+    }
+   ],
+   "expect": {
+    "blocks.0.text": "打工人",
+    "blocks.0.caption": "今日黑话"
+   }
+  },
+  {
+   "name": "窗口：面板里刚查的词接着显示（store.q，5 分钟内）",
+   "fn": "render",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    {}
+   ],
+   "expect": {
+    "blocks.0.text": "抓手",
+    "blocks.0.caption": "黑话词典",
+    "blocks.1.text": "做一件事时可以先动手的切入点。"
+   },
+   "store": {
+    "q": "抓手|1793671200000"
+   }
+  },
+  {
+   "name": "窗口：面板里的词过期（超过 5 分钟）回到今日黑话",
+   "fn": "render",
+   "now": "2026-11-03T10:10:00+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    {}
+   ],
+   "expect": {
+    "blocks.0.caption": "今日黑话"
+   },
+   "store": {
+    "q": "抓手|1793671200000"
+   }
+  }
+ ]
+}

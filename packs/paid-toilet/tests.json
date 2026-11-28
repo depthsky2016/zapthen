@@ -1,0 +1,678 @@
+{
+ "_说明": "由 scripts/gen_fun_pack_tests.py 独立复算生成，勿手改。expect 的键是点分路径（blocks.0.text），值可以是 {approx,tol}；键 \"\" 表示整个返回值",
+ "cases": [
+  {
+   "name": "空闲：还没开始",
+   "fn": "render",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    {}
+   ],
+   "expect": {
+    "blocks.0.text": "00:00",
+    "blocks.0.caption": "今天还没开始",
+    "blocks.1.text": "0 次 · 0 分 00 秒",
+    "blocks.2.text": "0 次 · 0 分 00 秒",
+    "blocks.3.label": "本月累计",
+    "blocks.3.text": "¥0.00",
+    "blocks.3.sensitive": true,
+    "blocks.4.name": "start",
+    "blocks.4.text": "开始"
+   }
+  },
+  {
+   "name": "没填月薪：去设置",
+   "fn": "render",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    {}
+   ],
+   "expect": {
+    "blocks.0.type": "note",
+    "blocks.0.text": "先填月薪，才能算每趟赚多少",
+    "blocks.1.action": "open-settings"
+   }
+  },
+  {
+   "name": "点开始：计时从 00:00 起",
+   "fn": "action",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "start",
+    {}
+   ],
+   "expect": {
+    "blocks.0.text": "00:00",
+    "blocks.0.caption": "带薪中",
+    "blocks.0.tone": "positive",
+    "blocks.1.text": "这趟赚的，还买不起一颗糖",
+    "blocks.2.text": "¥0.00",
+    "blocks.2.sensitive": true,
+    "blocks.4.name": "stop",
+    "blocks.4.text": "结束"
+   }
+  },
+  {
+   "name": "计时中 6 分 12 秒：已赚、够买一个包子",
+   "fn": "render",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    {}
+   ],
+   "expect": {
+    "blocks.0.text": "06:12",
+    "blocks.0.caption": "带薪中",
+    "blocks.1.text": "这趟赚的，够买一个包子",
+    "blocks.2.label": "这趟已赚",
+    "blocks.2.text": "¥8.91",
+    "blocks.2.sensitive": true,
+    "blocks.3.text": "0 次 · 0 分 00 秒"
+   },
+   "store": {
+    "t0": "1793670858000"
+   }
+  },
+  {
+   "name": "点结束：记成第 1 次",
+   "fn": "action",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "stop",
+    {}
+   ],
+   "expect": {
+    "blocks.0.type": "hero",
+    "blocks.0.text": "6 分 12 秒",
+    "blocks.0.caption": "上一趟",
+    "blocks.1.text": "这趟赚的，够买一个包子",
+    "blocks.1.tone": "accent",
+    "blocks.2.label": "这趟赚了",
+    "blocks.2.text": "¥8.91",
+    "blocks.2.sensitive": true,
+    "blocks.3.text": "1 次 · 6 分 12 秒",
+    "blocks.4.text": "1 次 · 6 分 12 秒",
+    "blocks.5.label": "本月累计",
+    "blocks.5.text": "¥8.91",
+    "blocks.5.sensitive": true,
+    "blocks.6.name": "start",
+    "blocks.6.text": "开始",
+    "blocks.7.action": "copy",
+    "blocks.7.payload": "带薪如厕 6 分 12 秒，本月第 1 次"
+   },
+   "store": {
+    "t0": "1793670858000"
+   }
+  },
+  {
+   "name": "点结束：今天第 3 次，本月累计过一小时",
+   "fn": "action",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "stop",
+    {}
+   ],
+   "expect": {
+    "blocks.0.type": "hero",
+    "blocks.0.text": "6 分 12 秒",
+    "blocks.0.caption": "上一趟",
+    "blocks.1.text": "这趟赚的，够买一个包子",
+    "blocks.1.tone": "accent",
+    "blocks.2.label": "这趟赚了",
+    "blocks.2.text": "¥8.91",
+    "blocks.2.sensitive": true,
+    "blocks.3.text": "3 次 · 16 分 12 秒",
+    "blocks.4.text": "10 次 · 1 小时 36 分",
+    "blocks.5.label": "本月累计",
+    "blocks.5.text": "¥129.41",
+    "blocks.5.sensitive": true,
+    "blocks.6.name": "start",
+    "blocks.6.text": "开始"
+   },
+   "store": {
+    "t0": "1793670858000",
+    "d": "20261103|2|600",
+    "m": "202611|9|5400|120.5"
+   }
+  },
+  {
+   "name": "没在计时就点结束：什么都不记",
+   "fn": "action",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "stop",
+    {}
+   ],
+   "expect": {
+    "blocks.0.text": "00:00",
+    "blocks.0.caption": "今天还没开始",
+    "blocks.1.text": "1 次 · 1 分 00 秒",
+    "blocks.2.text": "1 次 · 1 分 00 秒",
+    "blocks.3.label": "本月累计",
+    "blocks.3.text": "¥1.40",
+    "blocks.3.sensitive": true,
+    "blocks.4.name": "start",
+    "blocks.4.text": "开始"
+   },
+   "store": {
+    "d": "20261103|1|60",
+    "m": "202611|1|60|1.4"
+   }
+  },
+  {
+   "name": "忘了结束（超过 30 分钟）：清掉、不计入、提示一句",
+   "fn": "render",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    {}
+   ],
+   "expect": {
+    "blocks.0.text": "00:00",
+    "blocks.0.caption": "今天还没开始",
+    "blocks.1.text": "1 次 · 1 分 00 秒",
+    "blocks.2.text": "1 次 · 1 分 00 秒",
+    "blocks.3.label": "本月累计",
+    "blocks.3.text": "¥1.40",
+    "blocks.3.sensitive": true,
+    "blocks.4.text": "上一趟忘了点结束，超过 30 分钟，没有计入",
+    "blocks.5.name": "start",
+    "blocks.5.text": "开始"
+   },
+   "store": {
+    "t0": "1793667630000",
+    "d": "20261103|1|60",
+    "m": "202611|1|60|1.4"
+   }
+  },
+  {
+   "name": "忘了结束时点结束：同样不计入",
+   "fn": "action",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "stop",
+    {}
+   ],
+   "expect": {
+    "blocks.0.text": "00:00",
+    "blocks.0.caption": "今天还没开始",
+    "blocks.1.text": "0 次 · 0 分 00 秒",
+    "blocks.2.text": "0 次 · 0 分 00 秒",
+    "blocks.3.label": "本月累计",
+    "blocks.3.text": "¥0.00",
+    "blocks.3.sensitive": true,
+    "blocks.4.text": "上一趟忘了点结束，超过 30 分钟，没有计入",
+    "blocks.5.name": "start",
+    "blocks.5.text": "开始"
+   },
+   "store": {
+    "t0": "1793668830000"
+   }
+  },
+  {
+   "name": "昨天的今日累计不带到今天",
+   "fn": "render",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    {}
+   ],
+   "expect": {
+    "blocks.0.text": "00:00",
+    "blocks.0.caption": "今天还没开始",
+    "blocks.1.text": "0 次 · 0 分 00 秒",
+    "blocks.2.text": "5 次 · 50 分 00 秒",
+    "blocks.3.label": "本月累计",
+    "blocks.3.text": "¥71.80",
+    "blocks.3.sensitive": true,
+    "blocks.4.name": "start",
+    "blocks.4.text": "开始"
+   },
+   "store": {
+    "d": "20261102|5|3000",
+    "m": "202611|5|3000|71.8"
+   }
+  },
+  {
+   "name": "上个月的本月累计不带到这个月",
+   "fn": "render",
+   "now": "2026-12-01T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    {}
+   ],
+   "expect": {
+    "blocks.0.text": "00:00",
+    "blocks.0.caption": "今天还没开始",
+    "blocks.1.text": "0 次 · 0 分 00 秒",
+    "blocks.2.text": "0 次 · 0 分 00 秒",
+    "blocks.3.label": "本月累计",
+    "blocks.3.text": "¥0.00",
+    "blocks.3.sensitive": true,
+    "blocks.4.name": "start",
+    "blocks.4.text": "开始"
+   },
+   "store": {
+    "m": "202611|5|3000|71.8"
+   }
+  },
+  {
+   "name": "不到 1 秒也按 1 秒记",
+   "fn": "action",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "stop",
+    {}
+   ],
+   "expect": {
+    "blocks.0.type": "hero",
+    "blocks.0.text": "0 分 01 秒",
+    "blocks.0.caption": "上一趟",
+    "blocks.1.text": "这趟赚的，还买不起一颗糖",
+    "blocks.1.tone": "accent",
+    "blocks.2.label": "这趟赚了",
+    "blocks.2.text": "¥0.02",
+    "blocks.2.sensitive": true,
+    "blocks.3.text": "1 次 · 0 分 01 秒",
+    "blocks.4.text": "1 次 · 0 分 01 秒",
+    "blocks.5.label": "本月累计",
+    "blocks.5.text": "¥0.02",
+    "blocks.5.sensitive": true,
+    "blocks.6.name": "start",
+    "blocks.6.text": "开始"
+   },
+   "store": {
+    "t0": "1793671229600"
+   }
+  },
+  {
+   "name": "很短的一趟：买不起一颗糖",
+   "fn": "action",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "stop",
+    {}
+   ],
+   "expect": {
+    "blocks.1.text": "这趟赚的，还买不起一颗糖",
+    "blocks.2.text": "¥0.48"
+   },
+   "store": {
+    "t0": "1793671210000"
+   }
+  },
+  {
+   "name": "只填时薪 100：每秒 ¥0.0278",
+   "fn": "render",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "hourlyWage": "100"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    {}
+   ],
+   "expect": {
+    "blocks.0.text": "03:00",
+    "blocks.2.text": "¥5.00"
+   },
+   "store": {
+    "t0": "1793671050000"
+   }
+  },
+  {
+   "name": "面板：空闲",
+   "fn": "answer",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "带薪如厕"
+   ],
+   "expect": {
+    "0.title": "带薪如厕：今天 2 次",
+    "0.detail": "本月 9 次 · 累计 ¥120.50 · 回车打开开始计时",
+    "0.opens": true
+   },
+   "store": {
+    "d": "20261103|2|600",
+    "m": "202611|9|5400|120.5"
+   }
+  },
+  {
+   "name": "面板：计时中",
+   "fn": "answer",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "带薪如厕"
+   ],
+   "expect": {
+    "0.title": "带薪中 01:15",
+    "0.detail": "这趟已赚 ¥1.80 · 回车打开结束计时"
+   },
+   "store": {
+    "t0": "1793671155000"
+   }
+  },
+  {
+   "name": "面板：没填月薪",
+   "fn": "answer",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "zh-Hans",
+   "settings": {},
+   "profile": {},
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "带薪如厕"
+   ],
+   "expect": {
+    "0.title": "先填月薪，才能算每趟赚多少"
+   }
+  },
+  {
+   "name": "English",
+   "fn": "render",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "en",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    {}
+   ],
+   "expect": {
+    "blocks.0.text": "06:12",
+    "blocks.0.caption": "On the clock",
+    "blocks.1.text": "That break paid for a steamed bun",
+    "blocks.2.label": "So far"
+   },
+   "store": {
+    "t0": "1793670858000"
+   }
+  },
+  {
+   "name": "English 结束后",
+   "fn": "action",
+   "now": "2026-11-03T10:00:30+08:00",
+   "tz": "Asia/Shanghai",
+   "language": "en",
+   "settings": {},
+   "profile": {
+    "monthlySalary": "15000",
+    "workdaysPerMonth": "21.75",
+    "startTime": "09:00",
+    "endTime": "",
+    "lunch": "yes",
+    "currency": "¥"
+   },
+   "calendar": {},
+   "workday": {
+    "offwork": null,
+    "lunch": null
+   },
+   "args": [
+    "stop",
+    {}
+   ],
+   "expect": {
+    "blocks.0.text": "6 min 12 s",
+    "blocks.0.caption": "Last break",
+    "blocks.4.text": "1× · 6 min 12 s"
+   },
+   "store": {
+    "t0": "1793670858000"
+   }
+  }
+ ]
+}
