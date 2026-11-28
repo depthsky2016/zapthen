@@ -39,6 +39,11 @@ The Zapthen app itself is closed source. This repository holds the parts that ca
 
 Questions, feature requests and ideas for new tools are welcome in [issues](https://github.com/depthsky2016/zapthen/issues).
 
+## More Mac tools by the same developer
+
+- [Shotbox](https://github.com/depthsky2016/shotbox): a screenshot tool that reads the text in every capture on-device, so you can find it later by any word. Free and open source.
+- [Filewise](https://filewise.gatheon.com/en/): a file manager that reads file contents and suggests readable names. Free.
+
 ## License
 
 The tool source, docs and PopClip extension in this repository are under the [MIT](LICENSE) license. The Zapthen app, name and icon are not included.
