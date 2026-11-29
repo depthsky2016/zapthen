@@ -8,6 +8,8 @@ Mac 菜单栏小工具。在任何地方按住右键 0.3 秒，指针旁边出�
 
 ![按住右键之后出来的面板](assets/panel-home-zh-light.webp)
 
+<p align="center"><video src="https://github.com/depthsky2016/zapthen/raw/main/assets/promo-2026-11-29-9x16.mp4" poster="assets/promo-2026-11-29-9x16.webp" width="270" controls muted playsinline></video><br><sub>29 秒演示，片中人物和镜头由 AI 生成，故事是虚构的。<a href="assets/promo-2026-11-29-9x16.mp4">直接打开视频</a> · <a href="https://zapthen.com">官网</a></sub></p>
+
 ## 它做什么
 
 - **按住右键 0.3 秒，或按 ⌥空格**：出来随手面板。打 wx 回车开微信，打 12*3+4 得 40，打「蓝牙」直接进系统设置里那一页。短按右键还是原来的菜单。
@@ -25,7 +27,7 @@ Mac 菜单栏小工具。在任何地方按住右键 0.3 秒，指针旁边出�
 
 - macOS 26 或更新，Apple 芯片和 Intel 都支持
 - 安装包 11.6 MB，已通过 Apple 公证，装好后自动更新
-- 常驻内存约 86 MB
+- 常驻内存约 130 MB（16 GB 的 Mac 上连续运行近 2 天实测）
 - 界面 8 种语言：简体中文、繁體中文、English、日本語、한국어、Deutsch、Français、Español
 - 没有账号。目前免费，以后如果收费，会先在官网和更新记录里写明
 

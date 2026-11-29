@@ -23,7 +23,7 @@ Download the DMG from [Releases](https://github.com/depthsky2016/zapthen/release
 
 - macOS 26 or later, Apple silicon and Intel
 - 11.6 MB, notarized by Apple, updates itself
-- About 86 MB of memory while running
+- About 130 MB of memory while running (measured on a 16 GB Mac after nearly 2 days of continuous use)
 - 8 interface languages
 - No account. Free at the moment; if that changes it will be announced on the website and in the changelog first
 
