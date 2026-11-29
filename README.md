@@ -8,7 +8,7 @@ Mac 菜单栏小工具。在任何地方按住右键 0.3 秒，指针旁边出�
 
 ![按住右键之后出来的面板](assets/panel-home-zh-light.webp)
 
-<p align="center"><video src="https://github.com/depthsky2016/zapthen/raw/main/assets/promo-2026-11-29-9x16.mp4" poster="assets/promo-2026-11-29-9x16.webp" width="270" controls muted playsinline></video><br><sub>29 秒演示，片中人物和镜头由 AI 生成，故事是虚构的。<a href="assets/promo-2026-11-29-9x16.mp4">直接打开视频</a> · <a href="https://zapthen.com">官网</a></sub></p>
+<p align="center"><a href="assets/promo-2026-11-29-9x16.mp4"><img src="assets/promo-2026-11-29-9x16.webp" width="270" alt="Zapthen 29 秒演示，点击播放"></a><br><sub>点图播放 29 秒演示。片中人物和镜头由 AI 生成，故事是虚构的。 · <a href="https://zapthen.com">官网</a></sub></p>
 
 ## 它做什么
 
