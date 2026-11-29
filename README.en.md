@@ -22,7 +22,7 @@ A menu bar tool for Mac. Hold the right mouse button for 0.3 seconds anywhere an
 Download the DMG from [Releases](https://github.com/depthsky2016/zapthen/releases/latest) and drag it to Applications. The file on the [website](https://zapthen.com/en/) is the same one.
 
 - macOS 26 or later, Apple silicon and Intel
-- 11.5 MB, notarized by Apple, updates itself
+- 11.6 MB, notarized by Apple, updates itself
 - About 86 MB of memory while running
 - 8 interface languages
 - No account. Free at the moment; if that changes it will be announced on the website and in the changelog first
