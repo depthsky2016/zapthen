@@ -2,9 +2,11 @@
 
 # Zapthen
 
+English: A menu bar tool for Mac. Hold the right mouse button for 0.3 seconds anywhere and a panel opens next to the pointer. [Read in English](README.en.md)
+
 Mac 菜单栏小工具。在任何地方按住右键 0.3 秒，指针旁边出来一个面板。
 
-[官网](https://zapthen.com) · [下载最新版](https://github.com/depthsky2016/zapthen/releases/latest) · [更新记录](https://zapthen.com/changelog) · [English](README.en.md)
+[官网](https://zapthen.com) · [下载最新版](https://github.com/depthsky2016/zapthen/releases/latest) · [更新记录](https://zapthen.com/changelog)
 
 ![按住右键之后出来的面板](assets/panel-home-zh-light.webp)
 
