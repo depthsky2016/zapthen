@@ -4,6 +4,12 @@
 
 <p align="center"><b>A free, open-source alternative to PopClip, Paste and Bartender, in one Mac menu bar app.</b></p>
 
+<p align="center">
+  <a href="https://zapthen.com/en/?ct=github-zapthen-badge"><img src="https://img.shields.io/badge/Website-zapthen.com-1F2B45?style=for-the-badge&logo=safari&logoColor=white" height="40" alt="Website: zapthen.com"></a>
+  &nbsp;
+  <a href="https://github.com/depthsky2016/zapthen/releases/latest"><img src="https://img.shields.io/badge/Download-Free%20%C2%B7%20Mac-1F1A13?style=for-the-badge&logo=apple&logoColor=white" height="40" alt="Download"></a>
+</p>
+
 <p align="center">English · <a href="README.zh-CN.md">中文</a> · <a href="https://zapthen.com/en/?ct=github-zapthen">Website</a> · <a href="https://github.com/depthsky2016/zapthen/releases/latest">Download</a> · <a href="https://zapthen.com/en/changelog">Changelog</a></p>
 
 <p align="center">

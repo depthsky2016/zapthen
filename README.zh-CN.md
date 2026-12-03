@@ -4,6 +4,12 @@
 
 <p align="center"><b>免费开源的 Mac 菜单栏工具，把 PopClip、Paste、Bartender 常用的那部分放进一个 App。</b></p>
 
+<p align="center">
+  <a href="https://zapthen.com/?ct=github-zapthen-badge"><img src="https://img.shields.io/badge/%E5%AE%98%E7%BD%91-zapthen.com-1F2B45?style=for-the-badge&logo=safari&logoColor=white" height="40" alt="官网: zapthen.com"></a>
+  &nbsp;
+  <a href="https://github.com/depthsky2016/zapthen/releases/latest"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-%E5%85%8D%E8%B4%B9%20%C2%B7%20Mac-1F1A13?style=for-the-badge&logo=apple&logoColor=white" height="40" alt="下载"></a>
+</p>
+
 <p align="center"><a href="README.md">English</a> · 中文 · <a href="https://zapthen.com/?ct=github-zapthen">官网</a> · <a href="https://github.com/depthsky2016/zapthen/releases/latest">下载</a> · <a href="https://zapthen.com/changelog">更新记录</a></p>
 
 <p align="center">
