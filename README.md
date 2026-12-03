@@ -1,89 +1,96 @@
 <p align="center"><img src="assets/icon-256.png" width="96" alt="Zapthen"></p>
 
-# Zapthen
+<h1 align="center">Zapthen</h1>
 
-English: A menu bar tool for Mac. Hold the right mouse button for 0.3 seconds anywhere and a panel opens next to the pointer. [Read in English](README.en.md)
+<p align="center"><b>A free, open-source alternative to PopClip, Paste and Bartender, in one Mac menu bar app.</b></p>
 
-Mac 菜单栏小工具。在任何地方按住右键 0.3 秒，指针旁边出来一个面板。
+<p align="center">English · <a href="README.zh-CN.md">中文</a> · <a href="https://zapthen.com/en/?ct=github-zapthen">Website</a> · <a href="https://github.com/depthsky2016/zapthen/releases/latest">Download</a> · <a href="https://zapthen.com/en/changelog">Changelog</a></p>
 
-[官网](https://zapthen.com) · [下载最新版](https://github.com/depthsky2016/zapthen/releases/latest) · [更新记录](https://zapthen.com/changelog)
+<p align="center">
+  <a href="https://github.com/depthsky2016/zapthen/stargazers"><img src="https://img.shields.io/github/stars/depthsky2016/zapthen?style=flat-square" alt="Stars"></a>
+  <a href="https://github.com/depthsky2016/zapthen/releases/latest"><img src="https://img.shields.io/github/v/release/depthsky2016/zapthen?style=flat-square&label=version" alt="Version"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT"></a>
+  <img src="https://img.shields.io/badge/macOS-26%2B-black?style=flat-square&logo=apple" alt="macOS 26+">
+</p>
 
-![按住右键之后出来的面板](assets/panel-home-zh-light.webp)
+![The panel that opens after holding the right mouse button](assets/panel-home-en-light.webp)
 
-<p align="center"><a href="assets/promo-2026-11-29-9x16.mp4"><img src="assets/promo-2026-11-29-9x16.webp" width="270" alt="Zapthen 29 秒演示，点击播放"></a><br><sub>点图播放 29 秒演示。片中人物和镜头由 AI 生成，故事是虚构的。 · <a href="https://zapthen.com">官网</a></sub></p>
+```sh
+brew install --cask gatheon-apps/tap/zapthen
+```
 
-## 它做什么
+Hold the right mouse button for 0.3 seconds anywhere, or press ⌥Space, and a panel opens next to the pointer. Select text and a small bar appears with the action you most likely want first. Everything you copy is searchable later, with the app and page it came from.
 
-- **按住右键 0.3 秒，或按 ⌥空格**：出来随手面板。打 wx 回车开微信，打 12*3+4 得 40，打「蓝牙」直接进系统设置里那一页。短按右键还是原来的菜单。
-- **选中一段字**：旁边出一条小条，翻译、问 AI、搜索、记成待办都在上面，最可能用的排第一。句子里有时间，记成待办时会自动填上。
-- **复制链接**：utm、xsec_token 这类跟踪参数自动去掉。
-- **剪贴板与笔记**：复制过的、随手记下的都能搜到，每条带着来源 App、网页和时间。只存在这台 Mac 上。
-- **接给你自己的 Claude**：在设置里接上 Claude Code 或 Claude 桌面版，可以直接问「我今天复制过哪些链接」。
-- **小工具**：面板里打一句话就出结果，比如「今年还剩几个周末」「这场会多少钱」。源码在本仓库的 [`packs/`](packs)。
+## What it replaces
 
-![选中文字后旁边的小条](assets/bar-translate.png)
+| If you use | What it does | Price | In Zapthen (free) |
+|---|---|---|---|
+| PopClip | Buttons above selected text | Paid, one-time | A bar above selected text, with the most likely action first |
+| Bob / Easydict | Translate selected text | Freemium / free | Foreign text gets Translate first, done on-device with system translation |
+| Raycast / Alfred | Launch apps, calculate, find settings | Raycast Pro $10/mo, Alfred Powerpack £40 | Hold right-click or ⌥Space: find apps, do math, jump into System Settings |
+| Paste / Maccy | Clipboard history | Paste $29.99/yr, Maccy free | Text, links and images, searchable; paste recent items into any field |
+| Bartender / Ice | Hide menu bar icons | Bartender paid | One « in the menu bar, click to show the rest (macOS 27) |
+| Stretchly / Time Out | Break reminders | Free / $19.99/yr | Sitting, water and eye reminders that stay quiet in meetings and videos |
 
-## 安装
+It does not try to be any of them in full. It covers the part most people use every day, in one place, with no account.
 
-到 [Releases](https://github.com/depthsky2016/zapthen/releases/latest) 下载 DMG，拖进「应用程序」。也可以从[官网](https://zapthen.com)下载，是同一个文件。
+## Install
 
-- macOS 26 或更新，Apple 芯片和 Intel 都支持
-- 安装包 11.7 MB，已通过 Apple 公证，装好后自动更新
-- 常驻内存约 130 MB（16 GB 的 Mac 上连续运行近 2 天实测）
-- 界面 8 种语言：简体中文、繁體中文、English、日本語、한국어、Deutsch、Français、Español
-- 没有账号。目前免费，以后如果收费，会先在官网和更新记录里写明
+```sh
+brew install --cask gatheon-apps/tap/zapthen
+```
 
-## 这个仓库里有什么
+Or download the DMG from [Releases](https://github.com/depthsky2016/zapthen/releases/latest) and drag it to Applications. The file on the [website](https://zapthen.com/en/?ct=github-zapthen) is the same one.
 
-Zapthen 主程序不开源。这里开源的是可以单独拿出来看、拿出来改的部分：
+- macOS 26 or later, Apple silicon and Intel
+- About 12 MB, notarized by Apple, updates itself
+- About 130 MB of memory while running (measured on a 16 GB Mac after nearly 2 days of continuous use)
+- 8 interface languages: English, 简体中文, 繁體中文, 日本語, 한국어, Deutsch, Français, Español
+- Free, no account
 
-| 目录 | 内容 |
+## Build from source
+
+```sh
+brew install xcodegen
+./build.sh          # output: dist/Zapthen.app, ad-hoc signed
+```
+
+Needs macOS 26 and Xcode. A build from source:
+
+- uses the bundle ID `dev.local.zapthen`, so it asks for Accessibility permission again and does not share settings with the official build;
+- sends no usage statistics and has no auto-update unless you pass the addresses listed at the top of `build.sh`;
+- uses only the tools and extension list shipped in the repository, without fetching the online catalog;
+- runs AI actions through the OpenAI-compatible endpoint, model and key you enter in Settings.
+
+The official build and a build from source keep their data in the same folder (`~/Library/Application Support/Zapthen`). Quit one before opening the other.
+
+Tests: `cd Kit && swift test`.
+
+## Privacy
+
+- Clipboard history, notes and everything you select stay on this Mac. There is no account.
+- Text leaves the Mac only when you pick an action that needs the network: asking your AI service, saving to flomo, or opening a search in the browser. System translation, copy, paste and dictionary lookup run locally.
+- The official build sends anonymous usage events (feature used, app and system version, a random install ID), never your text, URLs or file names. You can turn it off in Settings. A build from source sends nothing.
+
+## What is in this repository
+
+| Folder | Contents |
 |---|---|
-| [`packs/`](packs) | 10 个小工具的全部源码。每个是一份清单、一段 JavaScript 和一组测试数据 |
-| [`docs/writing-a-pack.md`](docs/writing-a-pack.md) | 怎么写一个小工具：文件格式、能用的接口、界面块 |
-| [`popclip/`](popclip) | PopClip 扩展，把选中的字交给 Zapthen |
+| [`App/`](App) | The macOS app: menu bar, panel, selection bar, settings |
+| [`Kit/`](Kit) | `NextStepKit`, the logic shared by the app and tests: ranking, clipboard store, packs runtime |
+| [`packs/`](packs) | Small tools. Each one is a manifest, one JavaScript file and a set of test vectors. How to write one: [`docs/writing-a-pack.md`](docs/writing-a-pack.md) |
+| [`popclip/`](popclip) | A PopClip extension that hands the selected text to Zapthen, if you want to keep PopClip as the trigger |
+| `Helper/` | `zapthen-mcp`, the bridge that lets Claude Code or Claude Desktop query your clipboard history |
 
-使用上的问题、想要的功能、想加的小工具，都可以开 [issue](https://github.com/depthsky2016/zapthen/issues)。
+Issues and pull requests are welcome, especially new small tools and reports of apps where the selection bar does not appear.
 
-## 小工具
+## More Mac tools by the same developer
 
-![九个小工具的分享图](assets/packs-overview.png)
+- [Filewise](https://github.com/depthsky2016/filewise): renames files by what is inside them, on-device. An open-source Hazel alternative that needs no rules.
+- [Shotbox](https://github.com/depthsky2016/shotbox): a screenshot tool that reads the text in every capture on-device, so you can find it later by any word.
 
-| 小工具 | 在面板里打 | 得到 |
-|---|---|---|
-| [上班赚钱计时器](packs/salary-ticker) | 今天赚了多少 | 今天已经赚到的钱，每秒在跳 |
-| [赚回来换算](packs/earn-back) | 买 3999 | 买这件东西要上几天班 |
-| [还有几天放假](packs/holiday-countdown) | 几天放假 | 离下个假期还要上几天班，调休补班算在内 |
-| [拼假](packs/leave-planner) | 国庆怎么请 | 请 3 天休 13 天这样的请假方案 |
-| [今年还剩](packs/weekends-left) | 今年还剩几个周末 | 剩几个周末、几天班、几天法定假日 |
-| [会议成本](packs/meeting-cost) | 会议成本 8 人 45 分钟 | 这场会花掉多少钱 |
-| [带薪如厕](packs/paid-toilet) | 带薪如厕 | 进去计时，出来算这一趟赚了多少 |
-| [今天吃什么](packs/what-to-eat) | 今天吃什么 | 替你抽一个，最近 7 次不重复 |
-| [摸鱼运势](packs/fish-fortune) | 摸鱼运势 | 每天一签 |
-| [黑话词典](packs/jargon) | 抓手什么意思 | 一句大白话的解释和一个例句 |
+## License
 
-小工具在 Zapthen 里运行时拿不到文件、剪贴板和网络，只能用清单里声明过的接口。工资这类数字只存在本机，分享图上默认打码。
+[MIT](LICENSE). The name Zapthen and its icon are not covered by the license; see [TRADEMARK.md](TRADEMARK.md). Third-party notices: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
-### 自己写一个
-
-一个小工具是三个文件：
-
-```
-packs/<id>/
-  pack.json    清单：名字、口令、用到哪些接口
-  main.js      逻辑：纯函数，输入输出都是 JSON
-  tests.json   测试数据
-```
-
-最短的例子看 [`packs/weekends-left`](packs/weekends-left)，完整说明看 [`docs/writing-a-pack.md`](docs/writing-a-pack.md)。写好了提 PR，合并后我会测试并发布到线上目录，装了 Zapthen 的人不用更新 App 就能用上。
-
-## 同一个开发者的其他 Mac 工具
-
-- [Shotbox](https://github.com/depthsky2016/shotbox)：截图后在本机识别图里的字，记得一个词就能搜回原图。免费，开源。
-- [Filewise](https://github.com/depthsky2016/filewise)：会读文件内容的文件管理器，把「下载 (3).pdf」改成看得懂的名字。免费，开源。
-
-## 许可
-
-本仓库里的小工具源码、文档和 PopClip 扩展按 [MIT](LICENSE) 许可。Zapthen 主程序、名称和图标不在此列。
-
-联系：zapthen@zapthen.com
+Contact: zapthen@zapthen.com
