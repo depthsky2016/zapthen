@@ -1,0 +1,930 @@
+{
+ "0.70.7": {
+  "zh": [
+   "用了一阵之后，设置里会多一页「装上以来」，看得到 Zapthen 替你做了多少步。这一页可以存成一张图片，图上只有次数和动作名。"
+  ],
+  "en": [
+   "After you have used Zapthen for a while, Settings gains a \"Since Install\" page that shows how many steps it has done for you. You can save the page as an image, and the image only shows counts and action names."
+  ]
+ },
+ "0.70.6": {
+  "zh": [
+   "修复：长按右键按在图片上，有时一直识别不出文字（比如微信里的名片）。系统清理磁盘缓存后，识别会自己恢复。"
+  ],
+  "en": [
+   "Fixed: long-pressing the right button on an image sometimes stopped recognizing any text (such as a business card in WeChat). Recognition now recovers on its own after macOS clears disk caches."
+  ]
+ },
+ "0.70.5": {
+  "zh": [
+   "新装的 App 装完马上就能搜到，不用再等几分钟。"
+  ],
+  "en": [
+   "Newly installed apps now show up in search right away, with no more waiting a few minutes."
+  ]
+ },
+ "0.70.4": {
+  "zh": [
+   "修复设置窗口里输入框无法粘贴的问题；设置窗口在当前屏幕居中打开。"
+  ],
+  "en": [
+   "Fixed: text fields in Settings could not be pasted into. The Settings window now opens centered on the current screen."
+  ]
+ },
+ "0.70.3": {
+  "zh": [
+   "例行维护。"
+  ],
+  "en": [
+   "Routine maintenance."
+  ]
+ },
+ "0.70.2": {
+  "zh": [
+   "修复：设置里的「作者的其他作品」更新后没有显示。"
+  ],
+  "en": [
+   "Fixed: the \"More by the same developer\" card in Settings did not show up after updating."
+  ]
+ },
+ "0.70.1": {
+  "zh": [
+   "新增：设置「通用」里多了「作者的其他作品」，可以看到同一位作者做的其他工具，点一下就到它的官网。",
+   "修复：英文里的 Friday at 3 pm、tomorrow 这类时间，记成待办时日期不再被认成今天，会落在你写的那一天。"
+  ],
+  "en": [
+   "New: Settings → General now has \"More by the same developer\", a card showing other tools by the same author. Click it to visit that tool's website.",
+   "Fixed: when you turn a line like \"Friday at 3 pm\" or \"tomorrow\" into a to-do, the date is no longer read as today. It lands on the day you wrote."
+  ]
+ },
+ "0.70.0": {
+  "zh": [
+   "新增：没填自己的模型也能用「问一下」「改写」和 AI 指令。Mac 打开了 Apple 智能时用 Mac 自带的模型，在本机回答；用不了的 Mac（比如国行 Mac）用 Zapthen 免费额度，每台 Mac 每天 20 次，文字经我们的服务器交给 DeepSeek 回答，服务器不保存内容。答案旁会标用的是哪一种；免费额度可以在 设置 → AI 与翻译 关掉。填了自己的模型，就照旧用你的。",
+   "新增：在微信、邮件这类输入框里选中自己写的一句话，小条上多一个「改写」。改好的结果已经复制，点「替换选中文字」写回去。",
+   "新增：AI 的结果可以接着改。点「更短」「更正式」「更口语」「换成英文」，或者写一句想怎么改再按回车，原地重写，改好自动复制。",
+   "改进：按 ⌥空格 打一个问题，第一行就是「问 AI」，回车就问；粘一整句外文，第一行就是「翻译」。算式、App 名和命令照旧排在最前。",
+   "改进：总结、解释、润色、回复草稿这几个 AI 指令可以在扩展库里一键添加，结果在输入框里能直接替换选中的文字。",
+   "修复：日语、德语、法语、西语界面下，剪贴板与笔记窗口顶部的标签被裁掉一截；设置里的官网和支持链接现在打开和界面同语言的页面。"
+  ],
+  "en": [
+   "New: Ask, Rewrite and AI commands work without your own model. If Apple Intelligence is on, Zapthen uses the model built into your Mac and answers on this Mac. Macs that can't use it (such as Macs sold in mainland China) get the Zapthen free quota: 20 times a day per Mac, with the text going through our server to DeepSeek, which does not store the content. Each answer shows which one was used, and you can turn the free quota off in Settings → AI & Translation. If you add your own model, Zapthen keeps using it.",
+   "New: select a sentence you wrote in a text field, like a chat or an email, and the bar shows Rewrite. The result is already copied; click Replace Selection to put it back.",
+   "New: keep refining AI results. Click Shorter, More formal, More casual or In English, or type how to change it and press Return. It rewrites in place and copies the new version.",
+   "Improved: type a question after ⌥Space and the first row is Ask AI, so Return asks it. Paste a whole sentence in another language and the first row is Translate. Calculations, app names and commands still come first.",
+   "Improved: add Summarize, Explain, Polish and Reply Draft AI commands from the extension library in one click. In a text field, their results can replace your selection.",
+   "Fixed: in Japanese, German, French and Spanish, the tabs at the top of the Clipboard & Notes window were cut off. The website and support links in Settings now open the page in your interface language."
+  ]
+ },
+ "0.66.1": {
+  "zh": [
+   "修复：隔了一阵第一次选中外文点「翻译」，有时会提示「没认出语言或语言包还没装」，其实语言包早就装好了，再点一次又能翻。现在第一次就能直接翻出来。",
+   "用着顺手的话，转给一个也常在 Mac 上读外文的朋友：zapthen.com/?utm_source=friend&utm_campaign=share-0.66"
+  ],
+  "en": [
+   "Fixed: the first translation after a while could say the language wasn't recognized or the language pack wasn't installed, even though the pack was there and a second try worked. It now translates on the first try.",
+   "If Zapthen helps, pass it to a friend who also reads other languages on a Mac: zapthen.com/?utm_source=friend&utm_campaign=share-0.66"
+  ]
+ },
+ "0.66.0": {
+  "zh": [
+   "改进：小条在某个 App 里连着弹了 100 次都没用上，就不再在那里自动弹出，并告诉你一声，点「继续弹出」可以马上改回来。快捷键、长按右键和面板照常能用；停了哪些 App，在设置 → 通用里能看到和恢复。",
+   "改进：「问一下」要用你自己的模型。还没填模型时，小条里不再放它，免得点了只能被带去设置；填好之后自动回来。翻译不受影响，没填模型时用系统翻译。",
+   "改进：新版本在后台下载好后，等你离开电脑一会儿再悄悄装好重启，不弹窗、不打断手上的事；想马上装，菜单里点「有新版本」即可。",
+   "用着顺手的话，转给一个也常在 Mac 上读外文的朋友：zapthen.com/?utm_source=friend&utm_campaign=share-0.66"
+  ],
+  "en": [
+   "Improved: if the bar pops up 100 times in a row in an app without being used, it stops popping up there automatically and tells you so. Click Keep Showing to undo right away. The shortcut, long right-click and panel keep working; you can see and restore those apps in Settings → General.",
+   "Improved: Ask uses your own model. Until you add one, it no longer sits in the bar only to send you to Settings; it comes back once a model is set. Translation is unaffected and uses system translation without a model.",
+   "Improved: new versions download in the background and install quietly while you are away from the Mac, with no window and no interruption. To install right away, click the new-version item in the menu.",
+   "If Zapthen helps, pass it to a friend who also reads other languages on a Mac: zapthen.com/?utm_source=friend&utm_campaign=share-0.66"
+  ]
+ },
+ "0.65.0": {
+  "zh": [
+   "新增：在别人发来的名片、截图或聊天里的图片上长按右键，直接识别图上的字，弹出和选中文字时一样的那一排动作，不用再点开图片、复制、粘贴。任何 App 里都能用；按在空白处还是入口面板。要先开着屏幕录制权限（和截图用的是同一个）。",
+   "改进：识别出来的像名片，「微信备注」排第一。公司一项优先写对方的品牌或产品名，名字照名片原样写，整行控制在 16 个字以内，粘贴进微信备注不会被拒。",
+   "改进：文字识别换成系统新的识别方式，竖排的名字、细小的字读得更准；截图识字、访达里识字也一起受益。"
+  ],
+  "en": [
+   "New: long-press the right mouse button on a business card, screenshot or any image in a chat, and Zapthen reads the text on it and shows the same actions you get for selected text. No more opening the image, copying and pasting. Works in any app; long-pressing empty space still opens the launcher. Needs Screen Recording permission, the same one screenshots use.",
+   "Improved: when the text looks like a business card, WeChat remark comes first. The company is written as the brand or product people know, the name is kept exactly as printed, and the whole line stays within WeChat's remark limit so it pastes in.",
+   "Improved: text recognition now uses the system's newer engine and reads vertical names and small print more accurately, including when recognizing screenshots and images in Finder."
+  ]
+ },
+ "0.64.0": {
+  "zh": [
+   "修好：点开收起的图标时右边也跟着变宽、« 被挤走。« 现在固定在最右边（紧挨控制中心），图标全部从它左边展开，它自己不动。",
+   "改进：系统图标默认一起收起，包括 Wi-Fi、蓝牙、电池、声音、输入法、聚焦搜索等；想留哪个，在设置 → 菜单栏里拖回「一直显示」。",
+   "新增：输入法菜单（显示当前输入法标志的那个图标）可以收起了。",
+   "修好：设置里那一项「输入法」其实是键盘亮度，名字已改对；之前拖进去的会自动换成真正的输入法菜单。",
+   "改进：设置 → 菜单栏里的「复制记录」回来了。"
+  ],
+  "en": [
+   "Fixed: revealing hidden icons also widened the right side and pushed « away. « now stays at the far right, next to Control Center, and every icon unfolds to its left while it stays put.",
+   "Improved: system icons are hidden by default as well, including Wi-Fi, Bluetooth, Battery, Sound, Input Menu and Search. Drag any you want to keep back to Always Shown in Settings → Menu Bar.",
+   "New: the Input Menu (the icon showing your current input source) can now be hidden.",
+   "Fixed: the item labelled Input Menu in Settings was actually Keyboard Brightness. It is renamed, and anything you put there is switched to the real Input Menu.",
+   "Improved: Copy Log is back in Settings → Menu Bar."
+  ]
+ },
+ "0.63.0": {
+  "zh": [
+   "改进：收纳菜单栏图标换了做法（需要 macOS 27）。菜单栏上只有一个 «，点它放出、再点收起；要收起哪些图标，在设置 → 菜单栏里把它拖到「收起时藏起」。不再有细线，也不用按住 ⌘ 在菜单栏上拖。",
+   "修好：没有刘海的屏幕、接着第二块屏幕时收纳不稳——细线露在外面、« 时有时无、要等好几秒。新做法和屏幕无关。",
+   "改进：放出时图标从 « 旁边依次展开，不再从菜单栏最左边滑过来。",
+   "新增：Wi-Fi、蓝牙、电池、声音、输入法、显示器、屏幕镜像这些系统图标也可以收起。"
+  ],
+  "en": [
+   "Improved: hiding menu bar icons works a new way (requires macOS 27). There is a single « in the menu bar: click it to show the hidden icons, click again to hide them. Choose what to hide in Settings → Menu Bar by dragging icons into Hidden When Tidied. The divider line is gone, and you no longer ⌘-drag icons in the menu bar.",
+   "Fixed: hiding was unreliable on displays without a notch and with a second display connected — the divider stayed visible, « came and went, and hiding could take several seconds. The new approach does not depend on the display.",
+   "Improved: hidden icons now unfold next to « instead of sliding in from the far left of the menu bar.",
+   "New: system icons such as Wi-Fi, Bluetooth, Battery, Sound, Input Menu, Displays and Screen Mirroring can be hidden too."
+  ]
+ },
+ "0.60.0": {
+  "zh": [
+   "修好：收纳菜单栏图标时，换屏幕、唤醒或改分辨率后偶尔收不好——细线露在外面、« 来回闪或干脆没有 « 可点。现在每次都会重新核对，收得不对会自己重收一次。",
+   "改进：实在收不好时，图标会全部放出并停在那里，不再反复闪；再点一次「收起」或换了屏幕会重试。",
+   "修好：没开「完全磁盘访问」时，设置里「权限」旁边的红点一直亮着。这项权限可开可不开，不再提示。",
+   "改进：设置 → 菜单栏里多了「复制记录」，收放不对劲时一键复制最近的收纳记录发给我们；「菜单栏读数」没有可选项时，旁边有按钮直接去小工具。"
+  ],
+  "en": [
+   "Fixed: hiding menu bar icons sometimes went wrong after a display change, wake or resolution switch — the divider stayed visible, « flickered, or there was no « to click. Zapthen now re-checks every time and redoes the hide when it is off.",
+   "Improved: when hiding still cannot work, all icons are shown and stay put instead of flickering. Clicking Hide again or changing displays retries.",
+   "Fixed: the red dot next to Permissions in Settings stayed on when Full Disk Access was off. That permission is optional and no longer flagged.",
+   "Improved: Settings → Menu Bar has a Copy Log button for sending us the recent tidy log when hiding misbehaves, and a shortcut to Tools when no menu bar readout is available yet."
+  ]
+ },
+ "0.59.0": {
+  "zh": [
+   "改进：剪贴板历史不再按 300 条截断，保留多久由你在设置 → 剪贴板里选：1 天、7 天、30 天或永久（默认 30 天）；调短会立刻清理，图片仍按 1 GB 总量控制。",
+   "改进：检查更新失败时，现在会记下具体原因（网络、版本清单、签名或权限），方便排查「点了检查更新没反应」。",
+   "改进：后台诊断数据更轻、更准——同一台设备同一天里重复出现的状态只记一次，翻译失败的原因也归类得更清楚。",
+   "修好：启动耗时统计偶尔把「准备阶段」误记为最慢的一步。"
+  ],
+  "en": [
+   "Improved: clipboard history no longer stops at 300 items, and you choose how long to keep it — 1 day, 7 days, 30 days or forever (30 days by default). Shortening it cleans up right away; images still have a 1 GB total cap.",
+   "Improved: when an update check fails, the app now records a specific reason (network, feed, signature or permission), making \"Check for Updates does nothing\" easier to diagnose.",
+   "Improved: lighter, more accurate diagnostics — a repeated state is recorded only once per device per day, and translation failures are classified more precisely.",
+   "Fixed: launch timing sometimes reported the preparation phase as the slowest step when it was not."
+  ]
+ },
+ "0.58.11": {
+  "zh": [
+   "修好：在没有刘海的屏幕上（比如 MacBook Air），在设置里挪过图标之后，收起菜单栏图标会失灵，图标露在外面、中间空出一大段。现在收起后只剩一个 « 紧挨右边的图标，点一下放出，放出时也不会多出空白。"
+  ],
+  "en": [
+   "Fixed: on screens without a notch (a MacBook Air, for example), tucking away menu bar icons could stop working after you moved an icon in Settings, leaving the icons showing with a large gap. Now only a « stays, right next to the icons on the right. Click it to bring them back, with no extra gap when they show."
+  ]
+ },
+ "0.58.10": {
+  "zh": [
+   "修好：收起菜单栏图标后，« 和旁边的图标之间空出一截；放出时，有几个图标留在刘海左边，前面还带一个 »。现在收着时 « 紧挨右边的图标，放出后所有图标都在刘海右边。",
+   "修好：选中一段英文点翻译，偶尔会提示「翻译不了：没认出它的语言，或语言包还没装」，再点一次又好了。现在语言包装好了就直接出译文。"
+  ],
+  "en": [
+   "Fixed: after tucking away menu bar icons, a gap was left between « and the icon next to it, and when the icons were brought back, some stayed to the left of the notch with a » in front. Now « sits right next to the icons when tucked away, and every icon shows to the right of the notch when brought back.",
+   "Fixed: translating a selected piece of English sometimes said the text couldn't be translated because its language wasn't recognized or the language pack wasn't installed, then worked on the second try. Now it translates right away as long as the language pack is installed."
+  ]
+ },
+ "0.58.9": {
+  "zh": [
+   "修好：在没有刘海的屏幕上（比如 MacBook Air），收起菜单栏图标时好时坏、切换 App 后又漏出来，点 « 放出后一下又收回去。现在收起后菜单栏上始终只有一个 « 紧挨着右边的图标，点一下放出。"
+  ],
+  "en": [
+   "Fixed: on screens without a notch (a MacBook Air, for example), tucking away menu bar icons sometimes failed, icons came back after switching apps, and clicking « could tuck them away again a moment later. Now there is always exactly one « right next to the icons on the right. Click it to bring them back."
+  ]
+ },
+ "0.58.8": {
+  "zh": [
+   "修好：在设置里把菜单栏图标拖到另一组时挪不动的问题。现在拖过去就会换到对应的组。"
+  ],
+  "en": [
+   "Fixed: dragging a menu bar icon to the other group in Settings did nothing. Now it moves to that group when you drop it."
+  ]
+ },
+ "0.58.7": {
+  "zh": [
+   "修复：在没有刘海的屏幕上（比如 M1 MacBook Air、外接显示器），点了收起图标却还留在菜单栏上。现在能收干净，« 紧挨着右边的图标，点它放出。"
+  ],
+  "en": [
+   "Fixed: on screens without a notch (an M1 MacBook Air or an external display, for example), icons stayed in the menu bar after you tucked them away. They now tuck away fully, with « right next to the icons on the right. Click it to bring them back."
+  ]
+ },
+ "0.58.6": {
+  "zh": [
+   "还没填模型时点「问一下」，会直接打开设置里填模型的地方，不再只弹一句报错。",
+   "还没填 flomo 地址时点「记到 flomo」，提示会告诉你去设置的哪里填。"
+  ],
+  "en": [
+   "Clicking Ask before a model is set up now opens the settings where you add one, instead of just showing an error.",
+   "Clicking flomo before its address is set up now tells you where in Settings to add it."
+  ]
+ },
+ "0.58.5": {
+  "zh": [
+   "修复：收起的图标偶尔还会闪出来一下。现在只有你点了 « 才会放出来。"
+  ],
+  "en": [
+   "Fixed: tucked-away icons could still flash back out for a moment. They now come out only when you click «."
+  ]
+ },
+ "0.58.4": {
+  "zh": [
+   "修复：收起的图标有时会自己跑出来。现在只有你点了 « 才会放出来。"
+  ],
+  "en": [
+   "Fixed: tucked-away icons sometimes popped back out on their own. They now come out only when you click «."
+  ]
+ },
+ "0.58.3": {
+  "zh": [
+   "修复：收起后 « 有时不见了。现在 Zapthen 每次收起都会看一眼 « 在不在、图标收没收干净，不对就自己调，菜单栏上图标增减或切换 App 后也会再看。"
+  ],
+  "en": [
+   "Fixed: « sometimes went missing after tidying. Zapthen now checks every time that « is there and the icons are tucked away, and adjusts itself if not, including after icons come and go or you switch apps."
+  ]
+ },
+ "0.58.2": {
+  "zh": [
+   "修复：上一版收起后 « 不见了，只能从 Zapthen 菜单放出图标。现在 « 一直在，紧贴右边的图标。",
+   "修复：切换 App 时，收起的图标偶尔自己弹出来。"
+  ],
+  "en": [
+   "Fixed: in the previous version « went missing after tidying, so icons could only come back from the Zapthen menu. « now stays right next to your icons.",
+   "Fixed: tidied icons sometimes popped back out when you switched apps."
+  ]
+ },
+ "0.58.1": {
+  "zh": [
+   "修复：访达这类菜单很短的 App 在前台时，收起后还有图标留在 « 旁边。现在换到哪个 App，细线左边的图标都会收干净。"
+  ],
+  "en": [
+   "Fixed: with an app that has a short menu (such as Finder) in front, some icons stayed next to « after tidying. Icons to the left of the line now hide fully, whatever app is in front."
+  ]
+ },
+ "0.58.0": {
+  "zh": [
+   "新增：收纳菜单栏图标。多一条细线，线左边的图标一键收起，点 « 放出来，图标再多也不挡 App 菜单。",
+   "新增：设置里的「菜单栏」页。把图标拖到另一组，菜单栏跟着变；也能调图标间距，选一个读数放到菜单栏上。",
+   "优化：行情、网站面板在设置里各有一页，打开就是自选、到价提醒和网站列表。"
+  ],
+  "en": [
+   "New: tidy your menu bar. A thin line hides every icon to its left with one click, and « brings them back, so your icons stop covering app menus.",
+   "New: a Menu Bar page in Settings. Drag an icon to the other group and the menu bar follows. You can also set icon spacing and pick a readout to show.",
+   "Improved: Markets and Site Panel now have their own pages in Settings, with your watchlist, price alerts and sites right there."
+  ]
+ },
+ "0.54.1": {
+  "zh": [
+   "修复：人不在电脑前时，健康提醒不再白白出现，等你回来再出。",
+   "修复：语音输入、听歌不再让提醒暂停。",
+   "优化：护眼提醒也改到屏幕上方，提醒更醒目；每条提醒都能点「试一下」。"
+  ],
+  "en": [
+   "Fix: health reminders now wait until you’re back at your Mac instead of appearing while you’re away.",
+   "Fix: voice dictation and playing music no longer pause reminders.",
+   "Improved: eye reminders now appear at the top of the screen too, all reminders are easier to notice, and each one has a Try it button."
+  ]
+ },
+ "0.54.0": {
+  "zh": [
+   "新增：健康提醒改到屏幕上方。到点后等你手上停一下才出现，回应之前一直在，不抢焦点，人走开了自己结束。",
+   "修复：看文档、等 AI 回话时不再被当成离开，久坐和喝水能按时提醒；没回应的提醒不再让间隔变长。",
+   "优化：设置按功能分页，每页只放一件事；健康提醒有了自己的一页。",
+   "优化：启动时菜单栏图标和快捷键更快就绪。"
+  ],
+  "en": [
+   "New: health reminders now appear at the top of the screen. They wait for a pause in your work, stay until you respond, never take focus, and clear themselves when you step away.",
+   "Fix: reading or waiting on an AI reply no longer counts as being away, so sit and water reminders arrive on time. Reminders you don’t answer no longer stretch the interval.",
+   "Improved: Settings is split into focused pages, and health reminders have a page of their own.",
+   "Improved: the menu bar icon and shortcuts are ready sooner after launch."
+  ]
+ },
+ "0.53.3": {
+  "zh": [
+   "修复：在 Edge、Chrome 等浏览器里选中文字后，小条会稳定弹出。浏览器开着放一阵子，回来再选字也一样，不用切走再切回来。",
+   "优化：叫出面板更快了，Zapthen 启动后也更快就绪。"
+  ],
+  "en": [
+   "Fix: the selection bar now reliably appears when you select text in Edge, Chrome and other browsers, even after the browser has been open for a while, with no need to switch away and back.",
+   "Improved: the panel now opens faster, and Zapthen is ready sooner after it launches."
+  ]
+ },
+ "0.53.2": {
+  "zh": [
+   "修复：在 Edge、Chrome 等浏览器里选中文字后，小条会稳定弹出。浏览器开着放一阵子，回来再选字也一样，不用切走再切回来。"
+  ],
+  "en": [
+   "Fix: the selection bar now reliably appears when you select text in Edge, Chrome and other browsers, even after the browser has been open for a while, with no need to switch away and back."
+  ]
+ },
+ "0.53.1": {
+  "zh": [
+   "新增：在面板里打「赚了多少」，立刻看到今天已经赚了多少钱。回车弹出一张实时卡，数字每秒都在跳，还有每秒赚多少、离下班多久、今日工时、本月累计和时薪；一键把这张卡复制成图片发给朋友。月薪只需填一次。",
+   "新增：「趣味与在线小工具」。以后新的趣味小工具会自己出现在 Zapthen 里，不用等更新，每个都可以单独开关。",
+   "修复：健康提醒的久坐、喝水、护眼现在按「人在不在」计时。看文档、等 AI 回话、开会时也会算进久坐；锁屏一下或升级重启后不再从头计时，久坐满 45 分钟、喝水满 60 分钟会按时提醒。"
+  ],
+  "en": [
+   "New: type “earned today” in the panel to see how much you’ve made so far today. Press Return for a live card where the number ticks every second, with your pay per second, time until you clock out, workday progress, month-to-date and hourly rate. Copy the card as an image in one click and send it to a friend. You only enter your salary once.",
+   "New: “Fun & online tools”. New fun tools will now show up in Zapthen on their own, with no update to wait for, and each one has its own switch.",
+   "Fix: sitting, water and eye-rest reminders now count by whether you are at your Mac. Reading, waiting on an AI reply or sitting in a meeting counts toward sitting time, and a quick lock or an app update no longer restarts the timer, so reminders arrive on time at 45 minutes of sitting and 60 minutes between drinks."
+  ]
+ },
+ "0.53.0": {
+  "zh": [
+   "新增：在面板里打「赚了多少」，立刻看到今天已经赚了多少钱。回车弹出一张实时卡，数字每秒都在跳，还有每秒赚多少、离下班多久、今日工时、本月累计和时薪；一键把这张卡复制成图片发给朋友。月薪只需填一次。",
+   "新增：「趣味与在线小工具」。以后新的趣味小工具会自己出现在 Zapthen 里，不用等更新，每个都可以单独开关。"
+  ],
+  "en": [
+   "New: type “earned today” in the panel to see how much you’ve made so far today. Press Return for a live card where the number ticks every second, with your pay per second, time until you clock out, workday progress, month-to-date and hourly rate. Copy the card as an image in one click and send it to a friend. You only enter your salary once.",
+   "New: “Fun & online tools”. New fun tools will now show up in Zapthen on their own, with no update to wait for, and each one has its own switch."
+  ]
+ },
+ "0.52.1": {
+  "zh": [
+   "修复：健康提醒（久坐、护眼、喝水）不再被日常操作打断计时。中途切到聊天软件回条消息、用语音输入说几句、看一小段视频或短暂全屏，计时只是暂停，回来接着算，不再从头来过，到点照常提醒。",
+   "优化：聊天兼开会的软件，只有同时开着麦克风才当作在开会；单纯切过去聊天不会再让提醒安静。真的在开会、投屏、演示时仍然不打扰，人走开（锁屏、睡眠、长时间没操作）回来后重新计时。"
+  ],
+  "en": [
+   "Fix: health reminders (sitting, eye rest, water) are no longer reset by everyday interruptions. Switching to a chat app for a reply, dictating a few sentences, watching a short clip or briefly going full screen now only pauses the timer; it picks up where it left off and the reminder arrives on time.",
+   "Improved: chat apps that double as meeting apps now count as a meeting only while your microphone is also in use, so a quick chat no longer silences reminders. Real meetings, screen sharing and presentations are still left alone, and the timer restarts after you step away (lock, sleep, or a long idle spell)."
+  ]
+ },
+ "0.52.0": {
+  "zh": [
+   "修复：开着远程控制软件（远程桌面、远程协助这类）时，健康提醒不再被误判成“正在看视频”而一直不出。这类软件现在默认被忽略，别的 App 长时间阻止屏幕休眠超过 2 小时，同样不再算作在看视频或演示。",
+   "新增：提醒因为某个 App 阻止屏幕休眠而暂停时，菜单栏和设置里会写明是哪个 App，并带一个“忽略这个 App”，点一下提醒立刻恢复。",
+   "优化：匿名使用统计补全了小工具的使用情况和提醒暂停的原因（只记类别，不记 App 名、网址和任何内容），设置里随时可关。"
+  ],
+  "en": [
+   "Fix: health reminders no longer stay silent just because a remote-control app (a remote-desktop or remote-support app, for example) is running. These apps are now ignored by default, and any app that keeps the screen awake for more than 2 hours no longer counts as “watching a video or presenting”.",
+   "New: when reminders are paused because an app is keeping the screen awake, the menu bar and Settings now show which app it is, with an “Ignore This App” button that resumes reminders right away.",
+   "Improved: anonymous usage statistics now cover which small tools get used and why reminders pause (categories only — no app names, web addresses or content). You can turn it off in Settings any time."
+  ]
+ },
+ "0.51.1": {
+  "zh": [
+   "修复：本机翻译在短词、专有名词上，有时会误报「没有安装语言包」。现在会按识别出的候选语言逐个找已装的语言包，装了就能翻。",
+   "修复：翻译出错弹出的提示窗口，点窗口外面就能关闭。"
+  ],
+  "en": [
+   "Fix: on-device translation sometimes wrongly said a language pack was not installed for short words and proper nouns. It now tries each likely language and uses the pack you already have installed.",
+   "Fix: the window that appears when a translation fails now closes when you click outside it."
+  ]
+ },
+ "0.51.0": {
+  "zh": [
+   "搜文件。在随手面板里打文件名，或者点首页的「搜文件」格，就在整台 Mac 的文件里找；范围里出现一个「文件」小标签，点 × 或在空输入里按删除键退出。普通搜索时，文件最多只占一行汇总，不会挤掉别的结果。",
+   "首页的常驻快捷方式可以自己摆。固定一个 App、网址、文件，或 Zapthen 自带的功能（新建笔记、剪贴板、取色等）；没固定的位置由最近常用的补上，悬停出现「＋」，点一下固定；右键「从常驻移除」后底下有 5 秒可以撤销。所有图标换了一套统一的，网页行显示该网站自己的图标。",
+   "喝水、久坐、护眼提醒。到点屏幕四边亮一圈暖光，或收到一条通知；开会、投屏、全屏、看视频的时候自动安静，回来后不补发。提醒可以点「稍后再提醒我」，喝够了就不再提醒。",
+   "小工具扩到 40 多个，全部由你在设置里挑着开。新增：股票和数字货币的价格与涨跌提醒；网站小窗，手机宽度、登录一直在，Esc 收起；一键切换耳机和扬声器、麦克风静音、深色模式；繁简转换、汉字转拼音、生成密码、屏幕取色、把文字或图片钉在屏幕上；查 IP、域名、DNS、证书到期、端口；打开面板时顺便看一个单词或一句诗。",
+   "剪贴板里的东西可以直接发给别人：选聊天 App，内容就出现在对方的输入框里。新增「文件架」，临时放文件，也可以放名片、公司介绍这类常发的文件，需要时拖出去。",
+   "每个功能都能自己设快捷键，快捷键重复会标红并写明和谁重复。新装的用户有三步上手，升级的用户会看到这一版多了什么。",
+   "修复：用 iCloud 同步时，固定的格子过几秒就消失。原因是另一台还在用旧版本的 Mac 把它当成被删除的内容发了回来。现在旧版本发来的删除不会再生效，丢失的「搜文件」「小浏览器」格会补回一次。两台 Mac 都更新到这一版即可。"
+  ],
+  "en": [
+   "Search files. Type a file name in the Quick Panel, or click the \"Search Files\" tile on the home screen, to search across your Mac. A small \"Files\" tag appears in the search box; click × or press Delete on an empty box to leave. In a normal search, files take at most one summary row and never push other results out.",
+   "You can arrange the Quick Launch tiles yourself. Pin an app, a web address, a file, or a Zapthen feature (New Note, Clipboard, Color Picker and more). Free spots fill with your recently used items; hover one and click \"+\" to pin it. Right-click \"Remove from Quick Launch\" and you have 5 seconds to undo. All icons are now one consistent set, and web rows show the site's own icon.",
+   "Water, sitting and eye-rest reminders. When it is time, a warm glow lights up the screen edges, or you get a notification. During meetings, screen sharing, full-screen and video playback they stay quiet and are not repeated afterwards. Tap \"Remind me later\", and they stop once you have had enough water.",
+   "More than 40 tools, all chosen and turned on by you in Settings. New: stock and crypto prices with price alerts; a website mini-window at phone width that stays signed in and closes with Esc; one-step switching between headphones and speakers, mic mute and dark mode; Traditional/Simplified conversion, Chinese to pinyin, password generator, screen color picker, pinning text or an image on screen; look up an IP, domain, DNS, certificate expiry or port; and a word or a line of poetry to glance at when you open the panel.",
+   "Send what is on your clipboard straight to someone: choose a chat app and the content lands in the other person's message box. New File Shelf: park files there temporarily, or keep the ones you send often, like a business card or a company intro, and drag them out when needed.",
+   "Every feature can have its own shortcut; a duplicate turns red and says which one it clashes with. New users get a three-step start, and after an update you see what has been added.",
+   "Fix: with iCloud sync on, pinned tiles disappeared a few seconds after you added them. Another Mac still on an older version was sending them back as deleted. Deletions from older versions are now ignored, and the missing \"Search Files\" and mini-browser tiles are put back once. Update both Macs to this version."
+  ]
+ },
+ "0.47.0": {
+  "zh": [
+   "设置里的图标统一了：左侧六个页面像系统设置一样是彩色图标，「选中文字」里的每个动作、搜索结果里的固定几行、网站列表都换成同一套精致图标；自己添加的网址动作会用对方网站的图标，取不到时用名字的首字做成彩色图标。",
+   "网站小窗有了地址栏：想看什么网页直接打网址（⌘L 随时跳到地址栏），打别的词就用你选的搜索引擎搜。点常驻快捷方式里的「小浏览器」、在设置 → 小工具 → 网站面板里点「打开空白页」，或在面板里打网址或「w 关键词」，都能直接打开；空白页上有已添加网站的图标、最近打开的网址，页面看完觉得常用，点顶栏的「加到网站」就留下了。"
+  ],
+  "en": [
+   "Icons in Settings are now consistent: the six pages in the sidebar have colorful icons like System Settings, and every action under “Selected text”, the fixed rows in search results and the site list use the same polished set; web actions you add yourself use that site’s own icon, or a colorful tile with the first letter of the name when it can’t be fetched.",
+   "The site window now has an address bar: type a web address to open it right away (⌘L jumps to the bar any time), or type other words to search with your chosen search engine. Open it from “Mini Browser” in your pinned shortcuts, from “Open blank page” in Settings → Tools → Web Panel, or by typing an address or “w keywords” in the panel. The blank page shows your added sites and recently opened addresses; if a page turns out to be one you use often, “Add to Sites” in the top bar keeps it."
+  ]
+ },
+ "0.46.0": {
+  "zh": [
+   "每个小工具、每个分类都有了自己专属的图标，在面板、搜索结果和设置里都是同一套，28 点大小也一眼认得出是哪个。",
+   "面板里「当前页 / 刚才看的页」那一行，现在显示网站自己的图标，右下角叠着你用的浏览器。",
+   "「久坐」的图标重新画过，换成椅子加向上的箭头，一看就懂是「起来走走」。"
+  ],
+  "en": [
+   "Every tool and every category now has its own icon, the same set in the panel, in search results and in Settings, and each one is still easy to tell apart at small sizes.",
+   "The row for the current page or the page you just viewed now shows the site's own icon, with your browser's icon in the corner.",
+   "The \"sitting too long\" icon was redrawn as a chair with an up arrow, so it reads as \"get up and move\"."
+  ]
+ },
+ "0.45.0": {
+  "zh": [
+   "随手面板首页的每一行都写清来源和类型：这条是剪贴板、笔记、文件还是别的，行首的图标按类型上色，一眼分得出。",
+   "看起来像密钥、令牌或密码的内容会自动遮住，只在你点开时才显示。",
+   "设置 → 小工具顶部能看到一共能做多少件事、你用过哪些，没开的小工具里和你搜过的内容对得上的，会提示你打开。"
+  ],
+  "en": [
+   "Every row on the quick panel home now says where it came from and what it is — clipboard, note, file or something else — and the icon is colored by type so you can tell at a glance.",
+   "Anything that looks like a key, token or password is masked automatically and only shown when you open it.",
+   "At the top of Settings → Tools you can see how many things Zapthen can do and which ones you have used; if something you searched for matches a tool that is turned off, it suggests turning it on."
+  ]
+ },
+ "0.44.0": {
+  "zh": [
+   "搜索框直接找到本机文件：在随手面板里打两个字，名字对得上的文件就排在前面，回车打开；iCloud 云盘里的文件也能搜到。打「f 合同」只搜文件，打「p」加项目名能找回最近用过的代码文件夹，打「m」加关键词在系统邮件的主题和发件人里找（需要先给完全磁盘访问）。选过的结果下次会更靠前。第一次搜文件时，面板会提示回车开启，系统随后问一次文稿、下载和桌面的访问权限；也可以在设置 → 随手面板 → 搜索范围里提前打开，或随时关掉某一类。",
+   "文件结果往右展开有一排动作：打开、发送、在访达中显示、收进文件架、复制路径，按空格还能就地预览；展开末尾有「设置…」，一步回到搜索范围。",
+   "新增「网络小工具」，在设置 → 小工具里加载：打「ip」马上看到出口 IP、在哪个国家、是哪家运营商或机房，并提示出口像是代理还是家用宽带，同时列出本机各网卡的内网 IP。打「ip 8.8.8.8」「域名 example.com」「dns example.com」「证书 example.com」「ping 主机」「端口 主机 443」「http 网址」查对应的信息，这些带你输入内容的查询都要按回车才会发出；打「192.168.1.0/24」直接算出网段、可用地址数和广播地址，不联网。",
+   "域名信息会列出注册商、注册和到期日期、还剩几天、状态和域名服务器，信息被隐藏时照实写「已隐藏」；「dns」把本机的解析结果和国内、国外两家公共解析放在一起对照，不一样时提示可能被代理改写或被污染；证书会标出到期和不覆盖该域名；每个结果里的 IP、域名都能点一下接着查，也能复制单项或全部。",
+   "可以关注自己的域名：在域名信息里选「关注到期提醒」，每天检查一次域名和证书，到期前 30 天、7 天、1 天各来一条不出声的通知，开会时只进通知中心；面板里打「我的域名」按剩余天数排好。没有关注的域名时一个请求都不会发。"
+  ],
+  "en": [
+   "The search box now finds files on your Mac: type two letters in the quick panel and files whose names match come first, with Return to open; files in iCloud Drive are included. Type “f contract” to search files only, “p” plus a name to get back to a code folder you used lately, and “m” plus a keyword to find mail by subject or sender (Full Disk Access needed first). Results you pick rank higher next time. The first time you search files, the panel offers to turn it on with Return and macOS then asks once for access to Documents, Downloads and Desktop; you can also turn this on beforehand, or switch off any kind of result, in Settings → Quick Panel → Search Scope.",
+   "Expand a file result to the right for a row of actions: Open, Send, Show in Finder, Put on Shelf, Copy Path, and Space for an in-place preview; the last line, “Settings…”, takes you straight back to Search Scope.",
+   "New “Network Tools”, loaded in Settings → Tools: type “ip” to see your exit IP, its country, the carrier or data center behind it, and whether the exit looks like a proxy or a home connection, along with the local IP of each network interface. Type “ip 8.8.8.8”, “domain example.com”, “dns example.com”, “cert example.com”, “ping host”, “port host 443” or “http url” to look things up; anything that carries what you typed is sent only after you press Return. Type “192.168.1.0/24” to get the network range, usable addresses and broadcast address without going online.",
+   "Domain info shows the registrar, registration and expiry dates, days left, status and name servers, and says “Hidden” when the owner’s details are hidden; “dns” puts your Mac’s lookup next to two public DNS services, one in China and one abroad, and warns when they differ because a proxy may have rewritten it or it may be poisoned; certificates are flagged when expired or not covering the domain; every IP or domain in a result can be followed up with one click, and single items or the whole result can be copied.",
+   "You can watch your own domains: choose “Watch for expiry” in a domain result and the domain and its certificate are checked once a day, with a quiet notice 30, 7 and 1 days before expiry that only goes to Notification Center during meetings; type “my domains” in the panel for the list sorted by days left. With nothing watched, nothing is requested."
+  ]
+ },
+ "0.43.0": {
+  "zh": [
+   "网站面板有了总入口：面板里打「网站」，第一行是「打开网站面板」，下面是你加的全部网站；第一次加载网站面板时，常驻快捷方式的末尾会放一个「网站」格，点一下回到上次看的网站，没加过网站就直接打开添加页，不喜欢可以移走，移走后不会再放回来。小窗顶栏的网站名可以点开切换网站，也可以按 ⌘1～⌘9 直接切。",
+   "点一下小窗外面，它就收起：网站小窗、休息倒计时小卡、健康统计，点到别处、切到别的 App、叫出随手面板，都会自己收起，不用再多按一次 Esc 或 ×。拖东西进小窗、正在用输入法打字时不会收起；要一边看网页一边去别的 App 抄东西，点小窗顶栏的图钉「别收起」，这一次打开期间就不会收起，收起后下次打开恢复原样。钉在屏幕上的内容不受影响，仍然只用 Esc 或 × 关。随手面板点外面关闭也改成同样的规矩，松手时才算，按住拖动不算。",
+   "有设置的小工具都能就地改设置：设置 → 小工具里，每一行有设置的工具多了「设置…」，点进去是这个工具自己的一页；面板里展开一个结果行，末尾有一条「设置…」；网站小窗顶栏有齿轮；面板里打「行情 设置」或「设置 行情」也能直达。没有设置的小工具不会出现这些按钮。",
+   "三个小工具新增默认值：屏幕取色可以选取到颜色后默认复制哪种格式（HEX、RGB、HSL 等），密码生成可以定默认长度和是否带符号，汉字转拼音可以选默认形式（带声调、无声调、首字母），面板里打「拼音 你好」时这一种排在最前。"
+  ],
+  "en": [
+   "The Site Panel now has its own entry: type “sites” in the panel and the first row is “Open Site Panel”, followed by every site you have added. The first time the Site Panel is loaded, a “Sites” tile is added to the end of your pinned shortcuts; click it to return to the site you viewed last, or to the add page if you have none yet. You can move it away and it will not come back. The site name in the window’s top bar opens a switcher, and ⌘1–⌘9 switch directly.",
+   "Click outside a small window and it closes: site windows, the rest countdown card and health stats now close when you click elsewhere, switch to another app, or bring up the panel, with no extra Esc or × needed. Dragging something into a window, or typing with an input method, does not close it. To keep looking at a page while copying from another app, click the pin “Keep open” in the window’s top bar; it stays for this opening only and returns to normal next time. Things pinned to the screen are unchanged and still close only with Esc or ×. The panel’s click-outside behavior follows the same rule, judged when you release the mouse, and dragging does not count.",
+   "Every tool that has settings now offers them in place: in Settings → Tools, each such tool has a “Settings…” button leading to its own page; expand a result row in the panel and the last line is “Settings…”; site windows have a gear in the top bar; and typing “markets settings” or “settings markets” in the panel goes straight there. Tools without settings show none of these buttons.",
+   "Three tools gain default values: the color picker lets you choose which format is copied after picking (HEX, RGB, HSL and so on), the password generator lets you set a default length and whether to include symbols, and the pinyin tool lets you choose a default form (with tones, without tones, initials), which comes first when you type “pinyin 你好” in the panel."
+  ]
+ },
+ "0.42.0": {
+  "zh": [
+   "「健康提醒」新增护眼，默认关闭，要先在设置 → 小工具里加载「健康提醒」。连续用屏幕 20 分钟后，屏幕四边亮起一圈暖光，右上角出现「看远处，20 秒」的小卡，点 × 跳过；正在打的字不会被打断，也不抢键盘焦点。想要整屏遮罩可以在设置里改；面板里打「休息」或「休息 10 分钟」，当场记一次休息，久坐和护眼从头计时。",
+   "「健康提醒」新增下班和午休，只在上班的日子提醒，法定假日和调休都按实际安排算。面板里打「几点下班」看还有多久，打「健康统计」看今天和近 7 天的喝水杯数、休息次数。下班和午休默认关闭，在「健康提醒」的设置里打开。",
+   "开会、投屏、全屏看视频时，喝水和久坐提醒自动安静，设置 → 小工具 → 健康 →「自动暂停」里可以逐项开关。菜单栏下拉里的内容按固定顺序分节：读数、健康、系统开关，原有的菜单项排在下面。",
+   "新增小工具「下一场会」，默认不加载，加载时请求读取日历的授权；不允许也不影响其余功能，日历内容只在本机读取，不保存、不上传。菜单栏下拉和面板首页一眼看到「下一场 10:30 · 会议标题」，日程里带会议链接的，点「入会」直接打开，会前 5 分钟来一条安静的提醒。在「自动暂停」里打开「日历有会时」，会议期间健康提醒自动安静。",
+   "新增小工具「倒数日」，默认不加载。内置下一个法定假日、春节、年底、本周五四项，可以删，也可以自己加名字和日期；面板首页那一行显示离得最近的一个，到那一天当天来一条安静的通知。面板里打「还有多久放假」「倒数 春节」直接出天数，记录只存在这台 Mac 上。",
+   "新增小工具「行情」，默认不加载。面板里打「btc」「茅台」「aapl」，直接出现现价、涨跌幅和迷你走势线，回车加入自选，打「自选」看全部；涨跌颜色可以在设置里改，数据有延迟或休市时会标出来。自选里勾几个放进菜单栏下拉，随时瞄一眼；给某个标的设一个到价提醒，价格到了来一条安静的通知，只写价格。",
+   "新增小工具「网站面板」，默认不加载。常刷的网站固定在面板里，点开是一个手机宽的小窗，登录一次一直在，Esc 收起，再打开回到同一页；每个网站的登录信息分开保存，只存在这台 Mac 上。「添加网站」里有几个常用网站可以直接选，也能自己填网址（只支持 https），每个网站可以单独开关广告和跟踪拦截，一键清除这个网站的登录数据。",
+   "新增小工具「系统开关」，默认不加载。面板里打「耳机」「扬声器」切换声音输出，打「静音」静音麦克风，静音时菜单栏图标右上角出现红点；还有深色、藏桌面、显示隐藏文件、锁屏、屏幕保护、连蓝牙耳机和测网速，每一项都可以单独关掉、绑快捷键。深色和蓝牙到第一次用时才请求授权，不允许也不影响其余。",
+   "新增小工具「系统读数」与「时间进度与今天的日子」，默认不加载。前者给出网速、处理器、内存和世界时钟，后者给出今年、本月、本周的进度和今天的节日、节气（人生进度要自己填出生年），都可以放进菜单栏下拉和面板首页那一行。设置里可以另选一项放到菜单栏上，计时器和防休眠合并显示在同一个位置，菜单栏不会多占地方。",
+   "新增「繁简转换」「汉字转拼音」「密码生成」「屏幕取色」「钉在屏幕上」五个小工具，都默认不加载，在设置 → 小工具里加载。选中一段话转繁体或拼音，或在面板里打「繁 你好」「拼音 你好」「密码 16」回车复制，密码不会留在剪贴板历史里。按一个键点一下屏幕，拿到那个点的颜色并复制成 HEX、RGB 等格式；刚复制的文字或图片可以钉在屏幕角落对照着看，Esc 关掉，重启后不会留下。",
+   "新增小工具「每日一点」，默认不加载；加载后每次打开面板，搜索框里顺便有一个单词或一句诗，开始打字就让开，3 分钟内再打开是同一条。打「单词」「诗词」看整张卡，可以标「我会了」不再出现、换一条，或收藏进笔记。目前内容只有中文，其余语言界面的搜索框保持原样。",
+   "面板首页「今天」一行改成更安静的分段样式，段与段之间留白，用中性的日历图标。行情的自选列表去掉每行多余的「已在自选」，行情结果行底部的提示改成与行情相关的操作。麦克风静音着退出 Zapthen 再启动，如果仍是静音，主图标的红点会自动恢复。"
+  ],
+  "en": [
+   "“Health reminders” gets Eye care. It is off by default; load “Health reminders” in Settings → Tools first. After 20 minutes of continuous screen use, a warm glow lights the four edges of the screen and a small “Look far away, 20 seconds” card appears at the top right; click × to skip. Whatever you are typing is not interrupted and the keyboard focus stays where it was. You can switch to a full-screen veil in Settings; type “rest” or “rest 10 minutes” in the panel to log a break right away, and sitting and eye timers start over.",
+   "“Health reminders” also gets Off work and Lunch break, shown only on working days, with public holidays and make-up workdays counted as announced. Type “when do I get off work” in the panel to see how long is left, and “health stats” for the cups of water and breaks over today and the past 7 days. Off work and Lunch break are off by default; turn them on in the settings of “Health reminders”.",
+   "During meetings, screen sharing and full-screen video, water and sitting reminders now stay quiet by themselves; turn each case on or off under Settings → Tools → Health → Auto pause. The menu bar dropdown is now grouped in a fixed order: readouts, health, system switches, with the usual menu items below.",
+   "New tool “Next meeting”, not loaded by default. When you load it, Zapthen asks for permission to read your Calendar; if you decline, everything else still works, and calendar content is only read on this Mac, never saved or uploaded. The menu bar dropdown and the panel home show a line like “Next 10:30 · Meeting title”; for events with a meeting link, click “Join” to open it, and a quiet reminder arrives 5 minutes before. Turn on “Meeting on calendar” in Auto pause and health reminders stay quiet during your meetings.",
+   "New tool “Countdowns”, not loaded by default. It comes with four built-in dates (next public holiday, Spring Festival, year end, this Friday) that you can delete, and you can add your own names and dates. The panel home line shows the nearest one, and a quiet notification arrives on the day itself. Type “how long until the holiday” or “countdown Spring Festival” in the panel for the number of days; the list stays on this Mac.",
+   "New tool “Markets”, not loaded by default. Type “btc”, “茅台” or “aapl” in the panel to see the price, the change and a small trend line right away; press Return to add it to your watchlist, and type “watchlist” to see them all. Colors for up and down can be changed in Settings, and a small label shows when data is delayed or the market is closed. Pick a few watchlist items to show in the menu bar dropdown, and set a price alert on any of them: a quiet notification arrives when the price is reached, stating only the price.",
+   "New tool “Site Panel”, not loaded by default. Websites you check often are pinned in the panel and open as a phone-width window; sign in once and you stay signed in, press Esc to put it away, and it reopens on the same page. Each site keeps its own sign-in, stored only on this Mac. “Add site” offers a few popular sites to pick from, or enter your own address (https only); ad and tracker blocking can be switched per site, and one click clears a site’s sign-in data.",
+   "New tool “System switches”, not loaded by default. Type “headphones” or “speakers” in the panel to change where sound plays, and “mute” to mute the microphone, with a red dot at the top right of the menu bar icon while it is muted. There is also dark mode, hide desktop, show hidden files, lock screen, screen saver, connecting Bluetooth headphones and a speed test; each can be turned off or given a shortcut on its own. Dark mode and Bluetooth ask for permission only the first time you use them, and declining does not affect the rest.",
+   "New tools “System readouts” and “Time progress and today’s date”, not loaded by default. The first shows network speed, processor, memory and world clocks; the second shows how far through this year, month and week you are, plus today’s festival or solar term (life progress needs your birth year). All of them can appear in the menu bar dropdown and on the panel home line. In Settings you can also pick one to show in the menu bar itself; the timer and keep-awake join it in the same spot, so the menu bar takes no extra room.",
+   "Five new tools: “Traditional / Simplified”, “Chinese to Pinyin”, “Password Generator”, “Screen Color Picker” and “Pin to Screen”, all off by default; load them in Settings → Tools. Select some text to convert it to Traditional Chinese or pinyin, or type “traditional 你好”, “pinyin 你好” or “password 16” in the panel and press Return to copy; passwords are not kept in clipboard history. Press a key and click anywhere on the screen to get the color of that point, copied as HEX, RGB and other formats; text or an image you just copied can be pinned to a corner of the screen to compare against, press Esc to close it, and nothing is kept after a restart.",
+   "New tool “Daily Bit”, not loaded by default. Once loaded, the panel’s search box shows a word or a line of poetry each time you open it, and it steps aside as soon as you start typing; open the panel again within 3 minutes and you see the same one. Type “word” or “poem” for the full card, where you can mark “I know it” so it never returns, get another one, or save it to Notes. For now the content is Chinese only, and the search box looks the same in other interface languages.",
+   "The “Today” line on the panel home now uses a quieter, segmented style with space between the parts and a neutral calendar icon. The Markets watchlist no longer repeats “In watchlist” on every row, and the hint at the bottom of a market result now suggests actions related to markets. If you quit Zapthen while the microphone is muted and start it again with the microphone still muted, the red dot on the main icon comes back by itself."
+  ]
+ },
+ "0.36.0": {
+  "zh": [
+   "内部整理，为接下来的几项功能做准备。会议 App 名单里加 App 的方式改成「从应用程序里选」。其余用起来没有变化。"
+  ],
+  "en": [
+   "Behind-the-scenes tidying to get ready for the next few features. Meeting app lists now add an app by choosing it from Applications. Nothing else looks or works differently."
+  ]
+ },
+ "0.35.0": {
+  "zh": [
+   "开会、投屏、全屏看视频时，喝水和久坐提醒自动安静。设置 → 小工具 → 健康 →「自动暂停」里可以逐项开关，也能编辑会议 App 名单。"
+  ],
+  "en": [
+   "Water and sit reminders now stay quiet during meetings, screen sharing and full-screen video. Turn each case on or off, and edit the meeting app list, under Settings → Tools → Health → Auto pause."
+  ]
+ },
+ "0.34.0": {
+  "zh": [
+   "内部整理，为接下来的几项功能做准备，用起来没有变化。"
+  ],
+  "en": [
+   "Behind-the-scenes tidying to get ready for the next few features. Nothing looks or works differently."
+  ]
+ },
+ "0.33.0": {
+  "zh": [
+   "不知道放哪的文件，先扔进文件架。把文件拖到菜单栏的 Zapthen 图标上，松手就进「临时」，原来的位置让出来；拖的时候按住 ⌥，改成复制一份。临时里的文件不会自动删除，放满 7 天的会标上「放了 7 天」，你点「清掉旧的」才会移到废纸篓。放错了按 ⌘Z 撤销，或者在文件上选「挪回原处」。",
+   "名片、公司介绍这类经常要发给别人的文件，放进「常用」：复制一份进来，原文件不动，还可以改显示名，比如「名片」「公司介绍（中）」。打开「存到云盘」后，常用文件放进云盘，两台 Mac 都有；单个超过 100 MB 的只存在这台 Mac，并标出「只存本机」。临时永远只存在这台 Mac。",
+   "在面板里打显示名或文件名（「名片」「公司介绍」），直接出文件行。回车是「发送…」，按 → 还有拖出、在访达中显示、复制路径；临时里的文件可以挪到常用或挪回原处，常用里的文件可以改名。发送和上一版一样：发到聊天 App 只会把文件贴进对话的输入框，不会按回车；也可以走系统共享。",
+   "面板里打「文件架」，打开文件架视图：常用在上，临时在下，可以拖进来、拖出去，⌘ 点选多个后一起拖出或一起发送。「文件架」也可以固定到常驻快捷方式，或者在设置里给它一个快捷键。",
+   "访达里选中文件，按住右键，动作里多了「放进文件架…」，再选临时或常用。",
+   "设置 →「剪贴板与笔记」→「文件架」：可以改放满几天算旧（默认 7 天），在访达中打开文件架，清掉旧的。"
+  ],
+  "en": [
+   "Not sure where a file goes? Put it on the File Shelf first. Drag a file onto the Zapthen icon in the menu bar and let go: it goes into Temporary and the original spot is freed. Hold ⌥ while dragging to copy it instead. Nothing in Temporary is deleted automatically; files that have been there 7 days are marked “7 days here”, and only when you click “Clear out old ones” do they move to the Trash. Put something in by mistake? Press ⌘Z, or choose “Move back” on the file.",
+   "Files you send to people often, like your business card or company intro, go into Favorites: a copy is kept, the original stays where it is, and you can rename how it shows, such as “Card” or “Company intro (EN)”. With “Save to Cloud Drive” on, Favorites live in your cloud drive so both Macs have them; a single file over 100 MB stays on this Mac and is marked “This Mac only”. Temporary always stays on this Mac.",
+   "Type a display name or file name in the panel (“card”, “company intro”) and the file shows up as a row. Return is “Send…”; press → for Drag out, Show in Finder and Copy path. Temporary files can move to Favorites or back where they came from, and Favorites can be renamed. Sending works as it did last version: sending to a chat app only pastes the file into the chat’s text field and never presses Return; the system Share menu works too.",
+   "Type “File Shelf” in the panel to open the shelf: Favorites on top, Temporary below. Drag files in and out, and ⌘-click to select several to drag out or send together. The File Shelf can also be pinned to Quick Launch or given a shortcut in Settings.",
+   "Select files in Finder and hold the right button: the actions now include “Add to File Shelf…”, then choose Temporary or Favorites.",
+   "Settings → Clipboard & Notes → File Shelf: change how many days count as old (7 by default), open the File Shelf in Finder, and clear out old ones."
+  ]
+ },
+ "0.32.0": {
+  "zh": [
+   "复制的东西可以直接发给别人。不在输入框里按住右键叫出面板，剪贴板那一行的默认动作改成「发送…」，回车展开：发到最近用过的聊天 App（最多 3 个）、系统共享菜单、文字生成二维码给手机扫。发到聊天 App 只会把内容贴进对话的输入框，不会按回车，发不发由你自己按。贴不进去时内容留在剪贴板，并提示「已复制，切到对话里按 ⌘V」。在输入框里叫出面板，剪贴板那一行的默认动作不变。",
+   "剪贴板那一行按 → 展开：最近复制的 9 条和「打开粘贴列表」。别处回车是展开这一条的「发送…」，输入框里回车是直接贴进去。图片的次选是「拖出」，按住这一行拖进对话就行。面板命令里打「发送」也能找到。",
+   "粘贴列表里每一条都可以按住拖出：图片拖出的是图片文件，文字拖出的是文字，拖进任何 App 的输入框或访达都能用。⌘ 点选或 ⇧ 加上下键可以多选：多段文字回车「合并贴出」，换行连接、按复制先后排好；多张图一起拖出。底栏显示已选几条，Esc 先退出多选，再按才关窗。每一条按 → 也能「发送…」。",
+   "让你看得见贴到哪里：在输入框里按住右键出粘贴列表时，顶部写「贴到：备忘录 的输入框」（App 名取你当时用的那个）。不在输入框里叫出面板时，会提示一次「在输入框里按住右键可以直接贴」，隔天再建议把「剪贴板」固定到常驻快捷方式，都只提一次。",
+   "修复：在面板里自己打的一句话记到 flomo、日历、备忘录时，末尾不再多出一行「🔗《新标签页》」。面板里打的字没有出处；浏览器的新标签页、起始页、无标题这类占位标题不再当成页面标题；只有标题、既没有网址也没有来源 App 时，不再单独出一行出处。选中网页文字记下来，仍然带标题和网址。",
+   "修复：面板里「提醒」列表的每一行现在写明回车做什么（「14:20 · 回车取消（再确认一次）」）。设置搜索结果的路径不再重复写两遍「小工具」，改成「Zapthen 设置 · 小工具 · 健康」这样的页加分类。"
+  ],
+  "en": [
+   "What you copied can now go straight to someone. Hold the right button outside a text field and the clipboard row in the panel defaults to “Send…”. Press Return to open it: send to the chat apps you used most recently (up to 3), the system Share menu, or turn text into a QR code to scan with your phone. Sending to a chat app only pastes into the chat’s text field and never presses Return, so you decide when it goes out. If it can’t be pasted, the content stays on the clipboard with the note “Copied. Switch to the chat and press ⌘V”. Inside a text field the clipboard row keeps its usual default action.",
+   "Press → on the clipboard row to see your 9 most recent copies and “Open the paste list”. Outside a text field Return opens “Send…” for that item; inside one it pastes it. For an image the second choice is “Drag out”: hold the row and drag it into a chat. Typing “send” in the panel finds it too.",
+   "Every item in the paste list can be dragged out: an image leaves as an image file, text leaves as text, into any app’s text field or Finder. ⌘-click or ⇧ with the up/down keys selects several: with text, Return “pastes merged”, joined by line breaks in the order you copied them; with images, drag them out together. The bottom bar shows how many are selected, and Esc leaves multi-select before it closes the window. Press → on any item for “Send…”.",
+   "You can now see where a paste will land: the paste list that opens when you hold the right button in a text field starts with “Pasting into the text field in Notes” (the app you were using). When you open the panel outside a text field, a one-time tip says you can hold the right button in a text field to paste right there; on another day it suggests pinning “Clipboard” to Quick Launch. Each is shown once.",
+   "Fixed: a sentence you type in the panel and save to flomo, Calendar or Notes no longer ends with a stray “🔗 《New Tab》” line. Text typed in the panel has no source; placeholder titles such as New Tab, Start Page or Untitled are no longer treated as a page title; and a title with no link and no source app no longer gets a source line of its own. Text selected on a web page still keeps its title and link.",
+   "Fixed: each row of the panel’s “reminders” list now says what Return does (“14:20 · ↩ cancels it (asks once more)”). Settings search results no longer repeat “Tools” twice in the path; it now reads like “Zapthen Settings · Tools · Health”."
+  ]
+ },
+ "0.31.0": {
+  "zh": [
+   "新增小工具「健康提醒」，默认不加载。在设置的「小工具」页里加载后，可以分别打开「喝水」和「久坐」两条提醒：只在该提醒的时候来一条通知，不出声（想要的话可以选「轻提示音」）。喝水通知上点「喝了」就记一杯，点「10 分钟后」或「今天不提醒」都不会打开任何窗口。久坐按连续使用计时，离开电脑够久就自动清零，不弹任何提示。",
+   "提醒不吵：两条同时到点合成一条；睡眠、锁屏、屏保、夜间静默（默认 22:00～08:00）和手动「暂停提醒 1 小时」期间不计时，回来重新算，不补发。连续几次推迟或没理，间隔会自动放宽，并问你一次要不要改成这个间隔。喝水每天满目标就不再提醒。可以设提醒时段、只在工作日（跟随法定节假日与调休）。记录只存在这台电脑上，不进「存到云盘」。",
+   "面板里打「喝水」记一杯，「今天喝水」看进度，「暂停提醒 1 小时」「恢复提醒」。首页多一行「今天 3 / 8 杯 · 下一次 14:20」，菜单栏的下拉里也多一节，可以暂停、恢复、打开设置。",
+   "新增「稍后提醒我」：在面板里打「30 分钟后提醒我关火」「下午 3 点提醒我开会」「明天 9 点提醒我交报告」，到点弹一条通知，正文就是那件事。可以同时设好几条，退出再打开也照样到点；退出或睡眠期间错过的，回来补一条「错过了」。打「提醒」可以看到待提醒的事并取消。需要先加载「计时器与倒计时」；不带事情的「5分钟后提醒我」仍是原来的计时器。"
+  ],
+  "en": [
+   "New tool “Health reminders” (not loaded by default). Load it in Settings → Tools, then turn on “Water” and “Sitting” separately. You get one quiet notification only when it’s time, with no sound unless you pick “Soft tone”. Tap “Drank” on a water notification to log a cup; “In 10 min” and “Skip today” don’t open any window. Sitting counts continuous use and quietly resets when you step away for long enough.",
+   "Reminders stay out of your way: two that come due together become one; sleep, lock, screen saver, quiet hours (22:00–08:00 by default) and a manual “Pause reminders for 1 hour” don’t count time, and nothing is made up afterwards. After several snoozes or ignored reminders the interval relaxes by itself and Zapthen asks once whether to keep it. Water stops for the day once you reach your goal. You can set reminder hours and workdays only (following public holidays and make-up workdays). Records stay on this Mac and are not part of “Save to Cloud Drive”.",
+   "In the panel, type “drink water” to log a cup, “water today” for progress, “pause reminders” and “resume reminders”. The panel home gets one line like “Today 3 / 8 cups · Next 14:20”, and the menu bar gets a short section to pause, resume or open settings.",
+   "New “Remind me later”: type “remind me in 30 minutes to turn off the stove” (or “下午 3 点提醒我开会” in Chinese) in the panel and you get a notification with exactly that text when it’s due. Set several at once; they still fire after you quit and reopen, and anything missed while Zapthen was closed or the Mac slept is delivered as “Missed: …”. Type “reminders” to see and cancel pending ones. Needs “Timer & countdown” loaded; “remind me in 5 minutes” without a task still starts the timer."
+  ]
+ },
+ "0.30.0": {
+  "zh": [
+   "常驻快捷方式里可以放 Zapthen 自己的功能了：新建笔记、笔记、剪贴板、截图、小工具窗口、每个已加载的小工具（汇率、计时器…）都能固定，点一下就用，和 App 混排在面板上方。设置里「添加常驻快捷方式」多了一个「Zapthen 功能」页签，可以搜索，按小工具的分类分好。对应的小工具没加载时，那个格子先不出现，重新加载后自动回来，不会丢。",
+   "面板上方的图标，点一下就能固定：鼠标移上去，右上角出一个小「固定」按钮；已固定的格子有个很小的标记，移上去可以「取消固定」；键盘停在格子上按 ⌘D 也一样。打字搜到 App、Zapthen 的功能、系统设置项、书签时，按 → 展开，选「固定到常驻快捷方式」，右键也有。固定后底部提示一句，3 秒内可以撤销；满了会告诉你先取消一个。设置里的列表和面板上的图标始终一致。",
+   "修正：设置里的按钮叫法统一了，跳到设置的叫「去设置」，拉起面板试用的才叫「试试」。面板里搜到设置项回车后，有时落到对的页却没展开「更多」、没高亮那一行，现在稳定落到位。"
+  ],
+  "en": [
+   "Quick Launch can now hold Zapthen’s own features: New note, Notes, Clipboard, Screenshot, the Tools window and every tool you have loaded (currency, timer…). Pin them next to your apps at the top of the panel and open them with one click. “Add Quick Launch item” in Settings has a new “Zapthen features” tab, searchable and grouped by tool category. If a tool is not loaded, its icon stays hidden and comes back when you load it again; nothing is lost.",
+   "Pin straight from the panel: hover an icon at the top and a small “Pin” button appears in its corner. Pinned icons carry a tiny marker and offer “Unpin” on hover; with the keyboard on an icon, press ⌘D. When you search and find an app, a Zapthen feature, a System Settings pane or a bookmark, press → to open its actions and choose “Pin to Quick Launch”; right-click works too. A line at the bottom confirms it and lets you undo for 3 seconds, and tells you to unpin one first when Quick Launch is full. The list in Settings and the icons in the panel always match.",
+   "Fix: buttons are named consistently: ones that jump to Settings say “Go to Settings”, only ones that open the panel for a try say “Try”. Pressing Return on a setting found in the panel now always lands on the right page, opens “More” and highlights the row."
+  ]
+ },
+ "0.29.0": {
+  "zh": [
+   "新装的人三步上手：开始卡改成「选中一段字看到小条、叫出随手面板、叫出粘贴列表」，每一步真的做成一次才打勾，旁边有「帮我演示」把对应的界面拉出来看看；三步做完再挑常用的小工具。新装第一周，面板首页每天最多多一行「试试」，用过的就不再提。",
+   "升级的人第一次打开面板就知道这次多了什么：首页多一行「新：…」，回车展开 3～5 条，每条带「试试」；一下跨了好几个版本会合并，底部可以「查看全部更新内容」。用到的时候再提醒一句：在访达里按住 PDF 或图片、复制图片后打开面板、按了系统截屏键之后，各提示一次，每天最多一次；不想看，在「通用」里关掉「提示我新功能」。",
+   "设置里升级后才有的项带一个小「新」字，侧栏对应的页有个小圆点，看过或 14 天后消失。升级后菜单栏里多一项「这次更新了什么」，看过就不再出现。「通用 → 关于」新增「更新内容」，各个版本的说明随时翻看，不用联网。",
+   "修正：快捷键不能再设成 ⌘Z、⌘C、⌘V 这类各个 App 都在用的编辑和窗口键。设的时候会写明那是哪个动作并拒绝保存；之前设过这类键的，升级后会自动停用，并提示你重新录一个，免得所有 App 里的撤销、复制失灵。"
+  ],
+  "en": [
+   "New installs get going in three steps. The Start card now asks you to select some text and see the bar, open the Quick Panel, and open the Paste list. Each step is ticked only after you really do it, and “Show me” brings up the screen so you can look. Once all three are done you can pick the tools you want. During the first week the panel home shows at most one “Try” line a day, and skips anything you have already used.",
+   "After an update, you see what is new the first time you open the panel: one “New: …” line on the home screen, which opens into 3 to 5 items, each with a “Try” button. If you skipped several versions they are merged, with “See all release notes” at the bottom. A short tip also appears when a feature fits what you are doing: holding right-click on a PDF or image in Finder, opening the panel after copying an image, and after pressing the system screenshot key. Each tip shows once and at most once a day; turn it off with “Tell me about new features” in General.",
+   "Settings that arrived with the update carry a small “New” label, and the matching page in the sidebar gets a dot until you have seen it or 14 days pass. After an update the menu bar also has “What’s new in this update” until you have looked. General → About has a new “Release notes” entry so you can read every version at any time, offline.",
+   "Fix: a shortcut can no longer be set to ⌘Z, ⌘C, ⌘V and the other edit and window keys every app uses. You are told which action it is and it will not save. If you had set one before, it is turned off after the update and you are asked to record a new one, so Undo and Copy keep working in every app."
+  ]
+ },
+ "0.28.0": {
+  "zh": [
+   "每个常用功能都能设自己习惯的快捷键：截图、新建笔记、打开笔记窗口、打开小工具窗口、打开设置、识别剪贴板里的图的文字、计时器、防休眠开关，加载了的每个小工具，以及每个常驻快捷方式（直接打开某个 App、网址或快捷指令）。快捷键就设在这个功能所在的那一组里，点一下键帽按新的组合键，Esc 取消，⌫ 清除，还能恢复默认；通用页新增「全部快捷键」，一眼看全，点一行跳到对应的设置。",
+   "设快捷键时会提醒撞车：和 Zapthen 里别的功能撞了，会写明「和「xx」撞了」，换一个才能保存；和系统自带的快捷键（截屏、系统搜索、切换输入法等）撞了，会写「和系统的「xx」撞了」，仍然可以保存。在面板里搜「快捷键」，或搜「功能名 + 快捷键」，直接跳到对应的设置。",
+   "小工具按类分好了：计算、日期时间、计时、图片、文件、常驻、开发者，每类带数量。设置「小工具」页顶部有搜索框，打名字、别名、拼音首字母（比如「hl」找到汇率换算）或例句里的字都能搜到，还可以只看已开启的；「小工具」窗口和首次启动的「开始」卡里挑小工具也按同样的分类、同样的搜索。常驻快捷方式现在点一行就能改名字、地址和快捷键。"
+  ],
+  "en": [
+   "Every feature you use often can have its own shortcut: screenshot, new note, open the Notes window, open the Tools window, open Settings, recognize text in the clipboard image, the timer, the keep-awake switch, every tool you have loaded, and every Quick Launch item (open an app, web address or shortcut directly). The shortcut sits in the same group as the feature itself: click the key caps, press the new combination, Esc to cancel, ⌫ to clear, or restore the default. The General page has a new “All shortcuts” list so you can see everything at a glance; click a row to jump to its setting.",
+   "Setting a shortcut warns you about clashes. If it clashes with another Zapthen feature you see “Conflicts with “xx””, and you need to pick another one. If it clashes with a macOS shortcut (screenshots, system search, switching input sources and so on) you see “Conflicts with the system shortcut “xx””, and you can still keep it. In the Quick Panel, search “shortcut”, or a feature name plus “shortcut”, to jump straight to the setting.",
+   "Tools are now sorted into categories: Calculate, Date & time, Timer, Image, Files, Always on and Developer, each with a count. The Tools page in Settings has a search box at the top: type a name, an alias, pinyin initials (for example “hl” finds Currency Converter) or a word from an example sentence, and you can show only the tools that are on. The Tools window and the tool picker in the first-run card use the same categories and the same search. A Quick Launch item can now be edited with one click: name, address and shortcut."
+  ]
+ },
+ "0.27.0": {
+  "zh": [
+   "随手面板大了一圈，也清爽了。不打字时最多 6 行，一个对象只占一行：刚复制的、当前页面、访达里选中的文件各一行，回车做最可能的那件事（行尾写着「↩ 翻译」这样的提示），按 → 或 Tab 才展开全部动作。搜索框下面是一排排大图标的「常驻快捷方式」，一排 8 个、最多 2 排，固定的 App、网址、快捷指令排在前面，空位用最近常用的 App 补满；按 ↑ 进到图标区，方向键移动，回车打开，图标上点右键可以固定或取消固定。",
+   "整个界面换了一套质感。面板和选中文字后的小条用上系统自带的毛玻璃，叠在任何 App 上都像系统自己长出来的；选中的那一行是灰色底，右边写着回车会做什么。设置和各个小窗口统一了字号和间距，开关是深蓝色，快捷键显示成真的键帽，没打开的小工具标题变灰。",
+   "设置按「在哪儿用」重新分成六页：通用、选中文字、随手面板、剪贴板与笔记、小工具、AI 与翻译。每个功能的开关、快捷键和权限放在同一页同一组，快捷键撞了会在那一页标红并写明和谁撞；几个权限集中在「通用」顶部，没开的一眼看见，点「打开」会带你去系统设置，开好后自动变绿。第一次打开设置有一张「开始」卡，常用的几项默认勾上。没配好的动作先不出现在小条上，设置里会写还差哪一步。",
+   "在面板里打一句话就出答案：「100 美元换多少人民币」「到元旦几天」「200 元打八折」「税后 2 万」「月供 8000 能贷多少」「纽约晚上 8 点是北京几点」「1 米 75 是几尺几寸」。回车复制纯数字，可以直接贴进表格；⌥回车带单位；⌘回车贴进你正在用的输入框。算不出来时会说为什么，认出你要算什么但缺一项时，会打开已经帮你填好的计算器。",
+   "新的「小工具」窗口（菜单栏里打开，或在面板里打「小工具」）：汇率换算、日期计算、房贷计算器、个税计算器、节假日与农历、单位换算、时区换算、折扣与百分比、人民币大写、时间戳转换、计时器、随机数与抽签、字数统计、自由计算，还有开发者工具（JSON 格式化、编码解码、MD5 / SHA、UUID、命名风格互转、二维码）。小工具由你自己挑，默认都不加载，在设置里打开想要的；汇率和节假日每天自动更新，断网时用自带的数据。房贷支持提前还款，个税支持年终奖、劳务报酬和年度汇算，结果下面写明规则的生效日期。",
+   "笔记有了「新建笔记」，按 ⌘N 就开始写。笔记页左边是列表、右边是编辑区，停一秒自动保存，删掉的笔记 8 秒内可以撤销。写「# 标题」直接变大字，「**粗体**」当场变粗，「- [ ] 」是点一下就勾上的待办；光标不在的行，多余的符号会藏起来。从笔记里复制，贴进备忘录、飞书、邮件还带着标题、粗体和列表。以前的笔记不用动。",
+   "新增「存到云盘」：在设置里选一个云盘文件夹（iCloud 云盘、Dropbox、OneDrive、坚果云都行），你记的笔记、摘录、片段和常驻快捷方式就存成能直接打开的文件。换电脑或重装后，新装的 Zapthen 会问「找到你之前存的 N 条笔记」，点一下全部回来。有两台 Mac 时，两边的内容自动保持一致，同一条笔记两边都改了也不会丢字。不用注册账号，默认关闭，由你自己打开。",
+   "在访达里选中文件，按住右键，面板里出现这个文件能做的事，PDF、图片、几个文件一起选、桌面上的文件都一样。PDF 可以合并、拆分、压缩，图片可以压缩、转成 JPEG / PNG / HEIC / WebP、改尺寸、一键抠图，批量重命名改之前先预览，改完能撤销。结果都放在原文件旁边，不会覆盖原文件。",
+   "新增「截图」和「文字识别」。框选屏幕上的一块，图直接进剪贴板，截完鼠标旁边出一个小条：识别文字、记成笔记、存成文件。截图、剪贴板里的图、访达里选中的图都能变成文字，中英文、简繁体都认，在本机完成。两项都在设置里自己打开。",
+   "选中文字之后能做的事更多了：选中 JSON 第一个按钮就是「格式化」，选中时间戳、Base64、JWT 第一个就是解码；选中文字或链接可以生成二维码；选中带时间的话点「加日程」，没装 Fantastical 也能直接写进系统日历；点「记成待办」写进提醒事项；搜索引擎可以选必应、百度、Google、DuckDuckGo 或 Kagi。",
+   "其他新增：片段可以设缩写，打出缩写自动换成片段内容；面板里打「关闭 微信」「端口 3000」可以关掉卡住的程序或占着端口的进程；搜名字时也能搜到浏览器书签；菜单栏里的「防休眠」开关；打「bd 北京天气」直接在浏览器里搜的网页快开；更多 Chrome 内核的浏览器里选中文字也能弹出小条，摘录能带上网址。"
+  ],
+  "en": [
+   "The Quick Panel is bigger and calmer. With nothing typed it shows at most 6 rows, one row per item: what you just copied, the current page and files selected in Finder each get one row. Return runs the most likely action (shown at the end of the row, like \"↩ Translate\"); → or Tab opens all actions. Under the search box is a grid of large icons, \"Quick Launch\", 8 per row and up to 2 rows: pinned apps, web addresses and shortcuts come first and empty spots fill with your recently used apps. Press ↑ to enter the grid, use the arrow keys, Return to open, and right-click an icon to pin or unpin it.",
+   "The whole interface has a new feel. The panel and the bar that appears next to selected text use the system's frosted glass, so they look like part of macOS on top of any app. The selected row has a gray background with what Return will do written on the right. Settings and the smaller windows share one set of type sizes and spacing; switches are deep blue, shortcuts show as real key caps, and tools that are turned off have a dimmed title.",
+   "Settings are regrouped by where you use things, in six pages: General, Selected Text, Quick Panel, Clipboard & Notes, Tools, and AI & Translation. Each feature's switch, shortcut and permission sit together; a shortcut clash turns red on its own page and says what it clashes with. Permissions sit at the top of General, so you can see at a glance which one is off. Click Open and Zapthen takes you to System Settings, and the row turns green by itself once it is on. The first time you open Settings there is a Get Started card with the common choices ticked. Actions that aren't set up yet stay out of the bar, and Settings tells you what is missing.",
+   "Type a sentence in the panel and get the answer right away: \"100 dollars to yuan\", \"days until Jan 1\", \"20% off 200\", \"take-home 20k\", \"how much can I borrow for 8000 a month\", \"8pm New York to Beijing\", \"5 ft 11 in to cm\". Return copies the bare number so it pastes straight into a spreadsheet, ⌥Return keeps the unit, ⌘Return pastes into the app you are using. When something can't be worked out you are told why, and when one item is missing the matching calculator opens with your numbers already filled in.",
+   "A new Tools window (in the menu bar, or type \"tools\" in the panel): currency converter, date calculator, mortgage calculator, income tax calculator, holidays and lunar calendar, unit converter, time zones, percentages and discounts, RMB in capitals, timestamp converter, timer, random and draw, word count and free calculation, plus developer tools (JSON formatting, encoding and decoding, MD5 / SHA, UUID, naming styles, QR codes). You choose the tools: none is loaded by default, so turn on the ones you want in Settings. Exchange rates and holidays update every day and fall back to built-in data offline. The mortgage calculator handles prepayment, the tax calculator handles year-end bonuses, freelance fees and the annual filing estimate, and results say when each rule took effect.",
+   "Notes now has \"New Note\": press ⌘N and start writing. The Notes page is a list on the left and an editor on the right; notes save a second after you stop typing, and a deleted note can be undone for 8 seconds. Write \"# Title\" for a big heading, \"**bold**\" for bold, and \"- [ ] \" for a to-do you tick with one click; marks on lines the cursor isn't on are hidden. Copy from a note and paste into Notes, Lark or email and the headings, bold and lists come along. Your existing notes need nothing.",
+   "New \"Save to Cloud Drive\": pick a folder in a cloud drive in Settings (iCloud Drive, Dropbox, OneDrive and Nutstore all work) and your notes, excerpts, snippets and Quick Launch items are saved as files you can open directly. After you switch Macs or reinstall, a fresh Zapthen asks \"Found N notes you saved before\" and one click brings them back. With two Macs, both stay in step, and if the same note was edited on both nothing is lost. No account to create, and it is off by default until you turn it on.",
+   "Select files in Finder and hold the right button to get what you can do with them: PDFs, images, several files at once and files on the Desktop all work. PDFs can be merged, split and compressed; images can be compressed, converted to JPEG / PNG / HEIC / WebP, resized, or have their background removed in one step; batch rename shows a preview first and can be undone. Results are saved next to the originals and never overwrite them.",
+   "New \"Screenshot\" and \"Text Recognition\". Select an area of the screen and the image goes straight to the clipboard, with a small bar by the pointer to recognize text, save as a note or save as a file. Screenshots, clipboard images and images selected in Finder can become text, in Chinese and English, simplified and traditional, all on your Mac. Turn both on in Settings.",
+   "More to do with selected text: select JSON and the first button is \"Format\"; select a timestamp, Base64 or JWT and the first button decodes it. Make a QR code from selected text or a link. Select a sentence with a time in it and choose \"Add event\" to write it straight into Calendar, even without Fantastical; \"Save as reminder\" writes to Reminders. Search can use Bing, Baidu, Google, DuckDuckGo or Kagi.",
+   "Also new: snippets can have an abbreviation that expands as you type; type \"quit WeChat\" or \"port 3000\" in the panel to close a stuck app or the process holding a port; searching by name also finds browser bookmarks; a \"Keep awake\" switch in the menu bar; web shortcuts, so \"bd Beijing weather\" searches in your browser; and the selection bar now appears in more Chrome-based browsers, with excerpts keeping the page link."
+  ]
+ },
+ "0.26.0": {
+  "zh": [
+   "在访达里按住右键压在文件上，现在一定会出这个文件能做的事：PDF、图片、几个文件一起选、桌面上的文件都一样。之前访达会把文件名当成「选中的文字」，弹出「复制这段字」，时好时坏。没加载对应的小工具时，面板里会写「这类文件可以用的小工具」，回车直接去加载。改名时按住右键仍是复制粘贴。",
+   "随手面板变大了：宽度约 640，输入框和每一行的字都放大一档。搜索框下面是一排排大图标的「常驻快捷方式」，一排 8 个、最多 2 排：你固定的 App、网址、快捷指令排在前面，空位用最近常用的 App 补满。在第一行按 ↑ 进到图标区，方向键移动，回车打开，↓ 回到列表；图标上点右键可以固定或取消固定。",
+   "设置里「常用入口」改名「常驻快捷方式」，上限从 8 个提到 16 个；「小工具」页里图片、文件类的每一行下面直接写了怎么用（比如「在访达里选中 PDF，按住右键」）；在面板里搜设置项时，如果那一项收在页底的「更多」里，会自动展开、滚到那一行并短暂高亮。"
+  ],
+  "en": [
+   "Hold the right button on a file in Finder and you now always get what you can do with it: PDFs, images, several files at once, files on the Desktop. Before, Finder reported the file name as “selected text” and you sometimes got “Copy this text” instead. If the matching tool isn’t loaded, the panel shows “Tools that work with these files” and Return takes you straight to load it. While renaming, holding the right button still gives copy and paste.",
+   "The Quick Panel is bigger: about 640 wide, with the search box and every row one size larger. Under the search box is a grid of large icons, “Quick Launch”, 8 per row and up to 2 rows: the apps, web addresses and shortcuts you pin come first, and empty spots fill with your recently used apps. Press ↑ on the first row to enter the grid, use the arrow keys, Return to open, ↓ to go back to the list; right-click an icon to pin or unpin it.",
+   "“Favorites” in Settings is now “Quick Launch”, with room for 16 instead of 8. On the Tools page, image and file tools say how to use them right under their name (for example “Select a PDF in Finder, hold the right button”). When you search for a setting that sits under “More” at the bottom of a page, “More” opens by itself, scrolls to the row and highlights it briefly."
+  ]
+ },
+ "0.25.0": {
+  "zh": [
+   "随手面板的首页更清爽：不打字时最多 6 行，一个对象只占一行。刚复制的、当前页面、访达里选中的文件各一行，回车执行最可能的那个动作（行尾写着「↩ 翻译」这样的提示），按 → 或 Tab 才展开全部动作，← 或 Esc 收起。常用入口里的 App 用它自己的图标，刚复制的超过 10 分钟就不再显示，最近笔记只写多久前，底部那行快捷键提示也去掉了。",
+   "设置里按「在哪儿用」重新分了页：通用、选中文字、随手面板、剪贴板与笔记、小工具、AI 与翻译。每个功能的开关、快捷键、权限放在同一页同一组，快捷键撞了会在各自那页标红并写明和谁撞；「小条上的动作」末尾的「添加更多动作…」可以挑更多动作；小工具每行有「试试」，点一下就在面板里填好例句；说明文字压到一行，长的收进「?」，不常用的收在页底的「更多」。",
+   "随手面板页新增「首页显示」：常用 App 一排、刚复制的、当前页面、最近笔记与算过，各有一个开关，默认都开。",
+   "小工具结果下面的附加行换成正文字体、数字等宽，中文夹数字不再发散；时区结果的第二行只写「时差 12 小时」，不再折行。"
+  ],
+  "en": [
+   "The Quick Panel home screen is calmer: with nothing typed it shows at most 6 rows, one row per item. What you just copied, the current page and files selected in Finder each get one row; Return runs the most likely action (shown at the end of the row, like “↩ Translate”), → or Tab opens all actions, ← or Esc closes them. Apps in your favorites use their own icons, a copy older than 10 minutes is no longer shown, recent notes show only how long ago, and the shortcut hint line at the bottom is gone.",
+   "Settings are regrouped by where you use things: General, Selected Text, Quick Panel, Clipboard & Notes, Tools, and AI & Translation. Each feature’s switch, shortcut and permission now sit together on one page; shortcut clashes turn red on their own page and say what they clash with. “Add more actions…” at the end of the bar’s actions lets you pick more; every tool has a “Try” button that opens the panel with an example filled in; help text is one line with longer notes behind “?”, and less common options sit under “More” at the bottom of each page.",
+   "New “Home screen” settings on the Quick Panel page: row of frequent apps, just copied, current page, recent notes and results — each with its own switch, all on by default.",
+   "The extra lines under a tool result now use the regular font with fixed-width digits, so text mixed with numbers no longer drifts apart; the time zone result’s second line just says “Time difference 12 h” and no longer wraps."
+  ]
+ },
+ "0.24.0": {
+  "zh": [
+   "开发者工具不用先选中文字了：在小工具窗口里有「开发者工具」，把文字贴进去，选 JSON、Base64、网址编码、MD5 / SHA、UUID、大小写与命名风格、进制、二维码；面板里直接打「uuid」「md5 文字」「base64 文字」「二维码 文字」「驼峰 user name」也出结果，回车复制。JSON 写错时会告诉你错在第几行第几列、是什么问题；命名风格支持 camelCase、snake_case、kebab-case、PascalCase、CONSTANT_CASE 互转。",
+   "单位能写「1米75」「5尺3」「1小时20分」「3斤半」「5'11\"」，也能问「180cm 是几尺几寸」；时区能问「纽约晚上8点是北京几点」「美东时间晚上8点」「3pm PST」，认得近 180 个城市的中文叫法，说「西雅图」就显示西雅图。",
+   "在访达里选中文件，按住右键叫出面板（在「扩展」里加载）：PDF 合并、拆成单页或按页码拆分、压缩（压缩后反而变大就不生成）；图片转 PDF、PDF 每页存成图片；一键抠图，存成透明底 PNG；批量重命名可以加序号、替换文字、加前后缀，改之前先预览，改完能撤销，重启之后也能撤。结果都放在原文件旁边，不覆盖原文件，重名自动加序号。",
+   "新增「防休眠」：菜单栏里一个开关，选 30 分钟到 8 小时或一直开着，Mac 不会因为没人动而睡着或熄屏，到点自动关；新增「网页快开」：打「bd 北京天气」直接在浏览器里搜，内置百度、Google、GitHub 等几个站点，也可以自己加。",
+   "结果下面的附加行更好读了：每一项带上名字，比如「按 300 万算 · 总利息 184.97 万 · 总还款 484.97 万」，金额大时用「万」，放不下就换到下一行，不再用省略号截掉数字。"
+  ],
+  "en": [
+   "Developer tools no longer need selected text: the Tools window has \"Developer tools\" with a paste area for JSON, Base64, URL encoding, MD5 / SHA, UUID, case and naming styles, number bases and QR codes. In the panel, \"uuid\", \"md5 text\", \"base64 text\", \"qr text\" and \"camel user name\" give a result you copy with Return. Broken JSON now says which line and column and what is wrong; naming styles convert between camelCase, snake_case, kebab-case, PascalCase and CONSTANT_CASE.",
+   "Units accept \"5 ft 11 in\" and \"1h20min\", and can answer \"180 cm to ft in\"; time zones answer \"8pm New York to Beijing\", \"3pm PST\" and \"8pm Eastern time\", and show the city you named.",
+   "Select files in Finder and hold the right button for the panel (load these in Extensions): merge PDFs, split into pages or by page range, compress (skipped if it would get bigger); images to PDF, each PDF page to an image; one-step background removal saved as a transparent PNG; and batch rename with numbers, find and replace, prefix or suffix, with a preview first and an undo that still works after a restart. Results are saved next to the originals and never overwrite them; name clashes get a number.",
+   "New \"Keep awake\": a menu bar switch with 30 minutes to 8 hours or until you turn it off, so your Mac and its screen stay on while idle, and it turns itself off on time. New \"Web shortcuts\": type \"bd Beijing weather\" to search in your browser, with a few popular sites built in and room for your own.",
+   "The extra lines under a result are easier to read: each has a name, such as \"Assumed 3M · Total interest 1.85M · Total repaid 4.85M\", big amounts are shown in units of 10,000, and a line that doesn't fit wraps to the next line instead of cutting off the numbers."
+  ]
+ },
+ "0.23.0": {
+  "zh": [
+   "面板里什么都不打时，列出「最近算过」的几条，回车就能复制；算好一个结果后按 ⌘D（窗口里点右上角的星），存成「我的房贷」「我的工资」这样的常用，下次一点就带着数字打开。设置里可以关掉记录、清空历史。",
+   "房贷更好用了：「房贷 300 30年」不写「万」也行，300 按 300 万算，结果下面会写「按 300 万算」，让你看得见；新增提前还款（一次还多少、选缩短年限还是减少月供，给出省下的利息和新月供）、房价加首付比例直接算月供、利率可以写「LPR 加 20 个基点」。",
+   "个税新增劳务报酬（预扣）和年度汇算（应补还是应退）；房贷和个税的结果下面写明规则的生效日期，过了期会提醒「规则可能已更新」。",
+   "日期能回答「2026 年 12 月 25 日是星期几」「今天第几周」「下周五是几号」「月底还有几天」；折扣能算「八五折」「半价」「原价 200 现价 160 打几折」「满 300 减 50」；汇率下面常用的币种可以在设置里自己挑；自由计算写一行「合计」就把上面的数加起来，还能一键复制全部结果。",
+   "新增三个小工具（在「扩展」里加载）：计时器（倒计时、秒表、番茄钟，菜单栏显示剩余时间，到点弹一条没有声音的通知）、随机数与抽签（抛硬币、骰子、从几个选项里抽一个）、字数统计（选中文字或在面板里贴一段，给出字数、字符数、行数、段落数）。",
+   "笔记更干净：光标不在的行，粗体、斜体、删除线、标题前的 #、链接后面的网址、代码块的 ``` 都不再显示，链接只看到文字（按住 ⌘ 点击打开），代码块是一整块带底色的区域；光标移到那一行，原来的符号才露出来。存下来的内容、复制出去的文字都不变。"
+  ],
+  "en": [
+   "With nothing typed, the panel lists your recent results and Return copies one. After a result, press ⌘D (or click the star at the top right of the window) to keep it as a favorite such as \"My mortgage\"; next time one click opens it with your numbers filled in. History can be turned off or cleared in Settings.",
+   "Mortgage is easier: \"mortgage 300 30 years\" works without writing 10,000s: 300 is taken as 3 million and the result says so underneath. New: prepayment (how much you repay at once, shorter term or lower payment, with interest saved and the new payment), price plus down payment straight to a monthly payment, and rates written as \"LPR plus 20 basis points\".",
+   "Tax gains freelance fees (withholding) and the annual filing estimate (tax due or refund). Mortgage and tax results now state when each rule took effect, and warn \"rules may have changed\" once it is out of date.",
+   "Dates answer \"what day is 25 December 2026\", \"what week is it\", \"the date next Friday\" and \"days left this month\"; discounts understand \"85% of price\", \"half price\", \"was 200 now 160, how much off\" and \"spend 300 get 50 off\"; the currencies shown under an exchange result can be chosen in Settings; in Calculator Pad a line \"total\" adds up the lines above, and one click copies all results.",
+   "Three new tools (load them in Extensions): Timer (countdown, stopwatch, Pomodoro with the time left in the menu bar and a silent notification when it ends), Random and Draw (coin, dice, pick one from a few options), and Word Count (select text or paste it in the panel for words, characters, lines and paragraphs).",
+   "Cleaner notes: on lines the cursor isn't on, the marks for bold, italics, strikethrough, the # before a heading, the address behind a link and the ``` around code are hidden; links show just their text (hold ⌘ and click to open) and code blocks are one tinted block. Put the cursor on a line and its original symbols come back. What is saved and what you copy stays exactly the same."
+  ]
+ },
+ "0.22.0": {
+  "zh": [
+   "打一句话更听得懂了：「100美元换多少人民币」「港币合多少人民币」「税后2万」「月供8000能贷多少」「三天后」「200元打八折」这些说法都能直接出结果，中文数字、「3万」「1,234」也认。",
+   "结果拿得走：回车复制纯数字，没有千分位和单位，可以直接贴进表格或表单；⌥回车带单位；⇧回车带上算式。结果下面会多列几个常用的币种和单位，房贷、个税的逐月明细能一键复制成表格。",
+   "几处算错的地方改对了：「200-10%」现在是 180；年终奖对比、五险一金封顶、周一到周五的工作日、毫秒时间戳、20 世纪的清明日期、国庆中秋合并放假的天数都按正确口径算；房贷多了「月供能贷多少」，个税多了「税后反推税前」。",
+   "算不出来时会说为什么：窗口里出错的那一格下面写着原因；面板里认出你要算什么、但缺了一项时，出一行「打开房贷计算器（已填…）」，点开已经帮你填好了。打「端口 3000」没有程序占用时也会告诉你。",
+   "小工具窗口能用键盘走完：⌘C 复制答案，⌘↩ 把答案贴回刚才的 App，⌘1～9 切换工具，⌘F 过滤，Esc 关闭。",
+   "新增「截图」（设置 →「剪贴板与笔记」里打开，默认关）：框选屏幕上的一块，图直接进剪贴板。粘贴列表第一行多了「截一张贴进来」，截完直接贴进刚才的输入框；随手面板打「截图」、菜单栏也能截。截完鼠标旁边出一个小条：识别文字、记成笔记、存成文件。",
+   "新增「文字识别」（在「扩展」里加载）：截图、剪贴板里的图、访达里选中的图，都能变成文字，中英文、简繁体都认，在本机完成，复制或记成笔记。",
+   "笔记里的待办显示成方框，点一下就勾上；列表前面是圆点；插图那一行不再露出一长串路径，只显示图。光标移到那一行时才显示原来的符号，存下来的内容不变。",
+   "压缩图片时，如果压完反而更大，就不生成新文件，并告诉你这张已经是最小；处理完会写明每张图压缩前后的大小。"
+  ],
+  "en": [
+   "Typing a sentence now works for many more phrasings: \"100 dollars to yuan\", \"HKD 100 in RMB\", \"take-home 20k\", \"3 days from now\", \"20% off 80\" all give an answer, and amounts like \"3万\" or \"1,234\" are understood.",
+   "Results are ready to use: Return copies the bare number (no thousands separators or unit) so it pastes straight into a spreadsheet or form; ⌥Return keeps the unit; ⇧Return adds the equation. A few more common currencies and units are listed under the result, and the month-by-month tables for mortgage and tax copy as a table in one click.",
+   "Several wrong answers are fixed: \"200-10%\" is now 180; the bonus comparison, the social-insurance cap, working-day counts for Monday to Friday, millisecond timestamps, Qingming dates in the 1900s, and holidays that share one break such as National Day and Mid-Autumn all follow the correct rules. Mortgage gains \"how much can I borrow for this payment\", and tax gains \"gross from take-home\".",
+   "When something can't be worked out you are told why: the field with the problem shows the reason under it; in the panel, when it knows what you want but one item is missing, a row \"Open Mortgage (filled in: …)\" opens the window with your numbers already in. \"port 3000\" also says so when nothing is using it.",
+   "The Tools window works from the keyboard: ⌘C copies the answer, ⌘Return pastes it back into the app you came from, ⌘1–9 switches tool, ⌘F filters, Esc closes.",
+   "New \"Screenshot\" (turn it on in Settings → Clipboard & Notes; off by default): select an area of the screen and the image goes straight to the clipboard. The paste list gets a first row, \"Capture and paste here\", which pastes into the field you were in; type \"screenshot\" in the Quick Panel or use the menu bar too. A small bar appears by the pointer afterwards: recognize text, save as a note, save as a file.",
+   "New \"Text Recognition\" (load it in Extensions): screenshots, clipboard images and images selected in Finder become text, in Chinese and English, simplified and traditional, all on your Mac; copy it or save it as a note.",
+   "To-dos in notes now show as boxes you tick with a click, lists start with a dot, and an image line no longer shows a long path, just the picture. The original symbols appear when the cursor is on that line, and what is saved does not change.",
+   "When compressing an image would make it bigger, no new file is made and you are told the image is already as small as it gets; after each run the before and after sizes are shown for every image."
+  ]
+ },
+ "0.21.0": {
+  "zh": [
+   "笔记终于有「新建笔记」了：在「剪贴板与笔记」的笔记页点右上角，或按 ⌘N，或在随手面板里打「新建笔记」回车，右边直接就是空白编辑区，马上能写。",
+   "笔记页改成左边列表、右边编辑。列表里是每条的标题、第一段内容和时间；写着写着停一秒就自动保存，删掉的笔记 8 秒内可以撤销。",
+   "能写 Markdown，看起来就是排好版的：「# 标题」直接变大字，「**粗体**」当场变粗，「- 」和「1. 」回车自动接下一条，「- [ ] 」是点一下就勾上的待办，还有引用、代码块、链接和图片。符号淡淡地留着，想改随时能改。上方有一排按钮，⌘B、⌘I、⌘K 这些快捷键也能用。",
+   "复制出去不丢格式：从笔记里复制，贴进备忘录、飞书、邮件还是带标题、粗体和列表的；贴进代码编辑器就是原始的 Markdown。从网页、Word 复制的内容贴进来，会变成对应的格式。",
+   "以前的笔记不用动，纯文字的笔记看起来和原来一样；存到云盘的 .md 文件就是 Markdown 正文，在手机「文件」或别的笔记软件里也读得懂。",
+   "修正：按住右键没有反应时的提示，改成只讲 Zapthen 自己该怎么办。"
+  ],
+  "en": [
+   "Notes now has a \"New Note\" button: click it at the top right of the Notes page in Clipboard & Notes, press ⌘N, or type \"new note\" in the Quick Panel and press Return. A blank editor opens on the right, ready to write.",
+   "The Notes page is now a list on the left and an editor on the right. Each row shows the title, the first lines and the time; notes save by themselves a second after you stop typing, and a deleted note can be undone for 8 seconds.",
+   "Write in Markdown and see it laid out as you type: \"# Title\" becomes a big heading, \"**bold**\" turns bold on the spot, \"- \" and \"1. \" continue the list when you press Return, \"- [ ] \" is a to-do you tick with one click, plus quotes, code blocks, links and images. The symbols stay faintly visible so you can edit them any time. A row of buttons sits above the editor, and ⌘B, ⌘I and ⌘K work too.",
+   "Formatting survives copy and paste: copy from a note and paste into Notes, Lark or email and the headings, bold and lists come along; paste into a code editor and you get the plain Markdown. Content you copy from a web page or Word is converted to the same formatting when you paste it in.",
+   "Your existing notes need nothing: plain-text notes look exactly as before, and the .md files saved to your cloud drive are plain Markdown that Files on your phone and other note apps can read.",
+   "Fixed: the hint shown when holding the right button does nothing now only talks about what to do in Zapthen itself."
+  ]
+ },
+ "0.20.0": {
+  "zh": [
+   "面板里直接打一句话就出答案：「100 美元」「到元旦几天」「200 打 8 折」「月薪 30000 到手」「纽约现在几点」「大写 12345.67」。回车复制答案，⌘回车贴到你正在用的输入框，按 → 或 Tab 展开成带填空的表单。",
+   "小工具由你自己挑，默认都不加载：在 设置 → 扩展 →「小工具」里打开想要的，首次启动的开始卡里也能顺手挑几个；没加载的不会出现在面板里，也不会联网。",
+   "新增「小工具」窗口（菜单栏里，或在面板里打「小工具」）：汇率换算、日期计算、房贷计算器、个税计算器、节假日与农历、单位换算、时区换算、百分比与折扣、人民币大写、时间戳转换。改一个数，结果马上跟着变。",
+   "房贷可以选商贷、公积金或组合，等额本息或等额本金，给出月供、总利息、还款总额，并能展开逐月明细；个税给出到手工资、各项扣除和逐月明细，年终奖会比较单独计税和并入综合所得哪个更省。",
+   "汇率和节假日每天自动更新，断网时用自带的数据，结果里会写明汇率是哪一天的，超过三天会提醒可能过时。",
+   "原来的「计算稿纸」改名「自由计算」，放在小工具窗口的最后一项。"
+  ],
+  "en": [
+   "Type a sentence in the panel and get the answer right away: \"100 usd to cny\", \"days until dec 25\", \"20% off 80\", \"salary 30000 after tax\", \"what time is it in london\", \"rmb capital 12345.67\". Press Return to copy the answer, ⌘Return to paste it into the app you are using, or → / Tab to open it as a form with the blanks filled in.",
+   "Tools are opt-in and none is loaded by default: turn on the ones you want under Settings → Extensions → Tools, or pick a few on the first-run card. Tools you have not loaded never appear in the panel and never go online.",
+   "New Tools window (in the menu bar, or type \"tools\" in the panel): currency converter, date calculator, mortgage calculator, income tax calculator, holidays and lunar calendar, unit converter, time zones, percentages and discounts, RMB in capitals, and timestamp converter. Change one number and the result follows.",
+   "The mortgage calculator handles commercial, housing-fund and combined loans, equal installments or equal principal, and shows the monthly payment, total interest and total repaid, with a month-by-month table. The tax calculator shows take-home pay, each deduction and a monthly table, and for year-end bonuses compares taxing separately with adding to income.",
+   "Exchange rates and holiday data update automatically every day and fall back to built-in data offline. Results say which day the rate is from, and mark it as possibly outdated after three days.",
+   "The old Calculation Pad is now called Free Calculation and is the last item in the Tools window."
+  ]
+ },
+ "0.19.0": {
+  "zh": [
+   "新增「存到云盘」：在设置 → 通用里选一个云盘文件夹（iCloud 云盘、Dropbox、OneDrive、坚果云都行，这台 Mac 上找得到的会直接列出来），你记的笔记、摘录、片段和常用入口就会存成能直接打开的文件，放在那里的「Zapthen」文件夹里。换电脑或重装后，新装的 Zapthen 一打开就会问「找到你之前存的 N 条笔记、M 个片段」，点一下全部回来；手机「文件」App 和 Obsidian 里也能直接看。不用注册账号，数据只走你自己的云盘；标成密钥的片段只存名字；剪贴板历史、快捷键、权限不会存。默认关闭，由你自己打开。",
+   "记了一阵之后，「剪贴板与笔记」窗口顶部会提醒你一次可以存一份，不想看可以点「不再提醒」。",
+   "家里和公司有两台 Mac 时，两边的片段、笔记、常用入口和部分设置自动保持一致；两边改了同一条笔记，后改的留在原处，先改的另存成一条新笔记，不会丢字。",
+   "片段编辑里，名称和缩写各有了标签，正文下面列出 {date}、{time}、{clipboard}、{cursor}，点一下就插进正文。",
+   "「叫出来」里「这些 App 里不出现 Zapthen」的名单不再显示一串 App 标识，只写 App 的名字；没安装的会标上「未安装」。"
+  ],
+  "en": [
+   "New: Save to Cloud Drive. In Settings → General, pick a folder in a cloud drive (iCloud Drive, Dropbox, OneDrive or Nutstore; the ones found on this Mac are listed for you) and your notes, excerpts, snippets and favorites are saved as files you can open directly, inside a \"Zapthen\" folder there. After you switch Macs or reinstall, a fresh Zapthen asks right away: \"Found N notes and M snippets you saved before\" — one click brings them back. You can also read them in the Files app on your phone and in Obsidian. No account to create, and your data only goes through your own cloud drive; snippets marked as secret save only their name; clipboard history, shortcuts and permissions are never saved. It is off by default and you turn it on yourself.",
+   "After you have written a while, the top of the Clipboard & Notes window mentions once that you can save a copy; click \"Don't remind me\" to hide it for good.",
+   "With two Macs, home and work, snippets, notes, favorites and some settings stay in step automatically. If the same note was edited on both, the later version stays where it is and the earlier one is saved as a new note, so nothing is lost.",
+   "In the snippet editor, Name and Abbreviation now have labels, and {date}, {time}, {clipboard} and {cursor} are listed under the text; click one to insert it.",
+   "The \"Apps where Zapthen stays out of the way\" list no longer shows app identifiers, only app names; apps that aren't installed are marked \"Not installed\"."
+  ]
+ },
+ "0.18.0": {
+  "zh": [
+   "第一次打开设置，顶部多了一张「开始」卡：按住右键叫出随手面板、记下复制过的内容、开机自动启动，三项默认勾上，点「开始」就能用。",
+   "设置页按你要做的事分成七页：通用、叫出来、选中之后、扩展库、随手面板、剪贴板与笔记、AI 与翻译。几个权限（辅助功能、提醒事项、备忘录、完全磁盘访问）集中在「通用」顶部，哪个没开一眼看见，点「打开」会带你去系统设置，开好后自动变绿。",
+   "三个快捷键放在一起设置，撞了会在那一行标红。菜单栏里去掉了弹出次数这类统计，换成了「随手面板」「粘贴列表」「计算稿纸」三个入口。",
+   "没装、没配好的动作不再出现在小条上：没填 flomo 的 Webhook、没装 Day One、没连接备忘录，对应动作会先藏起来，设置里标着「未就绪」，点进去就知道还差哪一步。",
+   "选中一句带时间的话点「加日程」，没装 Fantastical 也能直接写进系统日历。",
+   "「选中之后」页新增「搜索用」：必应、百度、Google、DuckDuckGo、Kagi 任选，面板里的「用搜索引擎搜」和「搜索」动作都用它。界面是中文时默认必应。",
+   "片段可以设一个缩写。在设置的「剪贴板与笔记」里打开「输入缩写自动展开」后，在任何输入框打出缩写（比如 ;dd）就换成片段内容，正文里可以写 {date}、{time}、{clipboard}，用 {cursor} 指定光标停在哪里；⌘Z 回到缩写。密码框里不展开，你设为「不出现 Zapthen」的 App 里也不展开。这个功能默认关闭，打开时需要「输入监控」权限。",
+   "在随手面板里打「剪贴板历史」「快捷键」「缩写」这类词，回车直接打开对应的设置页。",
+   "计算稿纸里的单位换算最多保留 6 位有效数字，「5 km 转 mi」显示 3.10686 mi。",
+   "「加待办」改叫「记成待办」，「记一下」改叫「记成笔记」，笔记空状态里的提示和面板底部的提示用词一致。"
+  ],
+  "en": [
+   "The first time you open Settings there is a Get Started card at the top: hold right-click to open the quick panel, keep what you copy, and launch at login. All three are ticked; click Start and they work.",
+   "Settings are now grouped by what you want to do: General, Summon, After Selecting, Extensions, Quick Panel, Clipboard & Notes, and AI & Translation. The permissions (Accessibility, Reminders, Notes, Full Disk Access) sit at the top of General, so you can see at a glance which one is off. Click Open and Zapthen takes you to System Settings; the row turns green by itself once it is on.",
+   "The three global shortcuts are set in one place, and a clash turns the row red. The menu bar no longer shows pop-up counts; it now has Quick Panel, Paste List and Calculation Pad.",
+   "Actions that aren't ready stay out of the bar: no flomo Webhook, Day One not installed, Notes not connected. Settings marks them \"Not ready\" and tells you what is missing.",
+   "Select a sentence with a time in it and choose \"Add event\": without Fantastical it now goes straight into Calendar.",
+   "After Selecting has a new \"Search with\" setting: Bing, Baidu, Google, DuckDuckGo or Kagi. The panel's \"Search the web\" row and the Search action both use it. With a Chinese interface the default is Bing.",
+   "Snippets can have an abbreviation. Turn on \"Expand abbreviations as you type\" in Clipboard & Notes, then type the abbreviation (for example ;dd) in any text field and it becomes the snippet. The text can use {date}, {time} and {clipboard}, and {cursor} marks where the cursor ends up; ⌘Z brings the abbreviation back. Password fields and apps you list under \"Apps where Zapthen stays out of the way\" are left alone. It is off by default and needs Input Monitoring when you turn it on.",
+   "Type things like \"clipboard history\", \"shortcuts\" or \"abbreviation\" in the quick panel and press Return to open the matching Settings page.",
+   "Unit conversions in the calculation pad keep at most 6 significant digits, so \"5 km to mi\" shows 3.10686 mi.",
+   "\"Add to-do\" is now called \"Save as reminder\" and \"Quick note\" is \"Save as note\"; the empty-state hint in Notes matches the hint at the bottom of the panel."
+  ]
+ },
+ "0.17.0": {
+  "zh": [
+   "选中一段 JSON，小条上第一个就是「格式化」；选中时间戳、Base64、带 %XX 的网址、JWT，第一个就是转成本地时间或解码。点一下看结果，可以复制，在输入框里选的还能直接替换成结果。",
+   "在面板里打算式直接出结果，按 ⌘回车打开计算稿纸：一行一个算式，能用上一行的结果、存变量，还能换算单位，比如「5 km 转 mi」「3 GB in MB」。内容存在你的 Mac 上，下次打开还在。",
+   "选中文字或链接，点「生成二维码」，可以复制图片或存到下载。复制过的图片里有二维码时，粘贴列表和「剪贴板与笔记」窗口里直接显示识别出的内容，能复制，是网址还能打开。",
+   "在面板里打「关闭 微信」「强制退出 Safari」「端口 3000」，回车后再确认一次，就关掉卡住的程序或占着端口的进程。系统自己的进程和 Zapthen 不会出现在里面。",
+   "在访达里选中图片，按住右键：压缩、转成 JPEG / PNG / HEIC / WebP、按长边改尺寸。结果存在原图旁边，不会覆盖原图，完成后告诉你存了几张、省了多少空间。",
+   "选中的文字点「待办」写进系统提醒事项，网址放在链接栏，来源 App 和时间写在备注里；面板里也能把打的字直接记成待办。没有提醒事项权限时会改记成一条笔记。笔记里写 - [ ] 的行可以直接勾选。",
+   "在面板里搜名字，也能搜到浏览器里的书签，回车用存这条书签的浏览器打开。支持 Chrome、Edge、Arc 这类浏览器和 Firefox，Safari 需要你自己开「完全磁盘访问权限」。"
+  ],
+  "en": [
+   "Select some JSON and the first button on the bar is \"Format\". The same goes for timestamps, Base64, %XX-encoded links and JWTs: one click shows the result, you can copy it, and in a text field you can replace the selection with it.",
+   "Type a sum in the panel and the answer appears right away. Press ⌘↩ to open the calculation pad: one calculation per line, reuse the previous line, keep variables, and convert units such as \"5 km to mi\" or \"3 GB in MB\". It is saved on your Mac and still there next time.",
+   "Select text or a link and choose \"Make QR code\" to copy the image or save it to Downloads. When an image you copied contains a QR code, the paste list and the Clipboard & Notes window show what it says, with copy and, for web links, open.",
+   "Type \"quit WeChat\", \"force quit Safari\" or \"port 3000\" in the panel, press Return and confirm once more to close a stuck app or the process holding a port. System processes and Zapthen itself never appear there.",
+   "Select images in Finder and hold the right button: compress, convert to JPEG / PNG / HEIC / WebP, or resize by the long edge. Results are saved next to the original, which is never overwritten, and you are told how many were saved and how much space you got back.",
+   "Choose \"Add to-do\" on selected text to write it to Reminders, with the link in the URL field and the app and time in the notes; you can also turn whatever you type in the panel into a to-do. Without Reminders access it is saved as a note instead. Lines starting with - [ ] in a note can be ticked.",
+   "Searching by name in the panel now also finds your browser bookmarks; Return opens them in the browser they belong to. Chrome-style browsers and Firefox work out of the box; Safari needs Full Disk Access, which you turn on yourself."
+  ]
+ },
+ "0.16.1": {
+  "zh": [
+   "在 Tabbit、星愿、360AI 浏览器这类 Chrome 内核的浏览器里，选中文字也能弹出小条了，按住右键的面板也能认出你选的字。",
+   "摘录和「刚才看的那页」在更多浏览器里能带上页面网址，读不到时会改从地址栏取。"
+  ],
+  "en": [
+   "The selection bar now appears in Chrome-based browsers such as Tabbit, Twinkstar and 360AI Browser, and the hold-right-click panel picks up the text you selected there.",
+   "Excerpts and \"the page you were just viewing\" now keep the page link in more browsers, falling back to the address bar when the page doesn't expose it."
+  ]
+ },
+ "0.16.0": {
+  "zh": [
+   "长按右键出一个随手面板：在任何地方按住右键 0.3 秒就出来，桌面空白处也行，触摸板上两指按下去不松开也行。顶上是搜索框，打「wx」回车开微信，打「蓝牙」直接去系统设置，打「12*3+4」马上看到 40。App 的中文名、英文名、拼音和首字母都能搜。",
+   "键盘也能叫出同一个面板：在任何 App 里按 ⌥空格，面板出在屏幕上方，再按一次收起。刚复制了一小段字的话，它已经在搜索框里、全选着，回车就搜。快捷键可以在设置里改。",
+   "不打字时，面板里放的是眼前用得上的：最近常开的几个 App、刚复制的那段字、当前网页或文档、你自己加的常用入口。选着一段字时按 ⌥空格，翻译、问一下、记到 flomo 排在最前。",
+   "从浏览器或公众号文章切到聊天框，在输入框里长按右键，列表最上面就是刚才看的那一页，点一下把标题和链接贴进去，不用再切回去复制。",
+   "复制的网址会自动去掉 utm、小红书 xsec_token 这类跟踪尾巴，链接照样打得开。在链接上长按右键可以直接复制「标题 + 链接」。同一篇文章连着摘几段，可以合成一段带出处的引文。贴进微信是纯文字，贴进备忘录和飞书文档时标题能点，贴进 Obsidian 是 Markdown。",
+   "在面板里打一句话，⌘回车就记成一条笔记；⌥回车会把刚复制的链接或图片一起记上。每条笔记、摘录、复制过的东西都带着出处：哪个 App、哪个网页、什么时候。",
+   "新的「剪贴板与笔记」窗口，从菜单栏打开。复制过的文字、链接和图片都在这里，能搜、能按类型和来源筛、能看大图，双击就贴回刚才的输入框。笔记、摘录和常用片段也在这里看和改。复制的图片只存在你的 Mac 上，30 天自动删除。",
+   "设置里新增「AI」页，可以把这些记下的东西接给 Claude Code 或 Claude 桌面版，之后直接问它「我这周记了哪些笔记」「今天复制过哪些链接」。内容只存在这台 Mac 上，Zapthen 不上传，随时可以关掉或按类清空。"
+  ],
+  "en": [
+   "Hold the right mouse button for 0.3 seconds anywhere, including the empty desktop, to open a new quick panel. On a trackpad, press down with two fingers and hold. A search box sits at the top: type \"wx\" and press Return to open WeChat, \"bluetooth\" to jump to that page in System Settings, or \"12*3+4\" to see 40 right away. Apps can be found by their Chinese or English name, pinyin, or initials.",
+   "The same panel opens from the keyboard. Press Option-Space in any app and it appears near the top of the screen; press it again to close it. If you just copied a short piece of text, it is already in the search box and selected, so Return searches for it. You can change the shortcut in Settings.",
+   "Before you type, the panel shows what is useful right now: the apps you open most, what you just copied, the current web page or document, and entries you added yourself. If some text is selected when you press Option-Space, Translate, Ask and Save to flomo come first.",
+   "Switch from a browser or a WeChat article to a chat, hold the right button in the message box, and the page you were just reading is at the top of the list. Click it to paste its title and link without going back to copy them.",
+   "Copied links lose tracking tails such as utm and Xiaohongshu's xsec_token, and still open. Hold the right button on a link to copy its title and link together. Several excerpts from the same article can be combined into one quote with its source. In WeChat this pastes as plain text, in Notes and Feishu docs the title is clickable, and in Obsidian it is Markdown.",
+   "Type a sentence in the panel and press Command-Return to save it as a note; Option-Return also attaches the link or image you just copied. Every note, excerpt and copied item keeps where it came from: the app, the web page and the time.",
+   "A new Clipboard & Notes window opens from the menu bar. Everything you copied, including links and images, is there to search, filter by type or source, view at full size, and paste back into the field you were in with a double-click. Notes, excerpts and snippets are viewed and edited there too. Copied images stay on your Mac and are deleted after 30 days.",
+   "Settings has a new AI page for connecting what you saved to Claude Code or the Claude desktop app, so you can ask things like \"what notes did I take this week\" or \"which links did I copy today\". Everything stays on this Mac, Zapthen uploads nothing, and you can turn it off or clear any category at any time."
+  ]
+ },
+ "0.15.0": {
+  "zh": [
+   "在面板里打一句话，回车就记成一条笔记。⌘回车不管高亮在哪一行都直接记；⌥回车会把刚复制的文字、链接或截图一起记进去（2 分钟内复制的才算「刚复制」，图片最大 20 MB）。记完面板收起，屏幕上出现一条「已记下」。",
+   "每条记下的东西都带着出处：在哪个 App、哪个网页、什么时候。面板里搜字时多了「笔记」一组，不打字时也能看到最近 3 条笔记，回车打开可以改字、复制、删除。",
+   "摘录、复制过的文字、选中后用过的动作，也都带着出处存在这台 Mac 上，不上传。",
+   "设置里新增「AI」页：让 Claude 等 AI 读到你记下的东西。页面里有一行命令，复制到终端就能接入 Claude Code，也有接入 Claude 桌面版的一段配置。可以随时关掉，也可以按类别清空。",
+   "每天会把前一天记下的东西存成一份 Markdown 文件，放进你自己的笔记软件就行，文件保留 90 天。"
+  ],
+  "en": [
+   "Type a line in the panel and press Return to save it as a note. Cmd-Return saves it whichever row is highlighted; Option-Return also saves what you just copied (text, a link or a screenshot copied in the last 2 minutes; images up to 20 MB). The panel then closes and \"Saved\" appears on screen.",
+   "Every item you save carries its source: which app, which web page, and when. Searching in the panel now has a Notes group, and with nothing typed you see your 3 most recent notes. Press Return on one to edit, copy or delete it.",
+   "Excerpts, copied text and the actions you run on selections are kept with their sources too, on this Mac only and never uploaded.",
+   "Settings has a new AI page so Claude and other AI can read what you've saved. It shows one command to paste into Terminal to connect Claude Code, and a snippet for Claude Desktop. You can turn it off at any time or clear each kind.",
+   "Each day, what you saved the day before is written to a Markdown file you can drop into your own notes app. Files are kept for 90 days."
+  ]
+ },
+ "0.14.0": {
+  "zh": [
+   "在任何 App 里按 ⌥空格，屏幕上方出现面板，光标已经在搜索框里。打「wx」回车，微信就开了；再按一次 ⌥空格，或者按 Esc，面板收起。",
+   "按 ⌥空格时如果正选着一段文字，面板里会多一栏「选中的文字」，翻译、问一下、记到 flomo 这些和选中后弹出的小条是同一套。",
+   "快捷键可以在设置 → 通用里改成别的组合，也可以关掉。",
+   "在桌面空白处长按右键，也会出面板了。以前桌面上长按只会出「复制这段字」，把桌面两个字当成了要复制的内容。其他带标题的空白区域也一起修了。"
+  ],
+  "en": [
+   "Press ⌥Space in any app and the panel appears near the top of the screen, with the cursor already in the search box. Type \"wx\" and press Return to open WeChat. Press ⌥Space again, or Esc, to put it away.",
+   "If some text is selected when you press ⌥Space, the panel adds a \"Selected text\" section. Translate, Ask, Save to flomo and the rest are the same actions as on the bar that appears after you select text.",
+   "You can change the shortcut or turn it off in Settings → General.",
+   "Holding the right button on an empty part of the desktop now opens the panel too. Before, the desktop only offered \"Copy this text\" and treated the word \"Desktop\" as something to copy. Other titled empty areas are fixed as well."
+  ]
+ },
+ "0.13.0": {
+  "zh": [
+   "长按右键出来的面板，顶上多了一个搜索框，光标已经在里面。打「wx」回车，微信就开了；打「蓝牙」，直接去系统设置的蓝牙页；打「12*3+4」，马上看到 40，回车就复制结果。App 的中文名、英文名、拼音和首字母都能搜。",
+   "搜索框下面一排是你最近常开的几个 App，点一下就打开，不用打字。常用的 App 会自己排上来，攒够三个才显示。",
+   "再往下还是刚复制的东西、当前页面和你加的常用入口，位置每次都一样。一开始打字，下面换成搜索结果；打什么都搜不到时，可以直接去搜索引擎搜、问一下，或者记到 flomo。",
+   "有字的时候数字键进输入框，要直接选结果按 ⌘1 到 ⌘9。用输入法打中文时，回车是选字，不会误执行。",
+   "触摸板上也能用：两指按下去不松开。只轻点两下的「轻点来点按」叫不出面板。",
+   "Zapthen 会在你的 Mac 上记下最近切到过哪些 App，只用来排那一排常用 App，不会上传。"
+  ],
+  "en": [
+   "The panel that opens when you hold the right button now has a search box on top, with the cursor already in it. Type \"wx\" and press Return to open WeChat; type \"bluetooth\" to jump to the Bluetooth page in System Settings; type \"12*3+4\" to see 40 right away and press Return to copy it. Apps can be found by their Chinese or English name, pinyin or initials.",
+   "Under the search box is a row of the apps you open most. One click opens one. The row sorts itself and only appears once you have at least three.",
+   "Below that are still what you just copied, the current page and your favorites, always in the same place. As soon as you type, the list turns into search results. When nothing matches, you can search the web, ask, or save the text to flomo.",
+   "While you are typing, number keys go into the search box; press ⌘1 to ⌘9 to pick a result directly. When you type Chinese with an input method, Return picks a character and never runs anything by mistake.",
+   "It works on a trackpad too: press down with two fingers and hold. A two-finger tap with \"Tap to click\" does not open the panel.",
+   "Zapthen keeps a local record of which apps you recently switched to, used only to sort that row of favorite apps. It is never uploaded."
+  ]
+ },
+ "0.12.0": {
+  "zh": [
+   "什么都没选的时候，在任何地方按住右键半秒，会出现一张入口面板：刚复制的那段字排在最前，后面是翻译、问一下、记到 flomo 这些下一步；在网页上可以直接把这页记到 flomo、记到备忘录、复制成 Markdown 链接，或者换一个浏览器打开；在预览里开着的 PDF 上可以复制路径、在访达中显示。最下面是你自己加的常用入口。",
+   "刚才看的那页：从浏览器或微信文章切到聊天窗口后，在输入框里按住右键，列表最上面多了一行「刚才看的那页」，点一下就把标题和链接贴进去，不用再切回去复制。聊天里贴「标题 + 链接」，备忘录、飞书文档里标题可以点，Obsidian 这类 Markdown 软件里是 Markdown 链接。这一页只在内存里留 10 分钟，退出就清掉；无痕窗口和密码管理器里的页面不会记。",
+   "设置 → 动作里新增「常用入口」：可以添加网址、App 或快捷指令，最多 8 个，拖动调整顺序。",
+   "选中了文字时，按住右键直接出这段文字的动作面板。",
+   "如果「长按右键」因为 Zapthen 响应太慢被系统反复打断，会自动关闭，并在菜单栏提示，到设置里可以重新打开。"
+  ],
+  "en": [
+   "With nothing selected, hold the right button for half a second anywhere to open an entry panel. What you just copied comes first, followed by next steps such as Translate, Ask and Save to flomo. On a web page you can save the page to flomo or Notes, copy it as a Markdown link, or open it in another browser. On a PDF open in Preview you can copy its path or show it in Finder. Your own favorites sit at the bottom.",
+   "The page you just viewed: after switching from a browser or a WeChat article to a chat window, hold the right button in the text field and the list starts with \"The page you just viewed\". One click pastes its title and link, with no trip back to copy it. Chats get the title and link as plain text, Notes and Lark docs get a clickable title, and Markdown apps such as Obsidian get a Markdown link. The page is kept in memory for 10 minutes and cleared when you quit. Private windows and pages from password managers are never remembered.",
+   "New \"Favorites\" in Settings → Actions: add a URL, an app or a shortcut, up to 8, and drag to reorder.",
+   "When text is selected, holding the right button opens the actions for that text.",
+   "If the system keeps interrupting right-button hold because Zapthen was too slow to respond, it turns itself off and says so in the menu bar. You can turn it back on in Settings."
+  ]
+ },
+ "0.10.0": {
+  "zh": [
+   "在任何输入框里按住右键半秒，光标旁出现一张小列表：第一行「粘贴」，下面是最近复制过的几条和你的常用片段。按数字键或点一下就贴进光标处，原来的 App 不会失去焦点。也可以按 ⌃⌥V 呼出（快捷键可改）。短按右键还是原来的右键菜单。",
+   "在报错框、按钮、设置说明这类选不中的字上按住右键，出现「复制这段字」，点一下就进剪贴板，并提示复制了多少字。",
+   "新增「剪贴板」设置页：可以记下复制过的文字（默认关闭，只记纯文本、只存在本机）。1Password 等复制的密码、验证码、卡号和 API 密钥不会被记下。",
+   "常用片段：添加、置顶、拖动排序；标为「密钥」的片段，正文只存进 Mac 钥匙串，列表里只显示标题。可以从 Shotbox 一键导入已有片段，像密钥的会自动标好。",
+   "在输入框里选中文字时，小条上「粘贴」旁边多了「粘贴历史」，选中的内容会替换选区。",
+   "长按右键要先在设置 → 通用里打开「长按右键出现粘贴与复制」。如果按住右键没有反应，可能有别的 App 也在用这个按键，关掉它的同类功能后再试。",
+   "新增「摘录」：在网页或文章里选中一段，点小条上的「摘录」，复制下来的是「“原文” + 🔗《文章标题》链接」。链接已去掉跟踪参数，公众号文章只留短链；贴到备忘录、飞书里，标题是可以点的链接。「记到 flomo」「记到备忘录」也带上同样的出处。",
+   "设置 → 动作里可以把摘录格式换成 Markdown。"
+  ],
+  "en": [
+   "Hold the right button for half a second in any text field and a small list appears next to the cursor: \"Paste\" first, then your recent copies and your snippets. Press a number key or click to paste at the cursor; the app you were in keeps focus. You can also press ⌃⌥V (changeable). A quick right-click still opens the usual context menu.",
+   "Hold the right button on text you can't select, such as an error message, a button or a setting's description, to get \"Copy this text\". One click puts it on the clipboard and tells you how many characters were copied.",
+   "New \"Clipboard\" page in Settings: remember copied text (off by default; plain text only, kept on this Mac). Passwords, verification codes, card numbers and API keys copied from 1Password and the like are never recorded.",
+   "Snippets: add, pin and drag to reorder. For snippets marked as \"secret\", the text is stored only in the Mac Keychain and the list shows just the title. Import existing snippets from Shotbox in one click; key-like ones are marked automatically.",
+   "When text is selected in a text field, the bar now has \"Paste history\" next to \"Paste\"; your pick replaces the selection.",
+   "To use the right-button hold, turn on \"Show Paste and Copy when I hold the right button\" in Settings → General. If holding the right button does nothing, another app may be using the same button; turn off its similar feature and try again.",
+   "New \"Excerpt\": select a passage on a web page or article and click \"Excerpt\" on the bar. What you copy is the quoted text plus a 🔗 line with the page title and link. Tracking parameters are removed, and WeChat articles keep only the short link. Paste into Notes or Lark and the title is a clickable link. \"Save to flomo\" and \"Save to Notes\" carry the same source line.",
+   "Settings → Actions lets you switch the excerpt format to Markdown."
+  ]
+ }
+}

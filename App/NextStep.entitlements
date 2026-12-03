@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- hardened runtime 下访问「提醒事项 / 日历」需要这一项 -->
+	<key>com.apple.security.personal-information.calendars</key>
+	<true/>
+	<!-- 「记到备忘录」用 Apple 事件新建笔记；首次由用户在设置页点「连接备忘录」授权 -->
+	<key>com.apple.security.automation.apple-events</key>
+	<true/>
+	<!-- 0.35.0：蓝牙连接（0.40 系统包）hardened runtime 下需要这一项；本版没有功能用到 -->
+	<key>com.apple.security.device.bluetooth</key>
+	<true/>
+</dict>
+</plist>

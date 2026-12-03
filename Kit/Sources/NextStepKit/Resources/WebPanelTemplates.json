@@ -1,0 +1,12 @@
+{
+  "templates": [
+    { "name": "X", "url": "https://x.com", "view": "mobile", "proxy": true },
+    { "name": "微博", "en": "Weibo", "url": "https://m.weibo.cn", "view": "mobile" },
+    { "name": "小红书", "en": "Xiaohongshu", "url": "https://www.xiaohongshu.com", "view": "mobile" },
+    { "name": "即刻", "en": "Jike", "url": "https://web.okjike.com", "view": "mobile" },
+    { "name": "知乎", "en": "Zhihu", "url": "https://www.zhihu.com", "view": "mobile" },
+    { "name": "币安行情", "en": "Binance Markets", "url": "https://www.binance.com/zh-CN/markets", "view": "mobile", "proxy": true },
+    { "name": "TradingView", "url": "https://www.tradingview.com", "view": "mobile", "proxy": true },
+    { "name": "雪球", "en": "Xueqiu", "url": "https://xueqiu.com", "view": "mobile" }
+  ]
+}

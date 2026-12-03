@@ -1,0 +1,16 @@
+{
+ "_说明": "发送…里「最近用过的聊天 App」的候选名单，只存 bundle id；显示名运行时从 App 包里读，不写在这里。competitor_name_guard 单独检查这个文件。",
+ "bundleIDs": [
+  "com.tencent.xinWeChat",
+  "com.electron.lark",
+  "com.alibaba.DingTalkMac",
+  "com.tencent.WeWorkMac",
+  "com.tencent.qq",
+  "com.apple.MobileSMS",
+  "ru.keepcoder.Telegram",
+  "com.tinyspeck.slackmacgap",
+  "com.hnc.Discord",
+  "net.whatsapp.WhatsApp",
+  "jp.naver.line.mac"
+ ]
+}

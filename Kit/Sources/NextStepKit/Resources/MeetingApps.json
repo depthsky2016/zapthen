@@ -1,0 +1,27 @@
+{
+ "_说明": "「会议 / 演示 App 在前台时健康提醒自动安静」的默认名单，只存 bundle id；显示名运行时从 App 包里读，不写在这里。用户可在设置里增删。competitor_name_guard 单独检查这个文件。requiresMic = 聊天兼会议的 App（日常聊天也会切过去），只有麦克风同时在用才算开会；不在 requiresMic 里的（纯会议 / 演示 App，以及用户自己加的）在前台即算。",
+ "bundleIDs": [
+  "us.zoom.xos",
+  "com.tencent.meeting",
+  "com.electron.lark",
+  "com.alibaba.DingTalkMac",
+  "com.tencent.WeWorkMac",
+  "com.microsoft.teams2",
+  "com.microsoft.teams",
+  "Cisco-Systems.Spark",
+  "com.cisco.webexmeetingsapp",
+  "com.apple.iWork.Keynote",
+  "com.microsoft.Powerpoint",
+  "com.obsproject.obs-studio",
+  "com.apple.FaceTime"
+ ],
+ "requiresMic": [
+  "com.electron.lark",
+  "com.alibaba.DingTalkMac",
+  "com.tencent.WeWorkMac",
+  "com.microsoft.teams2",
+  "com.microsoft.teams",
+  "Cisco-Systems.Spark",
+  "com.cisco.webexmeetingsapp"
+ ]
+}

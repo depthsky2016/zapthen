@@ -1,0 +1,1 @@
+{"Status":0,"TC":false,"RD":true,"RA":true,"AD":false,"CD":false,"Question":{"name":"example.com.","type":1},"Answer":[{"name":"example.com.","TTL":219,"type":1,"data":"104.20.23.154"},{"name":"example.com.","TTL":219,"type":1,"data":"172.66.147.243"}]}

@@ -1,0 +1,430 @@
+{
+  "sourceLanguage": "zh-Hans",
+  "strings": {
+    "CFBundleDisplayName": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Zapthen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapthen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Zapthen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Zapthen"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Zapthen"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Zapthen"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapthen"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapthen"
+          }
+        }
+      }
+    },
+    "NSAppleEventsUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Wenn du „In Notizen sichern“ wählst, legt Zapthen den markierten Text als neue Notiz in Notizen an; beim Umschalten des Dunkelmodus bittet es „System Events“, das Erscheinungsbild zu ändern. Es werden nur Notizen erstellt, vorhandene werden nicht gelesen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When you choose “Save to Notes”, Zapthen writes the selected text as a new note in Notes; when you switch dark mode, it asks System Events to change the appearance. It only creates notes and never reads your existing ones."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cuando eliges «Guardar en Notas», Zapthen crea en Notas una nota nueva con el texto seleccionado; cuando cambias al modo oscuro, pide a «System Events» que cambie la apariencia. Solo crea notas y nunca lee las existentes."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Quand vous choisissez « Enregistrer dans Notes », Zapthen crée une nouvelle note avec le texte sélectionné dans Notes ; quand vous basculez le mode sombre, il demande à « System Events » de changer l’apparence. Il ne fait que créer des notes et ne lit jamais les existantes."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "「メモに保存」を選ぶと、Zapthen は選択したテキストを新しいメモとしてメモ App に書き込みます。ダークモードを切り替えるときは、「System Events」に外観の変更を依頼します。作成のみで、既存のメモは読み取りません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "「메모에 저장」을 선택하면 Zapthen이 선택한 텍스트를 메모 앱에 새 메모로 기록하고, 다크 모드를 전환할 때는 System Events에 화면 모드 변경을 요청합니다. 새로 만들기만 하며 기존 메모는 읽지 않습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapthen 在你选择「记到备忘录」时，把选中的文字写成备忘录里的一条新笔记；在你切换深色模式时，请「系统事件」切换外观。只新建笔记，不读取你已有的笔记。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapthen 在你選擇「記到備忘錄」時，把選取的文字寫成備忘錄裡的一則新備忘錄；在你切換深色模式時，請「系統事件」切換外觀。只新增備忘錄，不讀取你已有的備忘錄。"
+          }
+        }
+      }
+    },
+    "NSBluetoothAlwaysUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Wenn du ein Bluetooth-Gerät verbindest, nutzt Zapthen Bluetooth. Es verbindet nur das gewählte Gerät und sucht nicht nach Geräten in der Nähe und speichert sie nicht."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When you connect a Bluetooth device, Zapthen uses Bluetooth to connect the device you pick. It does not scan for or record nearby devices."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cuando conectas un dispositivo Bluetooth, Zapthen usa Bluetooth. Solo se conecta al dispositivo que elijas y no busca ni registra dispositivos cercanos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Quand vous connectez un appareil Bluetooth, Zapthen utilise le Bluetooth. Il ne se connecte qu’à l’appareil choisi, sans rechercher ni enregistrer les appareils à proximité."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Bluetooth デバイスに接続するときに、Zapthen は Bluetooth を使用します。選んだデバイスにだけ接続し、周囲のデバイスをスキャンしたり記録したりしません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "블루투스 기기를 연결할 때 Zapthen이 블루투스를 사용합니다. 선택한 기기에만 연결하며 주변 기기를 검색하거나 기록하지 않습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapthen 在你连接蓝牙设备时使用蓝牙；只连接你选的设备，不扫描、不记录周围的设备。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapthen 在你連接藍牙裝置時使用藍牙；只連接你選的裝置，不掃描、不記錄周圍的裝置。"
+          }
+        }
+      }
+    },
+    "NSCalendarsFullAccessUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Wenn du „Nächster Termin“ oder „Ruhe bei Terminen im Kalender“ einschaltest, liest Zapthen deinen Kalender, um zu prüfen, ob gerade oder bald ein Termin ansteht. Die Daten dienen nur dieser Prüfung; Termininhalte werden weder gespeichert noch hochgeladen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When you turn on “Next meeting” or “Stay quiet when my calendar shows a meeting”, Zapthen reads your calendar to see whether a meeting is on now or coming up. It is only used for that check; event contents are never saved or uploaded."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cuando activas «Próxima reunión» o «Silencio con reuniones en el calendario», Zapthen lee tu calendario para saber si hay una reunión ahora o pronto. Solo se usa para eso; el contenido de los eventos no se guarda ni se sube."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Quand vous activez « Prochaine réunion » ou « Rester silencieux quand l’agenda indique une réunion », Zapthen lit votre calendrier pour savoir si une réunion est en cours ou à venir. Cette lecture ne sert qu’à cela ; le contenu des événements n’est ni enregistré ni envoyé."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "「次の会議」または「カレンダーに会議があるときは静かにする」をオンにすると、Zapthen はカレンダーを読み取り、今または近く会議があるかを判断します。判断にのみ使用し、予定の内容は保存も送信もしません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "「다음 회의」 또는 「캘린더에 회의가 있을 때 조용히」를 켜면 Zapthen이 캘린더를 읽어 지금 또는 곧 회의가 있는지 판단합니다. 판단에만 사용하며 일정 내용은 저장하거나 업로드하지 않습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapthen 在你打开「下一场会」或「日历有会时安静」时，读取日历来判断此刻和接下来是否有会；只用来判断，不保存也不上传日程内容。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapthen 在你開啟「下一場會議」或「行事曆有會議時保持安靜」時，讀取行事曆來判斷此刻和接下來是否有會議；只用於判斷，不儲存也不上傳行程內容。"
+          }
+        }
+      }
+    },
+    "NSCalendarsWriteOnlyAccessUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Wenn du „Im Kalender eintragen“ wählst und Fantastical nicht installiert ist, trägt Zapthen den Termin aus dem markierten Text in den Kalender ein. Es werden nur Termine hinzugefügt, vorhandene werden nicht gelesen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When you choose “Add to Calendar” and Fantastical isn’t installed, Zapthen adds the event from the selected text to Calendar. It only adds events and never reads your existing ones."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cuando eliges «Añadir al calendario» y Fantastical no está instalado, Zapthen añade a Calendario el evento del texto seleccionado. Solo añade eventos y nunca lee los existentes."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Quand vous choisissez « Ajouter au calendrier » sans Fantastical installé, Zapthen ajoute à Calendrier l’événement du texte sélectionné. Il ne fait qu’ajouter et ne lit jamais vos événements existants."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "「カレンダーに追加」を選び、Fantastical がインストールされていない場合、Zapthen は選択したテキストの予定をカレンダーに追加します。追加のみで、既存の予定は読み取りません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "'캘린더에 추가'를 선택했는데 Fantastical이 설치되어 있지 않으면, Zapthen이 선택한 텍스트의 일정을 캘린더에 추가합니다. 추가만 하며 기존 일정은 읽지 않습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapthen 在你选择「加日程」且没有安装 Fantastical 时，把选中的文字里的日程写进系统日历；只新增，不读取你已有的日程。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapthen 在你選擇「加行程」且沒有安裝 Fantastical 時，把選取文字裡的行程寫進系統行事曆；只新增，不讀取你已有的行程。"
+          }
+        }
+      }
+    },
+    "NSFocusStatusUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Wenn du „Ruhe im Fokus“ einschaltest, liest Zapthen, ob ein Fokus aktiv ist. Gelesen wird nur An oder Aus, nicht welcher Fokus."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When you turn on “Stay quiet during Focus”, Zapthen reads whether a Focus mode is on. It only reads on or off, never which Focus it is."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cuando activas «Silencio durante Concentración», Zapthen lee si hay un modo de concentración activo. Solo lee si está activado o no, nunca cuál."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Quand vous activez « Rester silencieux pendant un Focus », Zapthen lit si un Focus est actif. Il lit seulement activé ou désactivé, jamais de quel Focus il s’agit."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "「集中モード中は静かにする」をオンにすると、Zapthen は集中モードがオンかどうかを読み取ります。オンかオフかだけを読み、どの集中モードかは読みません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "「집중 모드일 때 조용히」를 켜면 Zapthen이 집중 모드가 켜져 있는지 읽습니다. 켜짐 또는 꺼짐만 읽고 어떤 집중 모드인지는 읽지 않습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapthen 在你打开「专注时安静」时，读取系统是否开着专注模式；只读开或关，不读是哪一种专注。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapthen 在你開啟「專注時保持安靜」時，讀取系統是否開啟專注模式；只讀取開或關，不讀取是哪一種專注。"
+          }
+        }
+      }
+    },
+    "NSRemindersFullAccessUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Wenn du „Als Erinnerung sichern“ wählst, speichert Zapthen den markierten Text in Erinnerungen und setzt erkannte Datums- und Zeitangaben als Fälligkeit."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When you choose “Save as reminder”, Zapthen saves the selected text to Reminders and sets any date and time it finds as the due time."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cuando eliges «Guardar como recordatorio», Zapthen guarda el texto seleccionado en Recordatorios y usa la fecha y la hora que detecte como vencimiento."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Quand vous choisissez « Enregistrer comme rappel », Zapthen enregistre le texte sélectionné dans Rappels et définit la date et l’heure détectées comme échéance."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "「リマインダーに記録」を選ぶと、Zapthen は選択したテキストをリマインダーに保存し、見つかった日時を期限として設定します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "「미리 알림으로 저장」를 선택하면 Zapthen이 선택한 텍스트를 미리 알림에 저장하고, 찾아낸 날짜와 시간을 기한으로 설정합니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapthen 在你选择「记成待办」时，把选中的文字写进系统提醒事项，并把识别出的日期时间设为截止时间。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapthen 在你選擇「記成待辦」時，把選取的文字寫進系統的提醒事項，並把辨識出的日期時間設為截止時間。"
+          }
+        }
+      }
+    },
+    "NSRemindersUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Wenn du „Als Erinnerung sichern“ wählst, speichert Zapthen den markierten Text in Erinnerungen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When you choose “Save as reminder”, Zapthen saves the selected text to Reminders."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cuando eliges «Guardar como recordatorio», Zapthen guarda el texto seleccionado en Recordatorios."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Quand vous choisissez « Enregistrer comme rappel », Zapthen enregistre le texte sélectionné dans Rappels."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "「リマインダーに記録」を選ぶと、Zapthen は選択したテキストをリマインダーに保存します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "「미리 알림으로 저장」를 선택하면 Zapthen이 선택한 텍스트를 미리 알림에 저장합니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapthen 在你选择「记成待办」时，把选中的文字写进系统提醒事项。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapthen 在你選擇「記成待辦」時，把選取的文字寫進系統的提醒事項。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

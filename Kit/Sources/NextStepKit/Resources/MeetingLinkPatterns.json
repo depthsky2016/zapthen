@@ -1,0 +1,16 @@
+{
+ "_说明": "「下一场会」认入会链接用的正则（日程的地址、备注、网址里出现的常见视频会议链接）。数据文件：新增一种会议链接只加一行，不改代码。每项 id 是内部标识，regex 是 NSRegularExpression 语法；命中第一个就当作这场会的入会链接。登记在 scripts/data-files.json，competitor_name_guard 检查。",
+ "patterns": [
+  { "id": "zoom", "regex": "https?://[A-Za-z0-9.-]*zoom\\.(?:us|com\\.cn|com)/(?:j|my|wc|s)/[^\\s<>\"')\\x{3000}-\\x{303F}\\x{FF00}-\\x{FFEF}\\x{4E00}-\\x{9FFF}]+" },
+  { "id": "tencent", "regex": "https?://(?:meeting|wemeet)\\.tencent\\.com/[^\\s<>\"')\\x{3000}-\\x{303F}\\x{FF00}-\\x{FFEF}\\x{4E00}-\\x{9FFF}]+" },
+  { "id": "voov", "regex": "https?://voovmeeting\\.com/[^\\s<>\"')\\x{3000}-\\x{303F}\\x{FF00}-\\x{FFEF}\\x{4E00}-\\x{9FFF}]+" },
+  { "id": "feishu", "regex": "https?://(?:vc\\.feishu\\.cn|meetings\\.feishu\\.cn|vc\\.larksuite\\.com)/[^\\s<>\"')\\x{3000}-\\x{303F}\\x{FF00}-\\x{FFEF}\\x{4E00}-\\x{9FFF}]+" },
+  { "id": "dingtalk", "regex": "https?://(?:meeting|n)\\.dingtalk\\.com/[^\\s<>\"')\\x{3000}-\\x{303F}\\x{FF00}-\\x{FFEF}\\x{4E00}-\\x{9FFF}]+" },
+  { "id": "teams", "regex": "https?://teams\\.(?:microsoft|live)\\.com/(?:l/meetup-join|meet)/[^\\s<>\"')\\x{3000}-\\x{303F}\\x{FF00}-\\x{FFEF}\\x{4E00}-\\x{9FFF}]+" },
+  { "id": "meet", "regex": "https?://meet\\.google\\.com/[a-z0-9-]+(?:\\?[^\\s<>\"')\\x{3000}-\\x{303F}\\x{FF00}-\\x{FFEF}\\x{4E00}-\\x{9FFF}]+)?" },
+  { "id": "webex", "regex": "https?://[A-Za-z0-9.-]+\\.webex\\.com/(?:meet|join|[A-Za-z0-9.-]+/j\\.php)[^\\s<>\"')\\x{3000}-\\x{303F}\\x{FF00}-\\x{FFEF}\\x{4E00}-\\x{9FFF}]*" },
+  { "id": "welink", "regex": "https?://meeting\\.huaweicloud\\.com/[^\\s<>\"')\\x{3000}-\\x{303F}\\x{FF00}-\\x{FFEF}\\x{4E00}-\\x{9FFF}]+" },
+  { "id": "facetime", "regex": "https?://facetime\\.apple\\.com/join[^\\s<>\"')\\x{3000}-\\x{303F}\\x{FF00}-\\x{FFEF}\\x{4E00}-\\x{9FFF}]+" },
+  { "id": "jitsi", "regex": "https?://meet\\.jit\\.si/[^\\s<>\"')\\x{3000}-\\x{303F}\\x{FF00}-\\x{FFEF}\\x{4E00}-\\x{9FFF}]+" }
+ ]
+}

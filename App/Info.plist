@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>Zapthen</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>zh-Hans</string>
+		<string>zh-Hant</string>
+		<string>en</string>
+		<string>ja</string>
+		<string>ko</string>
+		<string>de</string>
+		<string>fr</string>
+		<string>es</string>
+	</array>
+	<key>CFBundleName</key>
+	<string>Zapthen</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>$(ZAPTHEN_BUNDLE_ID)</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>zapthen</string>
+				<string>nextstep</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>26.0</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>Zapthen 在你选择「记到备忘录」时，把选中的文字写成备忘录里的一条新笔记；在你切换深色模式时，请「系统事件」切换外观。只新建笔记，不读取你已有的笔记。</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Zapthen 在你连接蓝牙设备时使用蓝牙；只连接你选的设备，不扫描、不记录周围的设备。</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>Zapthen 在你打开「下一场会」或「日历有会时安静」时，读取日历来判断此刻和接下来是否有会；只用来判断，不保存也不上传日程内容。</string>
+	<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
+	<string>Zapthen 在你选择「加日程」且没有安装 Fantastical 时，把选中的文字里的日程写进系统日历；只新增，不读取你已有的日程。</string>
+	<key>NSFocusStatusUsageDescription</key>
+	<string>Zapthen 在你打开「专注时安静」时，读取系统是否开着专注模式；只读开或关，不读是哪一种专注。</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>© 2026 Zapthen</string>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>Zapthen 在你选择「记成待办」时，把选中的文字写进系统提醒事项，并把识别出的日期时间设为截止时间。</string>
+	<key>NSRemindersUsageDescription</key>
+	<string>Zapthen 在你选择「记成待办」时，把选中的文字写进系统提醒事项。</string>
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
+	<key>SUFeedURL</key>
+	<string>$(ZAPTHEN_FEED_URL)</string>
+	<key>SUPublicEDKey</key>
+	<string>$(ZAPTHEN_SU_PUBLIC_KEY)</string>
+	<key>ZapthenExtensionCatalogURL</key>
+	<string>$(ZAPTHEN_EXTENSION_CATALOG_URL)</string>
+	<key>ZapthenPackCatalogURL</key>
+	<string>$(ZAPTHEN_PACK_CATALOG_URL)</string>
+	<key>ZapthenTelemetryHost</key>
+	<string>$(ZAPTHEN_TELEMETRY_HOST)</string>
+	<key>ZapthenTelemetryKey</key>
+	<string>$(ZAPTHEN_TELEMETRY_KEY)</string>
+	<key>SUScheduledCheckInterval</key>
+	<integer>86400</integer>
+	<key>SUAutomaticallyUpdate</key>
+	<true/>
+</dict>
+</plist>

@@ -1,0 +1,910 @@
+{
+ "_说明": "行情：币的中文名 / 代号对照（约 100 个主流币，交易对一律按 USDT 计价）和常用的股票名字（只用来判断「打的这句话像不像在查股票」，不决定查到什么；真正的代码由搜索接口给）。competitor_name_guard 按清单检查。",
+ "version": 1,
+ "coins": [
+  {
+   "code": "BTC",
+   "zh": [
+    "比特币",
+    "大饼"
+   ],
+   "en": [
+    "bitcoin"
+   ]
+  },
+  {
+   "code": "ETH",
+   "zh": [
+    "以太坊",
+    "以太币",
+    "姨太"
+   ],
+   "en": [
+    "ethereum",
+    "ether"
+   ]
+  },
+  {
+   "code": "USDT",
+   "zh": [
+    "泰达币"
+   ],
+   "en": [
+    "tether"
+   ]
+  },
+  {
+   "code": "BNB",
+   "zh": [
+    "币安币"
+   ],
+   "en": [
+    "bnb"
+   ]
+  },
+  {
+   "code": "SOL",
+   "zh": [
+    "索拉纳"
+   ],
+   "en": [
+    "solana"
+   ]
+  },
+  {
+   "code": "XRP",
+   "zh": [
+    "瑞波币",
+    "瑞波"
+   ],
+   "en": [
+    "ripple"
+   ]
+  },
+  {
+   "code": "USDC",
+   "zh": [],
+   "en": [
+    "usd coin"
+   ]
+  },
+  {
+   "code": "DOGE",
+   "zh": [
+    "狗狗币",
+    "狗币"
+   ],
+   "en": [
+    "dogecoin"
+   ]
+  },
+  {
+   "code": "ADA",
+   "zh": [
+    "艾达币",
+    "卡尔达诺"
+   ],
+   "en": [
+    "cardano"
+   ]
+  },
+  {
+   "code": "TRX",
+   "zh": [
+    "波场",
+    "波场币"
+   ],
+   "en": [
+    "tron"
+   ]
+  },
+  {
+   "code": "AVAX",
+   "zh": [
+    "雪崩"
+   ],
+   "en": [
+    "avalanche"
+   ]
+  },
+  {
+   "code": "LINK",
+   "zh": [
+    "链接",
+    "预言机"
+   ],
+   "en": [
+    "chainlink"
+   ]
+  },
+  {
+   "code": "DOT",
+   "zh": [
+    "波卡",
+    "波卡币"
+   ],
+   "en": [
+    "polkadot"
+   ]
+  },
+  {
+   "code": "TON",
+   "zh": [
+    "电报币"
+   ],
+   "en": [
+    "toncoin",
+    "the open network"
+   ]
+  },
+  {
+   "code": "SHIB",
+   "zh": [
+    "柴犬币",
+    "柴犬"
+   ],
+   "en": [
+    "shiba inu",
+    "shiba"
+   ]
+  },
+  {
+   "code": "LTC",
+   "zh": [
+    "莱特币"
+   ],
+   "en": [
+    "litecoin"
+   ]
+  },
+  {
+   "code": "BCH",
+   "zh": [
+    "比特现金",
+    "比特币现金"
+   ],
+   "en": [
+    "bitcoin cash"
+   ]
+  },
+  {
+   "code": "UNI",
+   "zh": [],
+   "en": [
+    "uniswap"
+   ]
+  },
+  {
+   "code": "ATOM",
+   "zh": [
+    "宇宙币"
+   ],
+   "en": [
+    "cosmos"
+   ]
+  },
+  {
+   "code": "XLM",
+   "zh": [
+    "恒星币",
+    "恒星"
+   ],
+   "en": [
+    "stellar"
+   ]
+  },
+  {
+   "code": "ETC",
+   "zh": [
+    "以太经典"
+   ],
+   "en": [
+    "ethereum classic"
+   ]
+  },
+  {
+   "code": "FIL",
+   "zh": [
+    "文件币"
+   ],
+   "en": [
+    "filecoin"
+   ]
+  },
+  {
+   "code": "NEAR",
+   "zh": [],
+   "en": [
+    "near protocol"
+   ]
+  },
+  {
+   "code": "APT",
+   "zh": [],
+   "en": [
+    "aptos"
+   ]
+  },
+  {
+   "code": "ARB",
+   "zh": [],
+   "en": [
+    "arbitrum"
+   ]
+  },
+  {
+   "code": "OP",
+   "zh": [],
+   "en": [
+    "optimism"
+   ]
+  },
+  {
+   "code": "ICP",
+   "zh": [
+    "互联网计算机"
+   ],
+   "en": [
+    "internet computer"
+   ]
+  },
+  {
+   "code": "HBAR",
+   "zh": [],
+   "en": [
+    "hedera"
+   ]
+  },
+  {
+   "code": "VET",
+   "zh": [
+    "唯链"
+   ],
+   "en": [
+    "vechain"
+   ]
+  },
+  {
+   "code": "ALGO",
+   "zh": [],
+   "en": [
+    "algorand"
+   ]
+  },
+  {
+   "code": "AAVE",
+   "zh": [],
+   "en": [
+    "aave"
+   ]
+  },
+  {
+   "code": "MKR",
+   "zh": [],
+   "en": [
+    "maker"
+   ]
+  },
+  {
+   "code": "INJ",
+   "zh": [],
+   "en": [
+    "injective"
+   ]
+  },
+  {
+   "code": "SUI",
+   "zh": [],
+   "en": [
+    "sui"
+   ]
+  },
+  {
+   "code": "SEI",
+   "zh": [],
+   "en": [
+    "sei"
+   ]
+  },
+  {
+   "code": "TIA",
+   "zh": [],
+   "en": [
+    "celestia"
+   ]
+  },
+  {
+   "code": "RUNE",
+   "zh": [
+    "雷神"
+   ],
+   "en": [
+    "thorchain"
+   ]
+  },
+  {
+   "code": "GRT",
+   "zh": [],
+   "en": [
+    "the graph"
+   ]
+  },
+  {
+   "code": "SAND",
+   "zh": [
+    "沙盒"
+   ],
+   "en": [
+    "the sandbox"
+   ]
+  },
+  {
+   "code": "MANA",
+   "zh": [],
+   "en": [
+    "decentraland"
+   ]
+  },
+  {
+   "code": "AXS",
+   "zh": [],
+   "en": [
+    "axie infinity"
+   ]
+  },
+  {
+   "code": "CRV",
+   "zh": [],
+   "en": [
+    "curve"
+   ]
+  },
+  {
+   "code": "LDO",
+   "zh": [],
+   "en": [
+    "lido dao"
+   ]
+  },
+  {
+   "code": "PEPE",
+   "zh": [
+    "佩佩蛙",
+    "青蛙币"
+   ],
+   "en": [
+    "pepe"
+   ]
+  },
+  {
+   "code": "WIF",
+   "zh": [],
+   "en": [
+    "dogwifhat"
+   ]
+  },
+  {
+   "code": "BONK",
+   "zh": [],
+   "en": [
+    "bonk"
+   ]
+  },
+  {
+   "code": "FLOKI",
+   "zh": [],
+   "en": [
+    "floki"
+   ]
+  },
+  {
+   "code": "XMR",
+   "zh": [
+    "门罗币"
+   ],
+   "en": [
+    "monero"
+   ]
+  },
+  {
+   "code": "EOS",
+   "zh": [
+    "柚子"
+   ],
+   "en": [
+    "eos"
+   ]
+  },
+  {
+   "code": "XTZ",
+   "zh": [],
+   "en": [
+    "tezos"
+   ]
+  },
+  {
+   "code": "NEO",
+   "zh": [
+    "小蚁"
+   ],
+   "en": [
+    "neo"
+   ]
+  },
+  {
+   "code": "DASH",
+   "zh": [
+    "达世币"
+   ],
+   "en": [
+    "dash"
+   ]
+  },
+  {
+   "code": "ZEC",
+   "zh": [
+    "大零币"
+   ],
+   "en": [
+    "zcash"
+   ]
+  },
+  {
+   "code": "IOTA",
+   "zh": [
+    "埃欧塔"
+   ],
+   "en": [
+    "iota"
+   ]
+  },
+  {
+   "code": "THETA",
+   "zh": [],
+   "en": [
+    "theta"
+   ]
+  },
+  {
+   "code": "FTM",
+   "zh": [],
+   "en": [
+    "fantom"
+   ]
+  },
+  {
+   "code": "EGLD",
+   "zh": [],
+   "en": [
+    "multiversx"
+   ]
+  },
+  {
+   "code": "FLOW",
+   "zh": [],
+   "en": [
+    "flow"
+   ]
+  },
+  {
+   "code": "CHZ",
+   "zh": [
+    "巧克力"
+   ],
+   "en": [
+    "chiliz"
+   ]
+  },
+  {
+   "code": "ENJ",
+   "zh": [],
+   "en": [
+    "enjin"
+   ]
+  },
+  {
+   "code": "BAT",
+   "zh": [],
+   "en": [
+    "basic attention token"
+   ]
+  },
+  {
+   "code": "COMP",
+   "zh": [],
+   "en": [
+    "compound"
+   ]
+  },
+  {
+   "code": "SNX",
+   "zh": [],
+   "en": [
+    "synthetix"
+   ]
+  },
+  {
+   "code": "1INCH",
+   "zh": [],
+   "en": [
+    "1inch"
+   ]
+  },
+  {
+   "code": "SUSHI",
+   "zh": [
+    "寿司"
+   ],
+   "en": [
+    "sushi"
+   ]
+  },
+  {
+   "code": "YFI",
+   "zh": [],
+   "en": [
+    "yearn"
+   ]
+  },
+  {
+   "code": "ZIL",
+   "zh": [],
+   "en": [
+    "zilliqa"
+   ]
+  },
+  {
+   "code": "QTUM",
+   "zh": [
+    "量子链"
+   ],
+   "en": [
+    "qtum"
+   ]
+  },
+  {
+   "code": "ONT",
+   "zh": [
+    "本体"
+   ],
+   "en": [
+    "ontology"
+   ]
+  },
+  {
+   "code": "WAVES",
+   "zh": [
+    "波浪"
+   ],
+   "en": [
+    "waves"
+   ]
+  },
+  {
+   "code": "KAVA",
+   "zh": [],
+   "en": [
+    "kava"
+   ]
+  },
+  {
+   "code": "ROSE",
+   "zh": [],
+   "en": [
+    "oasis"
+   ]
+  },
+  {
+   "code": "GALA",
+   "zh": [],
+   "en": [
+    "gala"
+   ]
+  },
+  {
+   "code": "IMX",
+   "zh": [],
+   "en": [
+    "immutable"
+   ]
+  },
+  {
+   "code": "RNDR",
+   "zh": [],
+   "en": [
+    "render"
+   ]
+  },
+  {
+   "code": "FET",
+   "zh": [],
+   "en": [
+    "fetch ai"
+   ]
+  },
+  {
+   "code": "WLD",
+   "zh": [
+    "世界币"
+   ],
+   "en": [
+    "worldcoin"
+   ]
+  },
+  {
+   "code": "PYTH",
+   "zh": [],
+   "en": [
+    "pyth"
+   ]
+  },
+  {
+   "code": "JUP",
+   "zh": [],
+   "en": [
+    "jupiter"
+   ]
+  },
+  {
+   "code": "STX",
+   "zh": [],
+   "en": [
+    "stacks"
+   ]
+  },
+  {
+   "code": "ORDI",
+   "zh": [],
+   "en": [
+    "ordi"
+   ]
+  },
+  {
+   "code": "TAO",
+   "zh": [],
+   "en": [
+    "bittensor"
+   ]
+  },
+  {
+   "code": "ENA",
+   "zh": [],
+   "en": [
+    "ethena"
+   ]
+  },
+  {
+   "code": "PENDLE",
+   "zh": [],
+   "en": [
+    "pendle"
+   ]
+  },
+  {
+   "code": "JTO",
+   "zh": [],
+   "en": [
+    "jito"
+   ]
+  },
+  {
+   "code": "DYDX",
+   "zh": [],
+   "en": [
+    "dydx"
+   ]
+  },
+  {
+   "code": "GMX",
+   "zh": [],
+   "en": [
+    "gmx"
+   ]
+  },
+  {
+   "code": "CAKE",
+   "zh": [
+    "煎饼"
+   ],
+   "en": [
+    "pancakeswap"
+   ]
+  },
+  {
+   "code": "LUNC",
+   "zh": [
+    "路娜经典"
+   ],
+   "en": [
+    "terra classic"
+   ]
+  },
+  {
+   "code": "CELO",
+   "zh": [],
+   "en": [
+    "celo"
+   ]
+  },
+  {
+   "code": "MINA",
+   "zh": [],
+   "en": [
+    "mina"
+   ]
+  },
+  {
+   "code": "KSM",
+   "zh": [
+    "酷儿"
+   ],
+   "en": [
+    "kusama"
+   ]
+  },
+  {
+   "code": "XEM",
+   "zh": [],
+   "en": [
+    "nem"
+   ]
+  },
+  {
+   "code": "RVN",
+   "zh": [],
+   "en": [
+    "ravencoin"
+   ]
+  },
+  {
+   "code": "ZRX",
+   "zh": [],
+   "en": [
+    "0x"
+   ]
+  },
+  {
+   "code": "ANKR",
+   "zh": [],
+   "en": [
+    "ankr"
+   ]
+  },
+  {
+   "code": "CFX",
+   "zh": [
+    "树图"
+   ],
+   "en": [
+    "conflux"
+   ]
+  },
+  {
+   "code": "BLUR",
+   "zh": [],
+   "en": [
+    "blur"
+   ]
+  },
+  {
+   "code": "TRUMP",
+   "zh": [],
+   "en": [
+    "trump"
+   ]
+  },
+  {
+   "code": "FDUSD",
+   "zh": [],
+   "en": [
+    "fdusd"
+   ]
+  },
+  {
+   "code": "PAXG",
+   "zh": [
+    "黄金币"
+   ],
+   "en": [
+    "pax gold"
+   ]
+  },
+  {
+   "code": "WBTC",
+   "zh": [],
+   "en": [
+    "wrapped bitcoin"
+   ]
+  }
+ ],
+ "stocks": [
+  "茅台",
+  "贵州茅台",
+  "五粮液",
+  "宁德时代",
+  "比亚迪",
+  "中国平安",
+  "招商银行",
+  "平安银行",
+  "工商银行",
+  "建设银行",
+  "中国移动",
+  "东方财富",
+  "中芯国际",
+  "美的集团",
+  "长江电力",
+  "紫金矿业",
+  "隆基绿能",
+  "药明康德",
+  "迈瑞医疗",
+  "立讯精密",
+  "海康威视",
+  "中信证券",
+  "京东方",
+  "工业富联",
+  "寒武纪",
+  "科大讯飞",
+  "上证指数",
+  "深证成指",
+  "创业板指",
+  "沪深300",
+  "科创50",
+  "腾讯",
+  "腾讯控股",
+  "阿里巴巴",
+  "美团",
+  "小米",
+  "小米集团",
+  "京东",
+  "京东集团",
+  "快手",
+  "网易",
+  "百度",
+  "恒生指数",
+  "恒生科技",
+  "苹果",
+  "英伟达",
+  "特斯拉",
+  "微软",
+  "谷歌",
+  "亚马逊",
+  "奈飞",
+  "台积电",
+  "拼多多",
+  "蔚来",
+  "理想汽车",
+  "小鹏汽车",
+  "伯克希尔",
+  "英特尔",
+  "甲骨文",
+  "可口可乐",
+  "迪士尼",
+  "道琼斯",
+  "纳斯达克",
+  "标普500",
+  "aapl",
+  "nvda",
+  "tsla",
+  "msft",
+  "googl",
+  "goog",
+  "amzn",
+  "meta",
+  "nflx",
+  "amd",
+  "baba",
+  "pdd",
+  "jd",
+  "bidu",
+  "nio",
+  "tsm",
+  "intc",
+  "orcl",
+  "coin",
+  "mstr",
+  "spy",
+  "qqq",
+  "hsi",
+  "brk.b"
+ ]
+}

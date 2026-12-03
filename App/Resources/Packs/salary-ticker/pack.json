@@ -1,0 +1,144 @@
+{
+  "id": "salary-ticker",
+  "version": "1.0.1",
+  "api": 1,
+  "minApp": "0.53.1",
+  "title": {
+    "zh-Hans": "上班赚钱计时器",
+    "zh-Hant": "上班賺錢計時器",
+    "en": "Paycheck Ticker",
+    "ja": "お給料カウンター",
+    "ko": "월급 카운터",
+    "de": "Gehaltszähler",
+    "fr": "Compteur de salaire",
+    "es": "Contador de sueldo"
+  },
+  "subtitle": {
+    "zh-Hans": "今天已经赚了多少，每秒都在跳",
+    "zh-Hant": "今天已經賺了多少，每秒都在跳",
+    "en": "See what you've earned today, ticking every second",
+    "ja": "今日いくら稼いだか、毎秒カウント",
+    "ko": "오늘 얼마 벌었는지 매초 올라가요",
+    "de": "Was du heute verdient hast, jede Sekunde neu",
+    "fr": "Ce que vous avez gagné aujourd'hui, seconde par seconde",
+    "es": "Lo que has ganado hoy, segundo a segundo"
+  },
+  "aliases": [
+    {
+      "zh-Hans": "赚了多少",
+      "zh-Hant": "賺了多少",
+      "en": "earned today",
+      "ja": "稼いだ額",
+      "ko": "번 돈",
+      "de": "Verdienst",
+      "fr": "gain du jour",
+      "es": "ganado hoy"
+    },
+    {
+      "zh-Hans": "时薪",
+      "zh-Hant": "時薪",
+      "en": "hourly rate",
+      "ja": "時給",
+      "ko": "시급",
+      "de": "Stundenlohn",
+      "fr": "taux horaire",
+      "es": "tarifa por hora"
+    },
+    {
+      "zh-Hans": "牛马",
+      "zh-Hant": "牛馬",
+      "en": "salary",
+      "ja": "給料",
+      "ko": "월급",
+      "de": "Gehalt",
+      "fr": "salaire",
+      "es": "sueldo"
+    }
+  ],
+  "icon": {
+    "path": "M32 8 C45 8 56 19 56 32 C56 45 45 56 32 56 C19 56 8 45 8 32 C8 19 19 8 32 8 Z M32 20 V44 M23 28 H41 M23 36 H41",
+    "tint": "quotes"
+  },
+  "category": "work",
+  "triggers": {
+    "keyword": [
+      "赚了多少",
+      "今天赚了多少",
+      "时薪",
+      "牛马",
+      "上班赚钱",
+      "salary",
+      "earned today",
+      "賺了多少",
+      "稼いだ額",
+      "번 돈",
+      "verdienst",
+      "gain du jour",
+      "ganado hoy"
+    ],
+    "pinyin": [
+      "赚了多少",
+      "今天赚了多少",
+      "牛马",
+      "上班赚钱"
+    ]
+  },
+  "surfaces": [
+    "row",
+    "form",
+    "live",
+    "readout",
+    "share"
+  ],
+  "capabilities": [
+    "calendar",
+    "workProfile"
+  ],
+  "refresh": 1,
+  "defaultOn": true,
+  "settings": [
+    {
+      "id": "showAmountsInShare",
+      "kind": "choice",
+      "default": "no",
+      "label": {
+        "zh-Hans": "分享图显示金额",
+        "zh-Hant": "分享圖顯示金額",
+        "en": "Show amounts in the share image",
+        "ja": "シェア画像に金額を表示",
+        "ko": "공유 이미지에 금액 표시",
+        "de": "Beträge im Bild zeigen",
+        "fr": "Afficher les montants sur l’image",
+        "es": "Mostrar importes en la imagen"
+      },
+      "choices": [
+        {
+          "value": "no",
+          "label": {
+            "zh-Hans": "不显示（打码，只露换算）",
+            "zh-Hant": "不顯示（打碼，只露換算）",
+            "en": "Hide (masked, only the fun comparison shows)",
+            "ja": "表示しない（伏せ字・換算だけ表示）",
+            "ko": "표시 안 함 (가림, 환산만 표시)",
+            "de": "Nicht zeigen (maskiert, nur der Vergleich)",
+            "fr": "Masquer (seule la comparaison apparaît)",
+            "es": "Ocultar (solo se ve la comparación)"
+          }
+        },
+        {
+          "value": "yes",
+          "label": {
+            "zh-Hans": "显示",
+            "zh-Hant": "顯示",
+            "en": "Show",
+            "ja": "表示する",
+            "ko": "표시",
+            "de": "Zeigen",
+            "fr": "Afficher",
+            "es": "Mostrar"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+ "_说明": "远程控制软件的 bundle id：被控端常驻「禁止显示器休眠」，不是在看视频，健康提醒默认忽略它们的防休眠。只存 bundle id，显示名运行时从 App 包里读。每一项都来自本机已装的 App 或官方安装包信息，查不到的不写；用户可在设置里增删。往这里加新项要同步把 RemoteControlApps.version 加 1，老用户升级时只补新增的、不加回他们删过的。",
+ "bundleIDs": [
+  "com.netease.uuremote",
+  "com.teamviewer.TeamViewer",
+  "com.teamviewer.TeamViewerHost",
+  "com.philandro.anydesk",
+  "tv.parsec.www",
+  "com.carriez.rustdesk",
+  "com.p5sys.jump.connect",
+  "com.splashtop.stb.macosx",
+  "com.splashtop.Splashtop-Streamer",
+  "com.google.chromeremotedesktop.me2me-host",
+  "com.oray.remote"
+ ]
+}
