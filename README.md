@@ -19,13 +19,15 @@
   <img src="https://img.shields.io/badge/macOS-26%2B-black?style=flat-square&logo=apple" alt="macOS 26+">
 </p>
 
-![The panel that opens after holding the right mouse button](assets/panel-home-en-light.webp)
+<p align="center"><a href="https://zapthen.com/en/?ct=github-zapthen-hero"><img src="assets/hero-en.png" width="880" alt="A selected line of text with the Zapthen bar beside it, Translate first"></a></p>
 
 ```sh
 brew install --cask gatheon-apps/tap/zapthen
 ```
 
-Hold the right mouse button for 0.3 seconds anywhere, or press ⌥Space, and a panel opens next to the pointer. Select text and a small bar appears with the action you most likely want first. Everything you copy is searchable later, with the app and page it came from.
+Select text and a small bar appears with the action you most likely want first. Hold the right mouse button for 0.3 seconds anywhere, or press ⌥Space, and a panel opens next to the pointer. Everything you copy is searchable later, with the app and page it came from.
+
+![The panel that opens after holding the right mouse button](assets/panel-home-en-light.webp)
 
 ## What it replaces
 

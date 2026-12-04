@@ -19,13 +19,15 @@
   <img src="https://img.shields.io/badge/macOS-26%2B-black?style=flat-square&logo=apple" alt="macOS 26+">
 </p>
 
-![按住右键之后出来的面板](assets/panel-home-zh-light.webp)
+<p align="center"><a href="https://zapthen.com/?ct=github-zapthen-hero"><img src="assets/hero-zh.png" width="880" alt="一行被选中的大字，旁边是 Zapthen 的小条，翻译排在第一个"></a></p>
 
 ```sh
 brew install --cask gatheon-apps/tap/zapthen
 ```
 
-在任何地方按住右键 0.3 秒，或按 ⌥空格，指针旁边出来一个面板。选中一段字，旁边出一条小条，最可能用的那一步排第一。复制过的东西以后都能搜到，带着来源 App 和网页。
+选中一段字，旁边出一条小条，最可能用的那一步排第一。在任何地方按住右键 0.3 秒，或按 ⌥空格，指针旁边出来一个面板。复制过的东西以后都能搜到，带着来源 App 和网页。
+
+![按住右键之后出来的面板](assets/panel-home-zh-light.webp)
 
 ## 它替你省掉哪几个
 
