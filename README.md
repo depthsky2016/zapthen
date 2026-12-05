@@ -92,10 +92,13 @@ Tests: `cd Kit && swift test`.
 
 Issues and pull requests are welcome, especially new small tools and reports of apps where the selection bar does not appear.
 
-## More Mac tools by the same developer
+## About the developer
+
+I have a day job and build products with AI in the two hours I get each evening. I write down how it all works at [Side Giants](https://sidegiants.com/en/?ref=github-zapthen). More tools and recent posts are on [my GitHub profile](https://github.com/depthsky2016).
 
 - [Filewise](https://github.com/depthsky2016/filewise): renames files by what is inside them, on-device. An open-source Hazel alternative that needs no rules.
-- [Shotbox](https://github.com/depthsky2016/shotbox): a screenshot tool that reads the text in every capture on-device, so you can find it later by any word.
+- [Shotbox](https://github.com/depthsky2016/shotbox): reads the text in every screenshot on-device, so you can find it later by any word.
+- [Freshen](https://github.com/depthsky2016/freshen): checks every app on your Mac for updates at once, installs them in one click and keeps the old version for 3 days.
 
 ## License
 
