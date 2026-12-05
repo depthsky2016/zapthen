@@ -94,7 +94,7 @@ Issues and pull requests are welcome, especially new small tools and reports of 
 
 ## About the developer
 
-I have a day job and build products with AI in the two hours I get each evening. I write down how it all works at [Side Giants](https://sidegiants.com/en/?ref=github-zapthen). More tools and recent posts are on [my GitHub profile](https://github.com/depthsky2016).
+I have a day job and build products with AI in the two hours I get each evening. I write down how it all works at [Side Giants](https://sidegiants.com/en/?ct=github-zapthen). More tools and recent posts are on [my GitHub profile](https://github.com/depthsky2016).
 
 - [Filewise](https://github.com/depthsky2016/filewise): renames files by what is inside them, on-device. An open-source Hazel alternative that needs no rules.
 - [Shotbox](https://github.com/depthsky2016/shotbox): reads the text in every screenshot on-device, so you can find it later by any word.

@@ -94,7 +94,7 @@ brew install xcodegen
 
 ## 作者和其他工具
 
-我白天社畜，晚上和 AI 一起做产品，留给产品的只有晚上两个小时。这一路怎么做的，我都记录在[业余巨头](https://sidegiants.com/?ref=github-zapthen)；其他工具和最近在写的东西，在[我的 GitHub 主页](https://github.com/depthsky2016)。
+我白天社畜，晚上和 AI 一起做产品，留给产品的只有晚上两个小时。这一路怎么做的，我都记录在[业余巨头](https://sidegiants.com/?ct=github-zapthen)；其他工具和最近在写的东西，在[我的 GitHub 主页](https://github.com/depthsky2016)。
 
 - [Filewise](https://github.com/depthsky2016/filewise)：在本机读懂文件内容，把「下载 (3).pdf」改成看得懂的名字，不用写规则。
 - [Shotbox](https://github.com/depthsky2016/shotbox)：截图后在本机识别图里的字，记得一个词就能搜回原图。
