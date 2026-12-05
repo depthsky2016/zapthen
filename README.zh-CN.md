@@ -92,10 +92,13 @@ brew install xcodegen
 
 欢迎提 issue 和 PR，尤其是新的小工具，以及「在某个 App 里小条不出来」这类反馈。
 
-## 同一位开发者的其他 Mac 工具
+## 作者和其他工具
 
-- [Filewise](https://github.com/depthsky2016/filewise)：在本机读文件内容来起名，不用写规则的开源 Hazel 替代。
+我白天社畜，晚上和 AI 一起做产品，留给产品的只有晚上两个小时。这一路怎么做的，我都记录在[业余巨头](https://sidegiants.com/?ref=github-zapthen)；其他工具和最近在写的东西，在[我的 GitHub 主页](https://github.com/depthsky2016)。
+
+- [Filewise](https://github.com/depthsky2016/filewise)：在本机读懂文件内容，把「下载 (3).pdf」改成看得懂的名字，不用写规则。
 - [Shotbox](https://github.com/depthsky2016/shotbox)：截图后在本机识别图里的字，记得一个词就能搜回原图。
+- [常新](https://github.com/depthsky2016/freshen)：一次查完 Mac 上所有 App 的更新，点一下装好，旧版留 3 天可还原。
 
 ## 许可
 
