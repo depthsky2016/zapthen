@@ -197,6 +197,7 @@ final class AppController {
             Telemetry.shared.track(.barShown(kind: ContentClassifier.classify(request.text).primary,
                                              latencyMs: since.map { Int(Date().timeIntervalSince($0) * 1000) } ?? 0, actionCount: order.count))
             OnboardingProgress().mark(.bar)
+            Telemetry.shared.markFirstBar()
         }
         return true
     }
@@ -707,6 +708,19 @@ final class AppController {
         showBar(SelectRequest(text: text, app: nil, dry: true, source: "demo"), down: p, up: p)
     }
 
+    /// 2026-12-09「试一下」小窗：用户在小窗里真的选中了示例词 → 出真小条（不是演示：算做成一次，点了动作回调 `onTryAction`）。
+    /// 全局监听收不到本 App 自己窗口里的鼠标事件，所以由小窗自己报选区。不入库（dry）。
+    @discardableResult
+    func tryBar(_ text: String, down: CGPoint, up: CGPoint) -> Bool {
+        showBar(SelectRequest(text: text, app: nil, dry: true, source: "try"), down: down, up: up)
+    }
+
+    /// 「试一下」小窗里出的小条（或由它展开的面板）上点了一个动作
+    var onTryAction: (() -> Void)?
+
+    /// 小条上现在排着哪些动作（自检用）
+    var barActionNames: [String] { barContext?.barOrder.map(\.rawValue) ?? [] }
+
     func showWhatsNew() {
         openNewsNext = true
         showEntryByHotkey()
@@ -959,7 +973,7 @@ final class AppController {
         Telemetry.shared.markActive(via: .use)
         Telemetry.shared.track(.entryShown(via: via, clip: model.hasClip, page: model.pageKind, pinned: model.pinnedCount))
         Telemetry.shared.track(.panelAppRow(shown: home.showsAppRow))
-        if !isDemoPanel { OnboardingProgress().mark(.panel) }
+        if !isDemoPanel { OnboardingProgress().mark(.panel); Telemetry.shared.markFirstPanel(via: via) }
         if let b = inputs.banner {
             switch b.kind {
             case .news:
@@ -2354,6 +2368,7 @@ final class AppController {
     }
 
     private func trackChosen(_ action: ActionID, from: TelemetryEvent.Origin, rank: Int, request: SelectRequest, config: ActionConfig) {
+        if request.source == "try" { onTryAction?() }
         Telemetry.shared.markActive(via: .use)
         Telemetry.shared.track(.actionChosen(action: telemetryName(action, config: config), from: from, rank: rank,
                                              kind: ContentClassifier.classify(request.text).primary))

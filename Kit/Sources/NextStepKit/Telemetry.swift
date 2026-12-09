@@ -238,6 +238,13 @@ public enum TelemetryEvent: Equatable {
     case tallyShownSince
     /// 2026-12-02：「装上以来」出图：存成图片 / 复制图片。不带任何数字和内容
     case yearbookShareSince(via: SinceShareVia)
+    /// 2026-12-07 首胜读数：新装设备第一次出小条（「帮我演示」不算）。每台只一次；升级上来的老设备不发。
+    /// `since` 是距第一次启动的时长分档（<1m / 1-10m / 10-60m / 1-24h / 1-3d / 3d+），不带任何内容
+    case firstBar(sinceSeconds: Int)
+    /// 2026-12-07 首胜读数：新装设备第一次叫出随手面板（演示面板不算）。`via` 长按右键 / 快捷键
+    case firstPanel(sinceSeconds: Int, via: EntryVia)
+    /// 2026-12-09：新装授权后的「试一下」小窗走到哪一步（shown / selected / acted / done / skipped）。不带任何内容
+    case firstTry(stage: FirstTryStage)
 
     public enum SinceShareVia: String, Sendable { case save, copy }
 
@@ -548,6 +555,9 @@ public enum TelemetryEvent: Equatable {
         case .familyClick: return "family_click"
         case .tallyShownSince: return "tally_shown_since"
         case .yearbookShareSince: return "yearbook_share_since"
+        case .firstBar: return "first_bar"
+        case .firstPanel: return "first_panel"
+        case .firstTry: return "first_try"
         }
     }
 
@@ -669,6 +679,9 @@ public enum TelemetryEvent: Equatable {
         "family_click": ["host", "target", "slot", "primary"],
         "tally_shown_since": [],
         "yearbook_share_since": ["via"],
+        "first_bar": ["since"],
+        "first_panel": ["since", "via"],
+        "first_try": ["stage"],
     ]
 
     public var properties: [String: Any] {
@@ -840,6 +853,21 @@ public enum TelemetryEvent: Equatable {
         case .sync(let ok, let provider, let devices): return ["result": ok ? "ok" : "fail", "provider": provider.rawValue, "devices": Self.deviceBucket(devices)]
         case .tallyShownSince: return [:]
         case .yearbookShareSince(let via): return ["via": via.rawValue]
+        case .firstBar(let s): return ["since": Self.sinceBucket(s)]
+        case .firstPanel(let s, let via): return ["since": Self.sinceBucket(s), "via": via.rawValue]
+        case .firstTry(let stage): return ["stage": stage.rawValue]
+        }
+    }
+
+    /// 首胜距第一次启动的时长分档：只回答「当场 / 当天 / 过几天」，不发精确值
+    static func sinceBucket(_ seconds: Int) -> String {
+        switch max(0, seconds) {
+        case ..<60: return "<1m"
+        case ..<600: return "1-10m"
+        case ..<3600: return "10-60m"
+        case ..<86_400: return "1-24h"
+        case ..<259_200: return "1-3d"
+        default: return "3d+"
         }
     }
 
@@ -937,6 +965,9 @@ public final class Telemetry: @unchecked Sendable {
     static let installIdKey = "telemetryInstallId"
     static let lastVersionKey = "telemetryLastVersion"
     static let lastActiveDayKey = "telemetryLastActiveDay"
+    /// 首胜读数：只有在这一版或之后新装的设备才有这个时间戳（第一次启动时记下），老设备永远没有 → 不发 first_*
+    static let firstLaunchAtKey = "telemetryFirstLaunchAt"
+    static func firstSentKey(_ name: String) -> String { "telemetryFirstSent.\(name)" }
     /// 作者 自己的机器：`defaults write dev.local.zapthen telemetryInternal -bool YES`，事件带 `internal=true`，看板默认剔除
     static let internalKey = "telemetryInternal"
 
@@ -1015,9 +1046,37 @@ public final class Telemetry: @unchecked Sendable {
         let prev = defaults.string(forKey: Self.lastVersionKey)
         _ = installId
         defaults.set(currentVersion, forKey: Self.lastVersionKey)
-        if !hadInstall && prev == nil { return (.first, nil) }
+        if !hadInstall && prev == nil {
+            defaults.set(clock().timeIntervalSince1970, forKey: Self.firstLaunchAtKey)
+            return (.first, nil)
+        }
         if let prev, prev != currentVersion { return (.upgrade, prev) }
         return (.normal, nil)
+    }
+
+    /// 首胜：新装设备第一次出小条 / 叫出随手面板，各发一次。返回这次有没有发（老设备、已发过都返回 false）。
+    /// 关了统计也照样记「已发过」，免得重新打开统计后把很久以后的一次当成第一次。
+    @discardableResult
+    public func markFirstBar() -> Bool {
+        guard let since = claimFirst("first_bar") else { return false }
+        track(.firstBar(sinceSeconds: since))
+        return true
+    }
+
+    @discardableResult
+    public func markFirstPanel(via: TelemetryEvent.EntryVia) -> Bool {
+        guard let since = claimFirst("first_panel") else { return false }
+        track(.firstPanel(sinceSeconds: since, via: via))
+        return true
+    }
+
+    /// 能发就记下「已发」并返回距第一次启动的秒数；没有首启时间戳（老设备）或已发过返回 nil
+    private func claimFirst(_ name: String) -> Int? {
+        lock.lock(); defer { lock.unlock() }
+        let key = Self.firstSentKey(name)
+        guard !defaults.bool(forKey: key), let at = defaults.object(forKey: Self.firstLaunchAtKey) as? Double else { return nil }
+        defaults.set(true, forKey: key)
+        return Int(clock().timeIntervalSince1970 - at)
     }
 
     /// 每个自然日只发一条 `active_day`；启动、每小时心跳、第一次使用都会调，当天已发过就直接返回

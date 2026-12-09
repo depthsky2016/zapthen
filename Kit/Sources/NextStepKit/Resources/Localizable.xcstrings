@@ -165625,6 +165625,430 @@
           }
         }
       }
+    },
+    "以后在任何 App 里选中文字，小条都会这样出现。不想它弹出时，在菜单栏图标里可以暂停。": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ab jetzt erscheint die Leiste so, sobald du in einer App Text markierst. Pausieren kannst du sie über das Menüleistensymbol."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From now on the bar shows up like this whenever you select text in any app. To pause it, use the menu bar icon."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "A partir de ahora la barra aparecerá así al seleccionar texto en cualquier app. Para pausarla, usa el icono de la barra de menús."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Désormais, la barre apparaîtra ainsi dès que vous sélectionnez du texte. Pour la suspendre, passez par l’icône de la barre des menus."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "これからはどのアプリで文字を選択しても、このようにバーが表示されます。止めたいときはメニューバーのアイコンから一時停止できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "앞으로 어떤 앱에서든 텍스트를 선택하면 이렇게 바가 나타납니다. 잠시 끄려면 메뉴 막대 아이콘에서 일시 중지하세요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以后在任何 App 里选中文字，小条都会这样出现。不想它弹出时，在菜单栏图标里可以暂停。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以後在任何 App 裡選取文字，小條都會這樣出現。不想它彈出時，可以在選單列圖像裡暫停。"
+          }
+        }
+      }
+    },
+    "小条出来了，点上面任意一个": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Da ist die Leiste – klick auf eine Aktion"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There’s the bar — click any action on it"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ahí está la barra: haz clic en cualquier acción"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Voici la barre : cliquez sur une action"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "バーが出ました。どれか 1 つをクリック"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "바가 나타났어요. 아무거나 클릭하세요"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "小条出来了，点上面任意一个"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "小條出來了，點上面任意一個"
+          }
+        }
+      }
+    },
+    "用鼠标拖选，或者双击它。以后在任何 App 里选中文字，旁边都会弹出同样的小条。": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Darüberziehen oder doppelklicken. Ab jetzt erscheint dieselbe Leiste, wenn du in einer beliebigen App Text markierst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drag across it or double-click it. From now on, selecting text in any app brings up the same bar."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Arrastra sobre ella o haz doble clic. A partir de ahora, al seleccionar texto en cualquier app aparecerá la misma barra."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Faites-le glisser ou double-cliquez dessus. Désormais, sélectionner du texte dans n’importe quelle app affiche la même barre."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ドラッグするかダブルクリックしてください。これからはどのアプリで文字を選択しても、同じバーが表示されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "드래그하거나 더블클릭하세요. 앞으로 어떤 앱에서든 텍스트를 선택하면 같은 바가 나타납니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用鼠标拖选，或者双击它。以后在任何 App 里选中文字，旁边都会弹出同样的小条。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用滑鼠拖選，或者點兩下它。以後在任何 App 裡選取文字，旁邊都會彈出同樣的小條。"
+          }
+        }
+      }
+    },
+    "看看还能做什么": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mehr entdecken"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See what else it can do"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ver qué más puede hacer"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Découvrir le reste"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ほかにできることを見る"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "다른 기능 둘러보기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "看看还能做什么"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "看看還能做什麼"
+          }
+        }
+      }
+    },
+    "第一次用 · 只要 10 秒": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Erster Start · dauert 10 Sekunden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First run · takes 10 seconds"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Primer uso · solo 10 segundos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Premier lancement · 10 secondes"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "はじめての方へ · 10 秒で完了"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "처음 사용 · 10초면 끝"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第一次用 · 只要 10 秒"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第一次用 · 只要 10 秒"
+          }
+        }
+      }
+    },
+    "翻译、搜索、复制……点一下就做完，不用再去找按钮。": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Übersetzen, suchen, kopieren … ein Klick und fertig – ohne nach Knöpfen zu suchen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Translate, search, copy… one click and it’s done — no hunting for buttons."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Traducir, buscar, copiar… un clic y listo, sin buscar botones."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Traduire, rechercher, copier… un clic et c’est fait, sans chercher de bouton."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "翻訳、検索、コピー…ワンクリックで完了。ボタンを探す必要はありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "번역, 검색, 복사… 한 번 클릭으로 끝. 버튼을 찾을 필요가 없어요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "翻译、搜索、复制……点一下就做完，不用再去找按钮。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "翻譯、搜尋、拷貝……點一下就做完，不用再去找按鈕。"
+          }
+        }
+      }
+    },
+    "选中下面这个词试试": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Markiere das Wort unten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try selecting the word below"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Selecciona la palabra de abajo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sélectionnez le mot ci-dessous"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "下の単語を選択してみてください"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "아래 단어를 선택해 보세요"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选中下面这个词试试"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選取下面這個詞試試"
+          }
+        }
+      }
+    },
+    "成了，就是这么用": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Geschafft – so einfach geht’s"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That’s it — that’s how it works"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "¡Listo! Así de fácil"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Et voilà, c’est tout"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "できました。使い方はこれだけ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "성공! 이렇게 쓰면 돼요"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "成了，就是这么用"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "成了，就是這麼用"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

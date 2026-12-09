@@ -1,4 +1,14 @@
 {
+ "0.70.8": {
+  "zh": [
+   "第一次打开时，给完辅助功能权限就能直接用，不用再等 Zapthen 重启。",
+   "新装后会弹出一个「试一下」小窗：选中里面的词，选中小条就出来，点上面任意一个动作，就知道以后怎么用了。"
+  ],
+  "en": [
+   "On first launch, Zapthen starts working as soon as you grant Accessibility access. It no longer has to restart.",
+   "New installs open a small \"Try it\" window: select the word in it, the selection bar appears, and clicking any action shows you how it works from then on."
+  ]
+ },
  "0.70.7": {
   "zh": [
    "用了一阵之后，设置里会多一页「装上以来」，看得到 Zapthen 替你做了多少步。这一页可以存成一张图片，图上只有次数和动作名。"

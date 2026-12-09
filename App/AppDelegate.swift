@@ -221,15 +221,94 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         demo.panel = { [weak self] in self?.controller.demoPanel(L("100 美元")) }
         demo.clipList = { [weak self] in self?.controller.demoClipList() }
         demo.accessibilityGranted = { SelectionReader.isTrusted }
-        demo.ensureAccessibility = { PermissionGuideController.shared.ensure(.accessibility, reason: L("选中文字后在旁边弹出下一步小条"), onGranted: {}) }
+        demo.ensureAccessibility = { [weak self] in self?.requestAccessibility() }
     }
 
     /// 新装且辅助功能已授权：自动打开设置，「通用」页顶部就是「开始」卡。`--no-onboarding-window` 用于自动化验证（不抢前台）。
+    /// 2026-12-09：新装第一次先出「试一下」小窗（当场做成一次选中 → 小条 → 点动作），做完或跳过之后才回到原来的「开始」卡。
     private func showOnboardingIfNeeded() {
+        if CommandLine.arguments.contains("--first-try") { showFirstTry(force: true); return }      // 本机验收：不管状态强制出小窗
+        if CommandLine.arguments.contains("--first-try-selftest") { runFirstTrySelfTest(); return }
         guard OnboardingState.shouldShow(), SelectionReader.isTrusted, !CommandLine.arguments.contains("--no-onboarding-window") else { return }
+        if FirstTryState.shouldShow() { showFirstTry(); return }
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in
             SettingsNavigator.shared.go(.general)
             self?.openSettings()
+        }
+    }
+
+    // MARK: 2026-12-09「试一下」小窗
+
+    private var firstTry: FirstTryWindowController?
+    private var firstTryStages: Set<FirstTryStage> = []
+
+    private func trackFirstTry(_ stage: FirstTryStage) {
+        guard firstTryStages.insert(stage).inserted else { return }      // 同一次小窗每一步只记一次
+        Telemetry.shared.track(.firstTry(stage: stage))
+        Log.info("firsttry", "试一下 \(stage.rawValue)")
+    }
+
+    private func showFirstTry(force: Bool = false) {
+        guard force || FirstTryState.shouldShow() else { return }
+        if let w = firstTry, w.isVisible { w.show(); return }
+        let w = FirstTryWindowController()
+        firstTryStages = []
+        w.onMouseDown = { [weak self] in self?.controller.hideBar() }
+        w.onSelect = { [weak self] text, down, up in
+            guard let self, self.controller.tryBar(text, down: down, up: up) else { return false }
+            self.trackFirstTry(.selected)
+            return true
+        }
+        controller.onTryAction = { [weak self, weak w] in
+            FirstTryState.finish()
+            self?.trackFirstTry(.acted)
+            w?.markActed()
+        }
+        w.onFinish = { [weak self] in FirstTryState.finish(); self?.trackFirstTry(.done); self?.firstTryClosed() }
+        w.onMore = { [weak self] in
+            FirstTryState.finish(); self?.trackFirstTry(.done); self?.firstTryClosed()
+            SettingsNavigator.shared.go(.general)
+            self?.openSettings()
+        }
+        w.onSkip = { [weak self] in FirstTryState.finish(); self?.trackFirstTry(.skipped); self?.firstTryClosed() }
+        firstTry = w
+        w.show()
+        trackFirstTry(.shown)
+    }
+
+    private func firstTryClosed() {
+        controller.onTryAction = nil
+        firstTry = nil
+    }
+
+    /// `--first-try-selftest`：程序里选中示例词，核对真小条弹出、动作排序、点动作后小窗变「做到了」。不点真实动作、不动剪贴板、不改状态键。
+    private func runFirstTrySelfTest() {
+        var failures = 0
+        func check(_ ok: Bool, _ what: String) { print("first-try-selftest: \(ok ? "PASS" : "FAIL") \(what)"); if !ok { failures += 1 } }
+        let w = FirstTryWindowController()
+        var selected = false, acted = false
+        w.onSelect = { [weak self] text, down, up in
+            selected = self?.controller.tryBar(text, down: down, up: up) ?? false
+            return selected
+        }
+        controller.onTryAction = { acted = true; w.markActed() }
+        w.show()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { [weak self] in
+            guard let self else { return }
+            check(w.isVisible, "window visible")
+            check(w.phase == .select, "phase=select")
+            check(w.simulateSelectSample(), "select sample shows bar")
+            check(selected && self.controller.isBarVisible, "bar visible")
+            print("first-try-selftest: bar=\(self.controller.barActionNames)")
+            check(!self.controller.barActionNames.isEmpty, "bar has actions")
+            check(w.phase == .bar, "phase=bar")
+            self.controller.onTryAction?()          // 等同于点了小条上的动作（真实点击走 trackChosen → onTryAction）
+            check(acted && w.phase == .done, "action -> phase=done")
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+                self.controller.hideBar(); w.close()
+                print(failures == 0 ? "first-try-selftest: ALL PASS" : "first-try-selftest: \(failures) FAILED")
+                exit(failures == 0 ? 0 : 1)
+            }
         }
     }
 
@@ -416,13 +495,36 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         // 自动化验证用：不拉起引导窗与系统设置，避免抢 作者 的前台（日志里记一行，状态可查）
         if CommandLine.arguments.contains("--no-permission-guide") { Log.info("launch", "辅助功能未授权，引导窗已跳过（--no-permission-guide）"); return }
         Log.info("launch", "辅助功能未授权，拉起权限引导")
-        PermissionGuideController.shared.ensure(.accessibility, reason: L("选中文字后在旁边弹出下一步小条"), onGranted: {
-            RelaunchContinuation.write(kind: .accessibility, action: "barReady")
-            if !RelaunchContinuation.relaunch(reason: "accessibility granted") {
-                _ = RelaunchContinuation.takePending()
-                Log.info("launch", "辅助功能已授权，请退出再打开一次 Zapthen")
-            }
-        }, onSkipped: {})
+        requestAccessibility()
+    }
+
+    /// 要辅助功能的唯一入口（启动、菜单栏、设置权限行、开始卡「先开权限」都走这里）
+    private func requestAccessibility() {
+        PermissionGuideController.shared.ensure(.accessibility, reason: L("选中文字后在旁边弹出下一步小条"),
+                                                onGranted: { [weak self] in self?.accessibilityGranted() }, onSkipped: {})
+    }
+
+    /// 2026-12-09：授权到手不再重启——本进程里 AX 一翻成真就重装选中监听与右键监听，紧接着出「试一下」小窗。
+    /// 进程内值偶尔迟迟不翻（TCC 缓存）：最多等 3 秒，还不行才退回原来的「重启续接」。
+    private func accessibilityGranted(attempt: Int = 0) {
+        if SelectionReader.isTrusted {
+            watcher.stop()
+            watcher.start()
+            controller.primeBrowserAccessibility(NSWorkspace.shared.frontmostApplication)
+            Log.info("launch", "辅助功能已授权，不重启直接生效（等了 \(attempt * 250)ms）")
+            if OnboardingState.shouldShow() { showFirstTry() }
+            return
+        }
+        if attempt < 12 {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { [weak self] in self?.accessibilityGranted(attempt: attempt + 1) }
+            return
+        }
+        Log.info("launch", "辅助功能已授权但本进程 3 秒内仍未生效，重启续接")
+        RelaunchContinuation.write(kind: .accessibility, action: "barReady")
+        if !RelaunchContinuation.relaunch(reason: "accessibility granted") {
+            _ = RelaunchContinuation.takePending()
+            Log.info("launch", "辅助功能已授权，请退出再打开一次 Zapthen")
+        }
     }
 
     // MARK: 设置变化 / PopClip 并行检测
@@ -943,7 +1045,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     @objc private func openAccessibilitySettings() {
-        if !SelectionReader.isTrusted { SelectionReader.requestTrust() }
+        // 2026-12-09：未授权时走统一引导（引导窗 + 授权后不重启直接生效 + 「试一下」）；已授权就只打开系统设置那一页
+        guard SelectionReader.isTrusted else { requestAccessibility(); return }
         NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility")!)
     }
 
@@ -1091,10 +1194,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 let guide = PermissionGuideController.shared
                 switch item {
                 case .accessibility:
-                    guide.ensure(.accessibility, reason: L("选中文字后在旁边弹出下一步小条"), onGranted: {
-                        RelaunchContinuation.write(kind: .accessibility, action: "barReady")
-                        if !RelaunchContinuation.relaunch(reason: "accessibility granted") { _ = RelaunchContinuation.takePending() }
-                    }, onSkipped: {})
+                    self?.requestAccessibility()
                 case .inputMonitoring:
                     guide.ensure(.inputMonitoring, reason: L("输入缩写自动展开片段"), onGranted: {
                         self?.applySnippetExpand()

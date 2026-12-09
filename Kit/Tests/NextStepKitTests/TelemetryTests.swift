@@ -100,6 +100,9 @@ final class TelemetryTests: XCTestCase {
             .launchTiming(phase: .ready, ms: 900, launch: .normal, slowest: .toolsData), .panelTiming(via: .hotkey, ms: 210, cold: false, stage: .build),
             .toolWindowTiming(first: true, ms: 320), .memoryFootprint(mb: 120, uptime: .h1),
             .barQuiet(change: .auto),
+            .tallyShownSince, .yearbookShareSince(via: .save),   // 12-02 加的两条一直没样例，这里补上
+            .firstBar(sinceSeconds: 30), .firstPanel(sinceSeconds: 7_200, via: .hotkey),
+            .firstTry(stage: .acted),
         ]
     }
 
@@ -204,6 +207,45 @@ final class TelemetryTests: XCTestCase {
         let next = Telemetry(defaults: d)
         _ = next.installId
         XCTAssertEqual(next.launchKind(currentVersion: "0.58.6").kind, .normal, "下次启动 ID 已在，不再是首次")
+    }
+
+    /// 2026-12-07 首胜读数：新装设备各发一次 first_bar / first_panel，带距首启的分档；老设备（升级上来）永远不发
+    func testFirstBarAndPanelOnlyForNewInstallsOnce() {
+        var now = Date(timeIntervalSince1970: 1_800_000_000)
+        let d = makeDefaults()
+        let t = Telemetry(defaults: d, clock: { now })
+        let sink = CaptureSink()
+        t.sink = sink
+        XCTAssertEqual(t.launchKind(currentVersion: "0.71.0").kind, .first)
+        now += 45
+        XCTAssertTrue(t.markFirstBar())
+        XCTAssertFalse(t.markFirstBar(), "第二次出小条不再发")
+        now += 2 * 3600
+        XCTAssertTrue(t.markFirstPanel(via: .right))
+        XCTAssertFalse(t.markFirstPanel(via: .hotkey))
+        let firsts = sink.events.filter { $0.0.hasPrefix("first_") }
+        XCTAssertEqual(firsts.map(\.0), ["first_bar", "first_panel"])
+        XCTAssertEqual(firsts[0].1["since"] as? String, "<1m")
+        XCTAssertEqual(firsts[1].1["since"] as? String, "1-24h")
+        XCTAssertEqual(firsts[1].1["via"] as? String, "right")
+
+        // 升级上来的老设备：没有首启时间戳，永远不发
+        let old = makeDefaults()
+        old.set("abc", forKey: Telemetry.installIdKey)
+        old.set("0.70.7", forKey: Telemetry.lastVersionKey)
+        let t2 = Telemetry(defaults: old, clock: { now })
+        let sink2 = CaptureSink()
+        t2.sink = sink2
+        XCTAssertEqual(t2.launchKind(currentVersion: "0.71.0").kind, .upgrade)
+        XCTAssertFalse(t2.markFirstBar())
+        XCTAssertFalse(t2.markFirstPanel(via: .hotkey))
+        XCTAssertTrue(sink2.events.filter { $0.0.hasPrefix("first_") }.isEmpty)
+
+        XCTAssertEqual(TelemetryEvent.sinceBucket(-5), "<1m")
+        XCTAssertEqual(TelemetryEvent.sinceBucket(300), "1-10m")
+        XCTAssertEqual(TelemetryEvent.sinceBucket(1800), "10-60m")
+        XCTAssertEqual(TelemetryEvent.sinceBucket(100_000), "1-3d")
+        XCTAssertEqual(TelemetryEvent.sinceBucket(400_000), "3d+")
     }
 
     func testActiveDayFiresOncePerDay() {
