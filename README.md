@@ -51,7 +51,7 @@ brew install --cask gatheon-apps/tap/zapthen
 Or download the DMG from [Releases](https://github.com/depthsky2016/zapthen/releases/latest) and drag it to Applications. The file on the [website](https://zapthen.com/en/?ct=github-zapthen) is the same one.
 
 - macOS 26 or later, Apple silicon and Intel
-- About 12 MB, notarized by Apple, updates itself
+- About 11.3 MB, notarized by Apple, updates itself
 - About 130 MB of memory while running (measured on a 16 GB Mac after nearly 2 days of continuous use)
 - 8 interface languages: English, 简体中文, 繁體中文, 日本語, 한국어, Deutsch, Français, Español
 - Free, no account
