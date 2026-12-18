@@ -91,6 +91,10 @@ public final class MenuBarTidyState: ObservableObject {
     @Published public private(set) var icons = MenuBarIconList()
     /// 没有辅助功能权限，列不出图标
     @Published public private(set) var needsAccessibility = false
+    /// 0.70.9：逐 App 开关那套引擎要用户在打开面板里选一次系统名单文件，还没选
+    @Published public private(set) var needsListAccess = false
+    /// 现在走的是逐 App 开关（推出等老式图标没有开关，不列出来）
+    @Published public private(set) var switchMode = false
     /// 正在替用户挪的图标
     @Published public private(set) var movingID: String?
     @Published public private(set) var lastMoveFailure: MenuBarMoveResult?
@@ -124,6 +128,11 @@ public final class MenuBarTidyState: ObservableObject {
         }
         refresh()
     }
+    public func useSwitches() { switchMode = true; refresh() }
+    private func canHide(_ icon: MenuBarIcon) -> Bool {
+        guard switchMode, let item = MenuBarSystemItem(id: icon.id) else { return true }
+        return item.systemSwitch != nil
+    }
     static let inputMenuFixKey = "menuBarTidyInputMenuFix"
     static let systemDefaultKey = "menuBarTidySystemDefaultHidden"
     /// 「收起时藏起」那组（旧做法里是上次放出时细线左边的图标，升级后原样沿用）
@@ -131,6 +140,7 @@ public final class MenuBarTidyState: ObservableObject {
 
     public var onToggle: () -> Void = {}
     public var onArrange: (Bool) -> Void = { _ in }
+    public var onGrant: () -> Void = {}
     private let defaults: UserDefaults
     private let reader: @Sendable () -> (icons: [MenuBarIcon], dividerX: CGFloat?, trusted: Bool)
     private let mover: @Sendable (String, Bool) -> MenuBarMoveResult
@@ -167,6 +177,8 @@ public final class MenuBarTidyState: ObservableObject {
 
     public func report(gaveUp: Bool) { if self.gaveUp != gaveUp { self.gaveUp = gaveUp } }
 
+    public func report(needsListAccess: Bool) { if self.needsListAccess != needsListAccess { self.needsListAccess = needsListAccess } }
+
     public func setSpacing(_ choice: MenuBarSpacing) {
         guard choice != spacing else { return }
         spacingStore.apply(choice)
@@ -192,7 +204,7 @@ public final class MenuBarTidyState: ObservableObject {
             lastMoveFailure = nil
             let ids = Set(hidden.map(\.id))
             let moved = toHidden ? [] : icons.hidden.filter { $0.id == id }
-            icons = MenuBarIconList(shown: (icons.shown + moved).filter { !ids.contains($0.id) }, hidden: hidden)
+            icons = MenuBarIconList(shown: (icons.shown + moved).filter { !ids.contains($0.id) }, hidden: hidden.filter(canHide))
             // 只改名单，不替用户在菜单栏上挪图标：0.64.0 试过在这里模拟一次 ⌘ 拖动把它排到 » 左边，
             // 2026-11-16 在 macOS 27.2 上实测快拖、慢拖、先按下 ⌘ 键再拖、放出状态下拖，图标都纹丝不动，这条路不通。
             // 藏起的图标排在 » 右边时点开会把右半边撑宽，只能在设置页写明、由用户自己按住 ⌘ 拖一次
@@ -241,7 +253,7 @@ public final class MenuBarTidyState: ObservableObject {
             let ids = Set(hidden.map(\.id))
             // 系统图标读不到在不在菜单栏上，可藏的几样固定列在后面
             let system = MenuBarSystemItem.allCases.map { MenuBarIcon(id: $0.id, name: $0.title, x: 100_000 + CGFloat($0.rawValue)) }
-            icons = MenuBarIconList(shown: (read + system).filter { !ids.contains($0.id) }.sorted { $0.x < $1.x }, hidden: hidden)
+            icons = MenuBarIconList(shown: (read + system).filter { !ids.contains($0.id) && canHide($0) }.sorted { $0.x < $1.x }, hidden: hidden.filter(canHide))
             return
         }
         if isCollapsed {

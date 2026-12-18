@@ -335,7 +335,7 @@ public enum TelemetryEvent: Equatable {
     static func packID(_ s: String) -> String { PackManifest.validID(s) ? s : "other" }
     static func packVersion(_ s: String) -> String { PackManifest.validVersion(s) ? s : "0" }
     public enum TidyTroubleAction: String, Sendable, CaseIterable { case heal, gaveUp = "gave_up", retoggle }
-    public enum TidyMode: String, Sendable, CaseIterable { case notch, fill, list }
+    public enum TidyMode: String, Sendable, CaseIterable { case notch, fill, list, switches }
     /// 屏宽分档（点）：只为区分小屏 / 常见 / 宽屏，不上报具体分辨率
     public static func screenBucket(_ width: Int) -> String { width < 1500 ? "<1500" : (width < 1800 ? "1500-1799" : (width < 2200 ? "1800-2199" : "2200+")) }
     public enum InvokeEntry: String, Sendable, CaseIterable { case panel, bar, hotkey, menu, home, pinned, phrase, window }

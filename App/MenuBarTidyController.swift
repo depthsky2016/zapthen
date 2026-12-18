@@ -155,6 +155,8 @@ final class MenuBarTidyController: NSObject {
     }
     private var lastToggle = Date.distantPast
 
+    func restoreForQuit() { native?.restoreForQuit() }
+
     private func userActed() {
         watchdog.reset()
         MenuBarTidyState.shared.report(gaveUp: false)

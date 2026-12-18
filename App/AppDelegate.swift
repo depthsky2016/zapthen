@@ -415,6 +415,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     func applicationWillTerminate(_ notification: Notification) {
         ExitMarker.disarm()
+        controller.menuBarTidy.restoreForQuit()                // 0.70.9：收起时拨过的系统开关拨回去
         controller.keepAwakeController.releaseForQuit()        // 0.24.0：退出时一定放开防休眠的系统断言
         WebPanelModule.flushForQuit()                          // 0.39.0：网站的登录信息（cookie）落盘是异步的，退出前留一小段时间
         ReminderCenter.shared.saveOnExit()                     // 0.53.1（卡 58）：健康提醒的计时落盘，升级重启后接着计
@@ -1027,7 +1028,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     @objc private func newNoteFromMenu() { controller.newNote(via: .button) }
     @objc private func screenshotFromMenu() { controller.takeScreenshot(via: .menubar) }
 
-    @objc private func updateNow() { Updater.shared.checkNow() }
+    @objc private func updateNow() { Updater.shared.updateFromMenu() }
 
     private func refreshStats() {
         statusItem.button?.title = (conflict ? " ⚠︎" : "") + (Updater.shared.pendingVersion != nil ? " ⬆︎" : "")

@@ -21,6 +21,11 @@ struct MenuBarSettingsPage: View {
             SettingsGroup(L("收纳")) {
                 mainRow
                 if on {
+                    if state.needsListAccess {
+                        SettingsRow(L("收起图标还差一步"), symbol: "lock", detail: L("这个版本的 macOS 要你允许一次：点「去允许」，选中弹窗里的文件。")) {
+                            Button(L("去允许")) { state.onGrant() }
+                        }
+                    }
                     if state.needsArrange {
                         SettingsRow(L("» 和细线中间夹了别的图标"), symbol: "exclamationmark.triangle", detail: L("放出后按住 ⌘，把菜单栏上的 » 拖到细线旁边，之后就一直收得好。")) { EmptyView() }
                     }
@@ -50,7 +55,7 @@ struct MenuBarSettingsPage: View {
     }
 
     private var mainRow: some View {
-        let status = !on ? ToolPlugin.menuBarTidy.summary : (state.gaveUp ? L("这块屏幕上刚才没收好，图标先全部放出了。点「收起」再试一次。") : (state.isCollapsed ? L("已收起") : L("已放出")))
+        let status = !on ? ToolPlugin.menuBarTidy.summary : (state.gaveUp ? (state.listMode ? L("刚才没收起来，图标先全部放出了。点「收起」再试一次。") : L("这块屏幕上刚才没收好，图标先全部放出了。点「收起」再试一次。")) : (state.isCollapsed ? L("已收起") : L("已放出")))
         return SettingsRow(ToolPlugin.menuBarTidy.title, symbol: ToolPlugin.menuBarTidy.symbol, detail: status,
                            newID: FeatureManifest.markedIDs.contains(ToolPlugin.menuBarTidy.rawValue) ? ToolPlugin.menuBarTidy.rawValue : nil) {
             HStack(spacing: ZSpace.s3) {
@@ -75,7 +80,7 @@ struct MenuBarSettingsPage: View {
     }
 
     private var iconsGroup: some View {
-        SettingsGroup(L("菜单栏上的图标"), footer: state.listMode ? L("时钟和控制中心一直显示。") : L("系统自己的图标不在这里。图标进了 « 就读不到，藏起的名单是上次放出时记下的。")) {
+        SettingsGroup(L("菜单栏上的图标"), footer: state.switchMode ? L("时钟和控制中心一直显示。万一 Zapthen 不在了、有图标没回来，到「系统设置 → 菜单栏」里打开它。") : state.listMode ? L("时钟和控制中心一直显示。") : L("系统自己的图标不在这里。图标进了 « 就读不到，藏起的名单是上次放出时记下的。")) {
             if state.needsAccessibility {
                 SettingsRow(L("打开辅助功能权限后才能列出图标"), symbol: "lock") {
                     Button(L("去打开")) { SettingsNavigator.shared.go(.permissions) }

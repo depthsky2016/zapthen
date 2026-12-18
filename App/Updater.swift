@@ -53,6 +53,20 @@ final class Updater: NSObject, SPUUpdaterDelegate, SPUStandardUserDriverDelegate
 
     func checkNow() { controller.checkForUpdates(nil) }
 
+    /// 菜单「有新版本，点此更新」：后台已下好就当场装并重启；还没下好才走标准检查窗口。
+    /// 2026-12-09 修：下好后 Sparkle 的会话一直挂着等我们决定安装时机，此时再 checkForUpdates 会被
+    /// 「sessionInProgress == YES」直接拒掉，点了没反应（0.70.7 → 0.70.8 时 作者 撞到）。
+    func updateFromMenu() {
+        if let install = installNow {
+            Log.info("update", "用户点菜单更新，立即安装 \(pendingVersion ?? "?")")
+            idleTimer?.invalidate(); idleTimer = nil
+            installNow = nil
+            install()
+        } else {
+            checkNow()
+        }
+    }
+
     /// 仅供 `--updater-only` 自检：n 秒后退出，期间只有更新器在跑
     func exit(afterSeconds n: Double) {
         DispatchQueue.main.asyncAfter(deadline: .now() + n) { Darwin.exit(0) }
