@@ -156,7 +156,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             .notice("启动 版本 \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?", privacy: .public) (build \(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "?", privacy: .public)) 剪贴板历史：\(clipState, privacy: .public) 链接清洗：\(linkState, privacy: .public) 剪贴板访问=\(access, privacy: .public) 长按右键：\(pressState, privacy: .public) 长按\(self.settings.rightPressHoldMs, privacy: .public)ms 粘贴列表快捷键：\(ShortcutCenter.shared.spec(ShortcutID.clip)?.display ?? "无", privacy: .public) 面板快捷键：\(ShortcutCenter.shared.spec(ShortcutID.panel)?.display ?? "无", privacy: .public) 登记=\(PanelHotkeyStatus.shared.result.rawValue, privacy: .public) 条目=\((try? self.controller.store.items.total()) ?? -1, privacy: .public) AI读取：\(self.controller.store.items.aiAccessEnabled ? "开" : "关", privacy: .public) 同步：\(UserDefaults.standard.bool(forKey: SyncService.enabledKey) ? "开" : "关", privacy: .public)")
         let plan = LaunchPlan()
         launchPlan = plan
-        plan.add("app_index") { [weak self] in self?.controller.startAppIndex() }
+        plan.add("app_index") { [weak self] in self?.controller.startAppIndex(); self?.controller.startPanelRehearsal() }
         plan.add(controller.toolsDataSteps())
         plan.add("items") { [weak self] in self?.startItemsMaintenance() }
         plan.add("commands") { [weak self] in self?.registerCommandHandlers(); self?.registerMenuSections() }

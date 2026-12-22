@@ -1,4 +1,32 @@
 {
+ "0.70.11": {
+  "zh": [
+   "呼出面板更快了。以前隔一会儿没用再按快捷键会慢一下，现在快得多。",
+   "在面板里打字搜索更跟手，剪贴板记录多的时候更明显。",
+   "当前 App 反应慢的时候，面板会先出来，选中的文字随后补上。"
+  ],
+  "en": [
+   "The panel opens faster. It used to lag when you pressed the shortcut after a short break; that wait is now much shorter.",
+   "Typing to search in the panel is more responsive, especially with a long clipboard history.",
+   "When the app in front is slow to respond, the panel appears first and your selected text is filled in a moment later."
+  ]
+ },
+ "0.70.10": {
+  "zh": [
+   "修好翻译窗口一直留在屏幕上的问题。现在点窗口外面就会关，选中新的文字或按快捷键，也会直接换成新的。追问过的翻译会留着，看完点 × 或按 Esc 关掉。"
+  ],
+  "en": [
+   "Fixed the translation window staying on screen. Click anywhere outside to close it, or select new text or press the shortcut to replace it. A translation you have asked a follow-up on stays open until you click × or press Esc."
+  ]
+ },
+ "0.70.9": {
+  "zh": [
+   "修好 macOS 27.4 测试版上菜单栏图标收不起来的问题。这个版本的 macOS 需要你允许一次：点一下「»」，在弹出的窗口里选中那个文件，再点「允许」。"
+  ],
+  "en": [
+   "Fixed menu bar icons not hiding on the macOS 27.4 beta. This version of macOS needs your permission once: click », select the file in the window, then click Allow."
+  ]
+ },
  "0.70.8": {
   "zh": [
    "第一次打开时，给完辅助功能权限就能直接用，不用再等 Zapthen 重启。",

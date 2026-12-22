@@ -1,4 +1,5 @@
 import AppKit
+import SwiftUI
 import NextStepKit
 import ItemsCore
 
@@ -241,6 +242,157 @@ enum SelfTest {
                 lines.append("db round=\(round) clips=\(clips.count) \(tClips)ms notes=\(notes.count) \(tNotes)ms usage=\(usage.count) \(tUsage)ms history \(tHist)ms")
             }
           } catch { lines.append("db open failed: \(error)") }
+        }
+        // --idle=<秒> [--rehearse-every=<秒>]（2026-12-22 卡顿第二轮）：久置对照。先开两次面板（冷、热各一次）并打几个字，放 N 秒，再开一次并打字，
+        // 看放过之后有多冷。带 --rehearse-every 时，放着的这段时间里每隔 M 秒在屏幕外预演一次（和 App 里的预演做同样的事）。
+        // 同时起两个进程、一个带一个不带，就是同一台机器同一时刻的对照。
+        if let arg = CommandLine.arguments.first(where: { $0.hasPrefix("--idle=") }), let idle = TimeInterval(arg.dropFirst(7)), idle > 0 {
+            let every = CommandLine.arguments.first(where: { $0.hasPrefix("--rehearse-every=") }).flatMap { TimeInterval($0.dropFirst(17)) }
+            /// 占用 / 常驻 / 已压缩或换出（MB）：常驻掉下去、压缩涨上来，就是页面被系统收走了
+            func memLine() -> String {
+                var info = task_vm_info_data_t()
+                var count = mach_msg_type_number_t(MemoryLayout<task_vm_info_data_t>.size / MemoryLayout<integer_t>.size)
+                let kr = withUnsafeMutablePointer(to: &info) {
+                    $0.withMemoryRebound(to: integer_t.self, capacity: Int(count)) { task_info(mach_task_self_, task_flavor_t(TASK_VM_INFO), $0, &count) }
+                }
+                guard kr == KERN_SUCCESS else { return "?" }
+                return "\(info.phys_footprint / 1_048_576)/\(info.resident_size / 1_048_576)/\(info.compressed / 1_048_576)MB"
+            }
+            func makeModel() -> (PanelModel, PanelHomeModel) {
+                let entry = EntryModel(EntryInputs())
+                let h = PanelHomeModel(entry: entry, chips: [], sources: PanelSearchSources(apps: apps, clips: clips, notes: notes))
+                let model = PanelModel(selection: "", sourceApp: nil, ranking: [])
+                model.entry = entry; model.home = h; model.mode = .home
+                return (model, h)
+            }
+            func showAndType(_ label: String) {
+                let sup = ProcessClock.suppression()          // 先读：开面板这件事本身会把进程从「压着」里放出来
+                let u0 = ProcessClock.usage()
+                let t0 = CFAbsoluteTimeGetCurrent()
+                let (model, h) = makeModel()
+                let tBuild = ms(t0)
+                let t1 = CFAbsoluteTimeGetCurrent()
+                controller.show(model: model, near: NSPoint(x: -30000, y: -30000))
+                let tShow = ms(t1)
+                CATransaction.flush()
+                let tDraw = ms(t1)
+                let used = u0.flatMap { a in ProcessClock.usage().map { $0.since(a).summary } } ?? "?"
+                var keys: [Int] = []
+                for q in ["w", "we", "wei"] { let t = CFAbsoluteTimeGetCurrent(); h.query = q; keys.append(ms(t)) }
+                lines.append("\(label) build=\(tBuild)ms show=\(tShow)ms show+draw=\(tDraw)ms total=\(ms(t0) - keys.reduce(0, +))ms keys=\(keys.map(String.init).joined(separator: "/"))ms mem=\(memLine()) 压着=\(sup) 这次[\(used)] laps[\(controller.lastShowLaps)]")
+                controller.close(reason: "probe")
+            }
+            var rehearsals: [Int] = []
+            func rehearse(sameWindow: Bool = true) {
+                let t0 = CFAbsoluteTimeGetCurrent()
+                let (model, h) = makeModel()
+                controller.rehearse(model: model, sameWindow: sameWindow)
+                PanelSearch.warmKeys(clips: clips, notes: notes)
+                var s = h.sources
+                s.toolContext = ToolContext(enabled: [])
+                _ = PanelSearch.run(query: "a", sources: s)
+                rehearsals.append(ms(t0))
+            }
+            let started = Date()
+            // 每一步都排在主循环里（asyncAfter 的闭包本身不带主线程标记，所以包一层）
+            func later(_ delay: TimeInterval, _ body: @escaping @MainActor () -> Void) {
+                DispatchQueue.main.asyncAfter(deadline: .now() + delay) { MainActor.assumeIsolated { body() } }
+            }
+            @MainActor func tick() {
+                let left = idle - Date().timeIntervalSince(started)
+                guard left > 0 else {
+                    showAndType("idle-probe after-\(Int(idle))s rehearse=\(every.map { "\(Int($0))s" } ?? "off")")
+                    later(0.5) {
+                        showAndType("idle-probe again")
+                        if !rehearsals.isEmpty { lines.append("idle-probe rehearsals n=\(rehearsals.count) ms=\(rehearsals.map(String.init).joined(separator: ","))") }
+                        lines.forEach { print($0) }; print("perf-selftest: DONE"); exit(0)
+                    }
+                    return
+                }
+                if every != nil { rehearse() }
+                later(min(every ?? left, left)) { tick() }
+            }
+            // --phases：一个进程里依次放四段（每段 N 秒），段内做的事不同，段末各开一次面板：
+            // ① 什么都不做 ② 每 N/4 秒画进位图的预演 ③ 每 N/4 秒在屏幕外真的上一次屏 ④ 再什么都不做（看有没有漂）。同一个进程顺序跑，互相不抢。
+            // --sweep：隔 5 / 10 / 20 / 40 / 80 / 160 秒各预演一次（就是 App 里那个预演），每次记它自己花了多久、读回多少页——
+            // 隔多久它就凉了，间隔该定多少，看这张表。最后隔 10 秒真开一次面板，确认预演保得住热。
+            if CommandLine.arguments.contains("--sweep") {
+                var gaps: [TimeInterval] = [5, 10, 20, 40, 80, 160, 10, 20, 40]
+                @MainActor func step() {
+                    guard !gaps.isEmpty else {
+                        later(10) {
+                            showAndType("sweep 隔10s真开一次")
+                            lines.forEach { print($0) }; print("perf-selftest: DONE"); exit(0)
+                        }
+                        return
+                    }
+                    let gap = gaps.removeFirst()
+                    later(gap) {
+                        let u0 = ProcessClock.usage()
+                        let t0 = CFAbsoluteTimeGetCurrent()
+                        rehearse()
+                        let used = u0.flatMap { a in ProcessClock.usage().map { $0.since(a).summary } } ?? "?"
+                        lines.append("sweep 隔\(Int(gap))s 预演=\(ms(t0))ms [\(used)] mem=\(memLine())")
+                        step()
+                    }
+                }
+                later(0.3) {
+                    showAndType("idle-probe first")
+                    later(0.5) { showAndType("idle-probe warm"); later(0.5) { rehearse(); rehearse(); step() } }
+                }
+                return
+            }
+            if CommandLine.arguments.contains(where: { $0.hasPrefix("--phases") }) {
+                enum Kind: String { case none = "不做", bitmap = "位图预演", onscreen = "面板自己的窗口预演", other = "另一个窗口预演", awake = "不让系统压着" }
+                // --phases=nap：不做 / 不让系统压着（App Nap）交替四段，看久置后的慢是不是被系统压出来的
+                // --phases=win：预演用另一个窗口 / 用面板自己的窗口，交替六段
+                var plan: [Kind] = CommandLine.arguments.contains("--phases=nap") ? [.none, .awake, .none, .awake]
+                    : CommandLine.arguments.contains("--phases=win") ? [.other, .onscreen, .other, .onscreen, .other, .onscreen]
+                    : [.none, .bitmap, .onscreen, .none]
+                var costs: [Int] = []
+                var token: NSObjectProtocol?
+                @MainActor func warmOnce(_ kind: Kind) {
+                    let t0 = CFAbsoluteTimeGetCurrent()
+                    switch kind {
+                    case .none, .awake: return
+                    case .bitmap:
+                        let (model, _) = makeModel()
+                        let host = NSHostingView(rootView: PanelRootView(model: model))
+                        host.layoutSubtreeIfNeeded()
+                        host.frame = NSRect(origin: .zero, size: host.fittingSize)
+                        if let rep = host.bitmapImageRepForCachingDisplay(in: host.bounds) { host.cacheDisplay(in: host.bounds, to: rep) }
+                    case .onscreen: rehearse(sameWindow: true); rehearsals.removeAll()
+                    case .other: rehearse(sameWindow: false); rehearsals.removeAll()
+                    }
+                    costs.append(ms(t0))
+                }
+                @MainActor func runPhase() {
+                    guard !plan.isEmpty else { lines.forEach { print($0) }; print("perf-selftest: DONE"); exit(0) }
+                    let kind = plan.removeFirst()
+                    costs = []
+                    if let t = token { ProcessInfo.processInfo.endActivity(t); token = nil }
+                    if kind == .awake { token = ProcessInfo.processInfo.beginActivity(options: [.userInitiatedAllowingIdleSystemSleep], reason: "perf probe") }
+                    let step = idle / 4
+                    for i in 1...3 { later(step * Double(i)) { warmOnce(kind) } }
+                    later(idle) {
+                        showAndType("phase \(kind.rawValue) 放\(Int(idle))s 期间耗时=\(costs.map(String.init).joined(separator: ","))ms →")
+                        later(1) { runPhase() }
+                    }
+                }
+                later(0.3) {
+                    showAndType("idle-probe first")
+                    later(0.5) { showAndType("idle-probe warm"); later(0.5) { runPhase() } }
+                }
+                return
+            }
+            later(0.3) {
+                showAndType("idle-probe first")
+                later(0.5) {
+                    showAndType("idle-probe warm")
+                    later(min(every ?? idle, idle)) { tick() }
+                }
+            }
+            return
         }
         var steps: [() -> Void] = []
         var home: PanelHomeModel?

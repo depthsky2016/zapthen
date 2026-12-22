@@ -228,6 +228,7 @@ final class SelectionWatcher {
                             verdict(.shown, "image-text")
                             Log.info("gesture", "长按结果 app=\(app ?? "?") 目标=图片(\(Int(hit.pixels.width))×\(Int(hit.pixels.height))px) 识别=\(hit.text.count)字 大字=\(hit.prominent.count)行 用时=\(hit.ms)ms（截屏 \(hit.captureMs)ms）→ 动作面板")
                             Telemetry.shared.track(.ocrRun(source: .press, result: .ok))
+                            PressImageText.noteUsed()
                             var request = SelectRequest(text: hit.text, app: app, url: nil, dry: false, source: "rightpress-image")
                             request.prominent = hit.prominent
                             self.controller.handle(request, mouse: point)

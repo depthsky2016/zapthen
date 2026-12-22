@@ -57,3 +57,25 @@ final class AppIndexWatcherTests: XCTestCase {
         XCTAssertEqual(index.entries.map(\.bundleID), ["com.example.a"])
     }
 }
+
+extension AppIndexWatcherTests {
+    /// 2026-12-22：连着来的几次变化合并成一次通知；目录一直在变也不会永远不通知
+    func testBurstIsCoalesced() {
+        let fired = expectation(description: "合并后通知一次")
+        let watcher = AppIndexWatcher(roots: [], settle: 0.3, maxWait: 5) { fired.fulfill() }
+        let q = DispatchQueue(label: "burst")
+        for i in 0..<5 { q.asyncAfter(deadline: .now() + Double(i) * 0.05) { watcher.noteChange() } }
+        wait(for: [fired], timeout: 3)
+        Thread.sleep(forTimeInterval: 0.5)
+        XCTAssertEqual(watcher.fireCount, 1)
+    }
+
+    func testMaxWaitBoundsContinuousChurn() {
+        let fired = expectation(description: "一直在变也会通知")
+        fired.assertForOverFulfill = false
+        let watcher = AppIndexWatcher(roots: [], settle: 0.4, maxWait: 0.8) { fired.fulfill() }
+        let q = DispatchQueue(label: "churn")
+        for i in 0..<20 { q.asyncAfter(deadline: .now() + Double(i) * 0.1) { watcher.noteChange() } }
+        wait(for: [fired], timeout: 1.6)
+    }
+}

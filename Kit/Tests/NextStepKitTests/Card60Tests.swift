@@ -407,7 +407,7 @@ final class Card60Tests: XCTestCase {
 
     func testTimingEventsAreWhitelistedAndCarryOnlyEnumsAndBuckets() {
         XCTAssertEqual(TelemetryEvent.allowedKeys["launch_timing"], ["phase", "bucket", "launch", "slowest"])
-        XCTAssertEqual(TelemetryEvent.allowedKeys["panel_timing"], ["via", "bucket", "cold", "stage"])
+        XCTAssertEqual(TelemetryEvent.allowedKeys["panel_timing"], ["via", "bucket", "cold", "stage", "partial"])
         XCTAssertEqual(TelemetryEvent.allowedKeys["tool_window_timing"], ["first", "bucket"])
         XCTAssertEqual(TelemetryEvent.allowedKeys["memory_footprint"], ["bucket", "uptime"])
         for name in ["launch_timing", "panel_timing", "tool_window_timing", "memory_footprint"] {

@@ -23,7 +23,14 @@ public final class FloatingPanel: NSPanel {
     public override var canBecomeKey: Bool { true }
     public override var canBecomeMain: Bool { false }
 
+    /// 2026-12-22：这个窗口收到过几次「人动手」的事件（按键、鼠标按下、滚动）。面板先上屏、内容后补时，用它判断用户是不是已经开始用了
+    public private(set) var userEventCount = 0
+
     public override func sendEvent(_ event: NSEvent) {
+        switch event.type {
+        case .keyDown, .leftMouseDown, .rightMouseDown, .otherMouseDown, .scrollWheel: userEventCount &+= 1
+        default: break
+        }
         if event.type == .keyDown, keyHandler?(event) == true { return }
         super.sendEvent(event)
     }

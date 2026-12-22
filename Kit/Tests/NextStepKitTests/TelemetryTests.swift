@@ -97,7 +97,7 @@ final class TelemetryTests: XCTestCase {
             .familyClick(target: "filewise", slot: "top", primary: true), .familyImpression(target: "shotbox", slot: "top", primary: false),
             .devtoolUsed(type: .json, via: .window), .fileToolUsed(type: .cutout, count: 3), .keepAwakeToggled(on: true, duration: .h1), .webShortcutUsed(builtin: false),
             .packOpen(id: "salary-ticker", version: "1.0.0", via: .query), .packShare(id: "salary-ticker"), .packError(id: "salary-ticker", version: "1.0.0", kind: "timeout"), .packCatalog(ok: true, count: 2),
-            .launchTiming(phase: .ready, ms: 900, launch: .normal, slowest: .toolsData), .panelTiming(via: .hotkey, ms: 210, cold: false, stage: .build),
+            .launchTiming(phase: .ready, ms: 900, launch: .normal, slowest: .toolsData), .panelTiming(via: .hotkey, ms: 210, cold: false, stage: .build), .panelTiming(via: .hotkey, ms: 90, cold: false, stage: .read, partial: true),
             .toolWindowTiming(first: true, ms: 320), .memoryFootprint(mb: 120, uptime: .h1),
             .barQuiet(change: .auto),
             .tallyShownSince, .yearbookShareSince(via: .save),   // 12-02 加的两条一直没样例，这里补上

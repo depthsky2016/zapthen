@@ -35,6 +35,9 @@ public final class PanelController {
     }
 
     public var isVisible: Bool { panel.isVisible }
+    /// 这次上屏之后用户动过手没有（按键、点击、滚动）
+    public var interactedSinceShow: Bool { panel.userEventCount != eventsAtShow }
+    private var eventsAtShow = 0
     /// 当前显示的是随手面板（有输入框的那个）
     public var isHomeVisible: Bool {
         guard panel.isVisible, let model, case .home = model.mode else { return false }
@@ -48,8 +51,61 @@ public final class PanelController {
 
     /// near：内容左上角贴着这个点（长按出面板）；topThirdOf：放在这个点所在屏幕的上方三分之一、水平居中（快捷键出面板，卡 13）
     public func show(model: PanelModel, near point: NSPoint, topThirdOf screenPoint: NSPoint? = nil) {
+        var lap = BuildLap()
         close(reason: "replaced")
         OverlayHost.shared.dismissTransient(reason: .outside)          // 0.43.0：叫出随手面板 = 临时浮层收起
+        lap.mark("收旧")
+        attach(model)
+        lap.mark("建界面")
+
+        let size = fittingSize()
+        lap.mark("量尺寸")
+        panel.setContentSize(size)
+        if let screenPoint {
+            let screen = NSScreen.screens.first { NSMouseInRect(screenPoint, $0.frame, false) } ?? NSScreen.main ?? NSScreen.screens[0]
+            panel.setFrameOrigin(PanelPlacement.topThirdOrigin(size: size, visibleFrame: screen.visibleFrame))
+        } else {
+            panel.setFrameOrigin(origin(for: size, near: point))
+        }
+        lap.mark("定位")
+        eventsAtShow = panel.userEventCount
+        panel.orderFrontRegardless()
+        lap.mark("上屏幕")
+        panel.makeKey()
+        lap.mark("取键盘")
+        TickScheduler.shared.setVisible(true, source: "panel")        // 0.36.0：面板开着 = 「可见」，周期性刷新走快节奏
+        retryKeyIfHome(model)
+        installOutsideMonitor()
+        lap.mark("收尾")
+        lastShowLaps = lap.marks.map { "\($0.name)=\(Int(($0.seconds * 1000).rounded()))" }.joined(separator: ",")
+    }
+
+    /// 2026-12-22：最近一次上屏各小段的毫秒（收旧 / 建界面 / 量尺寸 / 定位 / 上屏幕 / 取键盘 / 收尾），写进「随手面板已显示」那行日志
+    public private(set) var lastShowLaps = ""
+
+    /// 2026-12-22：同一次呼出里把内容换成另一份（读前台 App 超过预算时面板先上屏，读完再补上选中的文字、当前页）。
+    /// 窗口不关、不重新定位，左上角不动，只按新内容重新量高度。面板没开着就什么都不做，返回 false。
+    @discardableResult
+    public func replace(model: PanelModel) -> Bool {
+        guard panel.isVisible else { return false }
+        attach(model)
+        resize()
+        if !panel.isKeyWindow { panel.makeKey() }
+        retryKeyIfHome(model)
+        return true
+    }
+
+    /// 随手面板有输入框：没成 key 的话键盘会落进下面的 App，下一拍再试一次（App 层会把结果写进日志）
+    private func retryKeyIfHome(_ model: PanelModel) {
+        guard case .home = model.mode else { return }
+        DispatchQueue.main.async { [weak self] in
+            guard let self, self.panel.isVisible, !self.panel.isKeyWindow else { return }
+            self.panel.makeKey()
+        }
+    }
+
+    /// 把模型接到窗口上：新建界面树、订阅会改变高度的那些变化
+    private func attach(_ model: PanelModel) {
         self.model = model
         model.onClose = { [weak self] in self?.close(reason: "model-close") }
         let host = NSHostingView(rootView: PanelRootView(model: model))
@@ -78,26 +134,54 @@ public final class PanelController {
         rowsSub = model.$rows.dropFirst().receive(on: DispatchQueue.main).sink { [weak self] _ in
             self?.scheduleResize(settle: 0.02, now: false)
         }
+    }
 
-        let size = fittingSize()
-        panel.setContentSize(size)
-        if let screenPoint {
-            let screen = NSScreen.screens.first { NSMouseInRect(screenPoint, $0.frame, false) } ?? NSScreen.main ?? NSScreen.screens[0]
-            panel.setFrameOrigin(PanelPlacement.topThirdOrigin(size: size, visibleFrame: screen.visibleFrame))
-        } else {
-            panel.setFrameOrigin(origin(for: size, near: point))
+    // MARK: 预演（2026-12-22 卡顿第二轮）
+
+    /// 预演用的窗口：全透明、放在所有屏幕之外、不收鼠标、不拿键盘。没有人看得见它，只用来让界面照真实的上屏路径走一遍
+    private lazy var rehearsalPanel: FloatingPanel = {
+        let p = FloatingPanel()      // foundation-guard-ok: 预演用的窗口全透明且在屏幕之外，不是给人看的浮层，不进 OverlayHost
+        p.alphaValue = 0
+        p.ignoresMouseEvents = true
+        return p
+    }()
+    /// 所有屏幕之外的一个点（多块屏幕拼起来也到不了这里）
+    private static let offscreen = NSPoint(x: -30000, y: -30000)
+
+    /// 把这份面板照真实路径完整走一遍再丢掉：新建界面 → 量尺寸 → 在屏幕之外上一下屏（全透明）→ 收起。不抢键盘、不动当前面板、没有人看得见。
+    ///
+    /// 为什么要做：菜单栏 App 闲着的时候，内存紧的系统会把它的代码页和数据页收走。12-22 本机实测，放 45 秒再开面板要从磁盘读回近 300 页，
+    /// 同一段路从 23ms 变成 64ms；装了一天的真实进程 95MB 里 85MB 已换出，呼出要 440～950ms。隔一阵把这条路走一遍，页面就留得住，
+    /// 真正呼出时不用再等磁盘。必须走真的上屏路径：只把界面画进位图的做法实测保不住（放 45 秒后仍要读回 97 页）。
+    /// 用面板自己的窗口走：实测放 40 秒后真实开面板 18～22ms，另开一个窗口来走是 27～39ms（`sameWindow: false` 只留给自检做这组对照）。
+    /// 返回（建界面与量尺寸的秒数，上屏的秒数）；面板正开着时不做，返回 nil。
+    @discardableResult
+    public func rehearse(model: PanelModel, sameWindow: Bool = true) -> (layout: TimeInterval, draw: TimeInterval)? {
+        guard !panel.isVisible else { return nil }
+        // sameWindow：直接用面板自己那个窗口来走（全透明、屏幕之外、不收鼠标、不拿键盘，走完恢复原样）；false = 用另一个专门的窗口
+        let w: FloatingPanel = sameWindow ? panel : rehearsalPanel
+        let t0 = CFAbsoluteTimeGetCurrent()
+        let host = NSHostingView(rootView: PanelRootView(model: model))
+        let alpha = w.alphaValue, ignores = w.ignoresMouseEvents
+        w.alphaValue = 0
+        w.ignoresMouseEvents = true
+        w.contentView = host
+        host.layoutSubtreeIfNeeded()
+        let size = host.fittingSize
+        w.setContentSize(size)
+        w.setFrameOrigin(Self.offscreen)
+        let t1 = CFAbsoluteTimeGetCurrent()
+        if size.width > 0, size.height > 0 {
+            w.orderFrontRegardless()      // 不 makeKey：键盘焦点留在用户正在用的 App 里
+            w.displayIfNeeded()
+            CATransaction.flush()
+            w.orderOut(nil)
         }
-        panel.orderFrontRegardless()
-        panel.makeKey()
-        TickScheduler.shared.setVisible(true, source: "panel")        // 0.36.0：面板开着 = 「可见」，周期性刷新走快节奏
-        // 随手面板有输入框：没成 key 的话键盘会落进下面的 App，下一拍再试一次（App 层会把结果写进日志）
-        if case .home = model.mode {
-            DispatchQueue.main.async { [weak self] in
-                guard let self, self.panel.isVisible, !self.panel.isKeyWindow else { return }
-                self.panel.makeKey()
-            }
-        }
-        installOutsideMonitor()
+        let t2 = CFAbsoluteTimeGetCurrent()
+        w.contentView = nil
+        w.alphaValue = alpha
+        w.ignoresMouseEvents = ignores
+        return (t1 - t0, t2 - t1)
     }
 
     public func close(reason: String = "api") {

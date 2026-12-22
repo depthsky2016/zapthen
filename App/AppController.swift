@@ -746,9 +746,50 @@ final class AppController {
         loadEntry(at: point, frontApp: frontApp, via: .right, readSelection: false, presetFiles: finderFiles, route: route)
     }
 
+    /// 2026-12-22：这一刻才知道、要去问前台 App 的东西（辅助功能读取：一般十几毫秒，慢的时候几百毫秒到两秒多）
+    private struct EntryMoment {
+        var frontApp: String?
+        var document: String?
+        var title: String?
+        var selection: String?
+        var imagePaths: [String] = []
+        var filePaths: [String] = []
+        var inField = false
+    }
+
+    /// show：正常呼出；replace：同一次呼出里把先上屏的那份换成补全后的；rehearse：屏幕外预演，不上屏、不留任何副作用
+    private enum EntryPresent { case show, showEarly, replace, rehearse }
+
+    /// 读前台 App 最多挡面板多久：超过就先上屏，读完再补。
+    /// 12-22 遥测：读一般 10～34ms，但 700ms 以上的呼出里有 42% 慢在这一段（Chromium 内核的 App 重开辅助功能要轮询到 2.5 秒）。
+    static let entryReadBudget: TimeInterval = 0.06
+    /// 每次呼出加一：读完回来对不上，说明用户又叫了一次，丢弃
+    private var entryTicket = 0
+    /// 最近读完的是哪一次呼出
+    private var entryReadDone = 0
+    /// 最近一次呼出是什么时候开始读前台 App 的（读还没回来的那几十毫秒里不插进预演）
+    private var entryLoadStarted: Date?
+    /// 读还没回来就先上屏的那一次
+    private var entryEarly: (ticket: Int, model: PanelModel)?
+    /// 这次呼出首页那一行提示：补全时沿用，不重新挑（挑一次会记一次曝光）
+    private var entryBanner: HomeBanner?
+    /// 先上屏的那一次，「面板出现」那条遥测等读完再记（那时才知道有没有当前页）；传 nil = 按先上屏时看到的记
+    private var pendingEntryShown: ((TelemetryEvent.EntryPageKind?) -> Void)?
+    /// 上一次走完整条面板路径是什么时候（预演或真实呼出都算；日志里的「距上次」，也用来判断这次预演的读数该不该算进步调）
+    private var lastWarmAt: Date?
+    /// 预演的步调（间隔随「凉没凉」自动调）
+    private var rehearsalPace = PanelRehearsal.Pace()
+    /// 排查用：`--rehearse-every=<秒>` 把间隔钉死
+    private var rehearsalFixedEvery: TimeInterval?
+
     private func loadEntry(at point: NSPoint, frontApp: String?, via: TelemetryEvent.EntryVia, readSelection: Bool, presetFiles: [String]? = nil, route: PressRoute? = nil) {
         guard barAllowed else { return }
         let started = Date()
+        entryLoadStarted = started
+        entryTicket += 1
+        let ticket = entryTicket
+        entryEarly = nil
+        pendingEntryShown?(nil); pendingEntryShown = nil        // 上一次还没读完就又叫了一次：那一次按先上屏时看到的记
         DispatchQueue.global(qos: .userInitiated).async { [weak self] in
             var selected: String?
             if readSelection, case .success(let r) = SelectionReader.read(), r.text.count <= 20_000 { selected = r.text }
@@ -773,21 +814,125 @@ final class AppController {
                 ? PressRouter.routeForHotkey(frontApp: doc.app ?? frontApp, focusEditable: SelectionReader.focusedIsEditableText(front: NSWorkspace.shared.frontmostApplication), fileCount: files.count)
                 : .entryPanel)
             let inField = PressRouter.allowsPaste(pressRoute)
+            let moment = EntryMoment(frontApp: frontApp ?? doc.app, document: document, title: title, selection: selected, imagePaths: images, filePaths: files, inField: inField)
             Task { @MainActor [weak self] in
-                self?.presentEntry(at: point, frontApp: frontApp ?? doc.app, document: document, title: title, started: started, via: via, selection: selected, imagePaths: images, filePaths: files, inField: inField)
+                self?.entryReadFinished(ticket: ticket, moment: moment, at: point, started: started, via: via)
+            }
+        }
+        // 读超过预算还没回来：先把面板亮出来（没有选中的文字、当前页这几样），读完再补
+        DispatchQueue.main.asyncAfter(deadline: .now() + Self.entryReadBudget) { [weak self] in
+            MainActor.assumeIsolated {
+                guard let self, self.entryTicket == ticket, self.entryReadDone != ticket else { return }
+                var partial = EntryMoment(frontApp: frontApp)
+                partial.filePaths = presetFiles ?? []
+                partial.imagePaths = partial.filePaths.filter { ImageTools.isImage(URL(fileURLWithPath: $0)) }
+                partial.inField = route.map { PressRouter.allowsPaste($0) } ?? false
+                self.presentEntry(at: point, moment: partial, started: started, via: via, mode: .showEarly)
+                if self.panel.isHomeVisible, let shown = self.panel.model { self.entryEarly = (ticket, shown) }
             }
         }
     }
 
-    private func presentEntry(at point: NSPoint, frontApp: String?, document: String?, title: String?, started: Date,
-                              via: TelemetryEvent.EntryVia, selection: String?, imagePaths: [String] = [], filePaths: [String] = [], inField: Bool = false) {
-        guard barAllowed else { return }
+    /// 读前台 App 回来了。还没上屏 → 正常上屏；已经先上屏 → 用户没动过、读到的东西又确实会改变内容，才原位换成补全后的那份
+    private func entryReadFinished(ticket: Int, moment: EntryMoment, at point: NSPoint, started: Date, via: TelemetryEvent.EntryVia) {
+        guard entryTicket == ticket else { return }
+        entryReadDone = ticket
+        guard let early = entryEarly, early.ticket == ticket else {
+            presentEntry(at: point, moment: moment, started: started, via: via, mode: .show)
+            return
+        }
+        entryEarly = nil
         let now = Date()
+        let untouched = panel.isHomeVisible && panel.model === early.model && !panel.interactedSinceShow && early.model.home?.touched == false
+        let page = EntryPageResolver.resolve(frontApp: moment.frontApp, document: moment.document, windowTitle: moment.title, recent: recentPages.current(at: now), now: now)
+        let adds = moment.selection != nil || !moment.filePaths.isEmpty || !moment.imagePaths.isEmpty
+            || moment.inField != (entryContext?.model.clipSend?.inField ?? false) || page != entryContext?.page
+        Log.info("entry", "随手面板补全 读=\(Int(now.timeIntervalSince(started) * 1000))ms 用户动过=\(untouched ? "否" : "是") 有新内容=\(adds ? "是" : "否")")
+        if untouched, adds {
+            presentEntry(at: point, moment: moment, started: started, via: via, mode: .replace)
+        }
+        // 没换成（用户已经在用，或读到的东西不改变内容）：遥测里的「有没有当前页」按读到的记，不因为先上屏就少算
+        if let flush = pendingEntryShown {
+            pendingEntryShown = nil
+            let kind: TelemetryEvent.EntryPageKind? = adds ? page.map { p in
+                if case .file = p.target { return .file }
+                return p.source == .recent ? .recentPage : .web
+            } : nil
+            flush(kind)
+        }
+    }
+
+    // MARK: 预演（2026-12-22 卡顿第二轮，说明见 PanelRehearsal）
+
+    private static func lastSummon() -> Date? {
+        let t = UserDefaults.standard.double(forKey: PanelRehearsal.lastSummonKey)
+        return t > 0 ? Date(timeIntervalSince1970: t) : nil
+    }
+
+    private func rehearsalConditions() -> PanelRehearsal.Conditions {
+        let state = SystemSignalBus.shared.state
+        // 只读「距上次输入多少秒」，不监听任何按键内容（和健康提醒、识别保温用的是同一个读法）
+        let idle = CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: CGEventType(rawValue: ~0)!)
+        return .init(overlayVisible: panel.isVisible || bar.isVisible, appActive: NSApp.isActive, asleep: state.asleep,
+                     locked: state.locked || state.screensaver, lowPower: ProcessInfo.processInfo.isLowPowerModeEnabled, idleSeconds: idle)
+    }
+
+    /// 登记周期预演（只有一个订阅，走统一调度：睡眠暂停、唤醒补一次、面板开着不跑）。步调变了就再登记一次（同一个 id = 替换）
+    func startPanelRehearsal() {
+        guard !CommandLine.arguments.contains("--no-rehearse") else { return }
+        // 排查用：`--rehearse-every=<秒>` 把间隔钉死（几秒一次连跑，看内存涨不涨）
+        rehearsalFixedEvery = CommandLine.arguments.first { $0.hasPrefix("--rehearse-every=") }.flatMap { TimeInterval($0.dropFirst(17)) }.map { max(1, $0) }
+        // 没有「上次呼出」的记录（刚装、刚升级到这一版）：从现在起算。头 3 天先预演着，这 3 天里一次面板都没叫过就停
+        if Self.lastSummon() == nil { UserDefaults.standard.set(Date().timeIntervalSince1970, forKey: PanelRehearsal.lastSummonKey) }
+        scheduleRehearsal()
+    }
+
+    private func scheduleRehearsal() {
+        let every = rehearsalFixedEvery ?? rehearsalPace.interval
+        // 排查用：`--rehearse-anyway` 人不在电脑前、近几天没叫过面板也照做（量真实进程里预演一次要多久时用）
+        let anyway = CommandLine.arguments.contains("--rehearse-anyway")
+        TickScheduler.shared.subscribe(TickSubscription(
+            id: "panel.rehearse", visibleInterval: .infinity, hiddenInterval: every, pauseOnSleep: true, catchUpOnWake: true,
+            isActive: { anyway || PanelRehearsal.hasRecentSummon(last: Self.lastSummon(), now: Date()) },
+            shouldRun: { [weak self] now in
+                guard let self else { return false }
+                var c = self.rehearsalConditions()
+                if anyway { c.idleSeconds = 0 }
+                guard PanelRehearsal.shouldRun(c) else { return false }
+                // 用户刚按下快捷键、正在读前台 App：让路，别挡住这一次真的呼出
+                if self.entryReadDone != self.entryTicket, let s = self.entryLoadStarted, now.timeIntervalSince(s) < 3 { return false }
+                // 刚走过这条路（刚关面板、刚预演过）就不用再走
+                return self.lastWarmAt.map { now.timeIntervalSince($0) >= every * 0.8 } ?? true
+            },
+            run: { [weak self] _ in self?.rehearsePanel() }))
+    }
+
+    /// 在屏幕外把随手面板完整做一遍。返回 false = 这次没做（面板开着）
+    @discardableResult
+    func rehearsePanel() -> Bool {
+        guard !panel.isVisible else { return false }
+        let moment = EntryMoment(frontApp: NSWorkspace.shared.frontmostApplication?.bundleIdentifier)
+        // 预演没有人看：这一小段里主线程上来的统计一律不记（presentEntry 里该跳过的都跳过了，这是兜底）
+        Telemetry.rehearsing.withLock { $0 = true }
+        defer { Telemetry.rehearsing.withLock { $0 = false } }
+        presentEntry(at: NSEvent.mouseLocation, moment: moment, started: Date(), via: .hotkey, mode: .rehearse)
+        return true
+    }
+
+    private func presentEntry(at point: NSPoint, moment: EntryMoment, started: Date, via: TelemetryEvent.EntryVia, mode: EntryPresent) {
+        // 预演（dry）：整条组装照走，凡是会留下痕迹的（遥测、曝光计数、换「每日一点」、读日历、对账文件架、改当前面板的上下文）都跳过
+        let dry = mode == .rehearse
+        guard dry || barAllowed else { return }
+        let frontApp = moment.frontApp, document = moment.document, title = moment.title, selection = moment.selection
+        let imagePaths = moment.imagePaths, filePaths = moment.filePaths, inField = moment.inField
+        let now = Date()
+        let usageStart = ProcessClock.usage()          // 2026-12-22：这一次用了多少 CPU、从磁盘读回多少页（判断慢是不是因为页面被系统收走了）
         let presentStart = now          // 卡 60：叫出面板分三段计时：读（started → 这里）/ 组装（这里 → panel.show）/ 上屏（panel.show 本身）
         var lap = BuildLap()            // 2026-11-18：组装再细分，日志只写超过 5ms 的段，找「卡」的真凶
-        clipClock.observe(changeCount: NSPasteboard.general.changeCount, at: now)       // 补上最近 0.5 s 内的变化
+        if !dry { clipClock.observe(changeCount: NSPasteboard.general.changeCount, at: now) }       // 补上最近 0.5 s 内的变化
         let page = EntryPageResolver.resolve(frontApp: frontApp, document: document, windowTitle: title, recent: recentPages.current(at: now), now: now)
-        let clip = currentClipboardPreview()
+        // 预演不碰系统剪贴板的内容（系统设成「每次询问」的人会被弹窗打扰，也不该在没人叫的时候读）：用上一次呼出时已经在内存里的那份
+        let clip: (text: String?, hidden: Bool) = dry ? (entryContext?.clipText, false) : currentClipboardPreview()
         let config = actionStore.load().gatingTransforms(loaded: ToolPluginStore().enabled)
         var actions: [ActionID] = []
         if let text = clip.text {
@@ -803,7 +948,7 @@ final class AppController {
         }
         lap.mark("剪贴板与排序")
         let browsers = BrowserCatalog.all.filter { NSWorkspace.shared.urlForApplication(withBundleIdentifier: $0.bundleID) != nil }
-        let clipImage = clip.text == nil && !clip.hidden ? currentClipboardImage(changedAt: clipClock.changedAt, now: now) : nil
+        let clipImage = !dry && clip.text == nil && !clip.hidden ? currentClipboardImage(changedAt: clipClock.changedAt, now: now) : nil
         var inputs = EntryInputs(clipboard: .init(text: clip.text, hidden: clip.hidden, changedAt: clipClock.changedAt, image: clipImage), clipActions: actions,
                                  selection: selection, selectionActions: selectionActions, page: page, installedBrowsers: browsers, pinned: PinnedFeature.visible(PinnedEntryStore().load(), ctx: ShortcutCenter.shared.context()), catalog: ActionCatalog(config: config),
                                  recentNotes: (try? store.items.recent(kind: .note, limit: EntryModel.recentNoteLimit)) ?? [], imagePaths: imagePaths)
@@ -816,8 +961,9 @@ final class AppController {
         lap.mark("入口输入")
         // 近 7 天 App 使用记录：常用 App、聊天目标都用它，原来一次呼出查三遍
         let usage = (try? store.appUsage(since: now.addingTimeInterval(-RecentAppRanker.window))) ?? []
+        lap.mark("查App使用记录")
         let chats = chatTargets(events: usage, now: now)
-        lap.mark("App使用记录")
+        lap.mark("聊天目标")
         // 0.32.0：剪贴板那一行的「发送…」材料（最近 9 条、最近用过的聊天 App、是不是在输入框里）
         let recentRaw = BarSettings().clipHistoryEnabled ? ((try? store.recentClips(limit: ClipSendConfig.recentLimit + 1)) ?? []) : []
         inputs.clipSend = ClipSendConfig(inField: inField, chats: chats, qrEnabled: ToolPluginStore().isEnabled(.qr),
@@ -826,21 +972,27 @@ final class AppController {
         // 0.31.0：健康提醒加载并开了任一条，首页多一行「今天 3 / 8 杯 · 下一次 14:20」（占 6 行预算里的一行）
         lap.mark("发送材料")
         let reminders = ReminderCenter.shared
-        reminders.refresh()
+        if !dry { reminders.refresh() }
         // 0.37.0：升级成「今天」一行：下一场会（2 小时内）· 健康进度 · 最近的倒数日，最多三段，来自读数中心（哪个插件加载了就有哪一段）
-        CalendarAgendaService.shared.refreshIfStale()
+        if !dry { CalendarAgendaService.shared.refreshIfStale() }
         inputs.healthLine = ScheduleModule.todayLine(now: now)
         lap.mark("今天一行")
         // 0.29.0：首页多一行——场景提示 > 这次更新 > 新装第一周的试试；同一次最多一行，占 6 行预算
         let news = WhatsNewState(current: Updater.currentVersion)
-        let isDemoPanel = demoPanelNext || pendingPrefill != nil
-        demoPanelNext = false
-        inputs.banner = news.pickBanner(BannerContext(finderPDF: filePaths.contains { $0.lowercased().hasSuffix(".pdf") },
-                                                      finderImage: !imagePaths.isEmpty, clipboardImage: clipImage != nil,
-                                                      enabledPlugins: ToolPluginStore().enabled,
-                                                      clipNoInput: via == .right && !inField && homeOptions.showClip && (clip.text != nil || clipImage != nil)
-                                                          && (clipClock.changedAt.map { now.timeIntervalSince($0) <= EntryModel.freshness } ?? false),
-                                                      clipPinned: PinnedEntryStore().loadAll().contains { $0.kind == .feature && $0.value == ShortcutID.clip }))
+        let isDemoPanel = !dry && (demoPanelNext || pendingPrefill != nil)
+        switch mode {
+        case .show, .showEarly:
+            demoPanelNext = false
+            entryBanner = news.pickBanner(BannerContext(finderPDF: filePaths.contains { $0.lowercased().hasSuffix(".pdf") },
+                                                        finderImage: !imagePaths.isEmpty, clipboardImage: clipImage != nil,
+                                                        enabledPlugins: ToolPluginStore().enabled,
+                                                        clipNoInput: via == .right && !inField && homeOptions.showClip && (clip.text != nil || clipImage != nil)
+                                                            && (clipClock.changedAt.map { now.timeIntervalSince($0) <= EntryModel.freshness } ?? false),
+                                                        clipPinned: PinnedEntryStore().loadAll().contains { $0.kind == .feature && $0.value == ShortcutID.clip }))
+            inputs.banner = entryBanner
+        case .replace: inputs.banner = entryBanner        // 沿用先上屏那份挑好的，不重复记曝光
+        case .rehearse: break                              // 挑提示会记一次曝光，预演不挑
+        }
         let toolCtx = ToolContext.live()
         let historyStore = ToolHistoryStore()
         inputs.toolFavorites = historyStore.favoriteShortcuts(ctx: toolCtx)
@@ -852,8 +1004,10 @@ final class AppController {
         model.resolveDrag = { [weak self] payload in self?.dragItems(for: payload) ?? [] }
         model.onDragBegan = { _ in Telemetry.shared.track(.clipSend(method: .drag, target: .none)) }
         model.onDragEnded = { [weak self] performed in if performed { self?.panel.close(reason: "dragged-out") } }
-        entryContext = (model, point, frontApp, page, clip.text, selection, imagePaths, filePaths)
-        entryVia = via
+        if !dry {
+            entryContext = (model, point, frontApp, page, clip.text, selection, imagePaths, filePaths)
+            entryVia = via
+        }
 
         // 卡 12：常用 App 一排 + 搜索的数据源（App 索引、使用次数、入口行、剪贴板历史）
         let events = usage
@@ -862,9 +1016,10 @@ final class AppController {
         let chips = RecentAppRanker.top(events: events, now: now, exclude: exclude,
                                         isAvailable: { NSWorkspace.shared.urlForApplication(withBundleIdentifier: $0) != nil })
             .compactMap(chip(forBundle:))
+        lap.mark("常用App")
         let history = BarSettings().clipHistoryEnabled ? ((try? store.recentClips(limit: Store.clipFetchLimit)) ?? []) : []
-        lap.mark("常用App与剪贴板历史")
-        appIndex.refreshIfStale(now: now)
+        lap.mark("查剪贴板历史")
+        if !dry { appIndex.refreshIfStale(now: now) }
         // 卡 14：笔记与摘录（新的在前）进搜索；取最近各 200 条，够用且不拖慢面板
         let noteItems = (((try? store.items.recent(kind: .note, limit: 200)) ?? []) + ((try? store.items.recent(kind: .excerpt, limit: 200)) ?? []))
             .sorted { $0.created > $1.created }
@@ -872,11 +1027,12 @@ final class AppController {
         var sources = PanelSearchSources(apps: appIndex.entries, appBonus: RecentAppRanker.bonuses(events: events, now: now),
                                          entryRows: model.rows, clips: history, notes: noteItems,
                                          freshClipPreview: (!clip.hidden && QuickNote.isFresh(changedAt: clipClock.changedAt, now: now)) ? clip.text.map { QuickNote.preview($0) } : nil,
-                                         now: now, runningApps: Self.runningAppRefs(), ownBundleID: Bundle.main.bundleIdentifier, ownPID: getpid(),
+                                         now: now, ownBundleID: Bundle.main.bundleIdentifier, ownPID: getpid(),
                                          portLookup: { Self.lookupPort($0) }, currentUID: getuid(), bookmarks: BookmarkIndex.shared.entries,
                                          toolContext: ToolContext.live())
+        sources.runningAppsProvider = { Self.runningAppRefs() }
         sources.screenshotEnabled = BarSettings().screenshotEnabled
-        sources.clipboardHasImage = ImageText.hasImage()
+        sources.clipboardHasImage = dry ? false : ImageText.hasImage()
         sources.timerSession = timerController.current
         if ToolPluginStore().isEnabled(.health) { sources.health = reminders.snapshot; sources.healthPaused = reminders.isManuallyPaused }
         sources.laterPending = reminders.pending
@@ -887,13 +1043,17 @@ final class AppController {
         sources.clipboardText = clip.hidden ? nil : clip.text.map { String($0.prefix(200_000)) }
         sources.clipSendAvailable = model.lines.contains { $0.actions.first?.zone == .clip }
         // 0.33.0：文件架里的文件进搜索（显示名、文件名都能搜），行内「发送…」要列的聊天 App
-        shelf.refresh()
+        lap.mark("搜索来源")
+        if !dry { shelf.refresh() }
         sources.shelf = shelf.refs(now: now)
         sources.shelfChats = chats
+        lap.mark("文件架")
         // 0.44.0：文件夹访问 / 完全磁盘访问的最新状态给搜索来源看（读缓存与一次 opendir，不弹窗）
-        OptionalPermissions.shared.refresh([.files]) { _, s in SearchAccess.filesGranted = (s == .granted) }
-        if SearchSourceRegistry.shared.isEnabled("mail") { SearchAccess.fullDiskGranted = PermissionCheck.inProcess(.fullDiskAccess) }
-        lap.mark("搜索来源与文件架")
+        if !dry {
+            OptionalPermissions.shared.refresh([.files]) { _, s in SearchAccess.filesGranted = (s == .granted) }
+            if SearchSourceRegistry.shared.isEnabled("mail") { SearchAccess.fullDiskGranted = PermissionCheck.inProcess(.fullDiskAccess) }
+        }
+        lap.mark("权限状态")
         let home = PanelHomeModel(entry: model, chips: homeOptions.showApps ? chips : [], sources: sources)
         home.onSearchZero = { Telemetry.shared.track(.searchZero(source: $0)) }
         home.onScopeEnter = { Telemetry.shared.track(.searchSource(source: $0, state: $1)) }
@@ -929,15 +1089,20 @@ final class AppController {
         home.onSaveFavorite = { [weak self] row, rank in self?.toolRowSaveFavorite(row, rank: rank) }
         home.news = news
         // 0.42.0：每日一点——这次呼出换条（3 分钟内保持同一条），搜索框空输入时显示它；插件没加载时是 nil，占位符不变
-        home.dailyPlaceholder = DailyModule.shared.placeholder(now: now)
-        NetModule.shared.panelWillShow()          // 0.44.0：网络小工具上一次的「回车确认」作废（带目标的查询每次呼出都要重新按回车）
+        if !dry {
+            home.dailyPlaceholder = DailyModule.shared.placeholder(now: now)
+            NetModule.shared.panelWillShow()          // 0.44.0：网络小工具上一次的「回车确认」作废（带目标的查询每次呼出都要重新按回车）
+        }
         home.onLocalProviderAction = { DailyModule.shared.localAction($0) }
         home.onOpenSetting = { [weak self] page, focus in self?.openSettingsFocusing(page, focus: focus) }
         home.onShowAllNotes = { [weak self] in self?.openSettingsFocusing(.general, focus: SettingsFocus.releaseNotes) }
         lap.mark("首页模型")
         // 卡 15：⌥空格唤起时，5 秒内刚复制的一小段字预填进搜索框并全选（长按右键唤起不预填）
         var prefilled = false
-        if via == .hotkey {
+        if mode == .replace {
+            // 补全：先上屏那份搜索框里有什么（只可能是预填的，用户动过就不会走到这里）原样带过来
+            if let q = panel.model?.home?.query, !q.isEmpty { home.prefill(q); prefilled = true }
+        } else if !dry, via == .hotkey {
             if let tried = pendingPrefill {              // 设置 → 随手面板 →「试试」：把示例打进搜索框
                 pendingPrefill = nil
                 home.prefill(tried)
@@ -954,24 +1119,63 @@ final class AppController {
         panelModel.appIconPath = { NSWorkspace.shared.urlForApplication(withBundleIdentifier: $0)?.path }
         panelModel.home = home
         panelModel.mode = .home
+        if dry {
+            // 预演：用面板自己的窗口在屏幕之外全透明地上一下屏就丢掉，再把搜索走一遍（剪贴板 / 笔记的搜索键折好，不带任何小工具、不问任何来源）。日志只有段名和毫秒
+            let beforeShow = Date()
+            let r = panel.rehearse(model: panelModel)
+            lap.mark("建界面与上屏")
+            PanelSearch.warmKeys(clips: history, notes: noteItems)
+            var dryRun = sources
+            dryRun.toolContext = ToolContext(enabled: [])
+            _ = PanelSearch.run(query: "a", sources: dryRun)
+            lap.mark("搜索")
+            let gap = lastWarmAt.map { now.timeIntervalSince($0) }
+            let used = usageStart.flatMap { a in ProcessClock.usage().map { $0.since(a) } }
+            let before = rehearsalPace.interval
+            // 离上次隔得和计划差不多，这次的读数才算进步调（人离开了一阵、刚睡醒，这时凉是应该的）
+            if rehearsalFixedEvery == nil, let gap, rehearsalPace.counts(gap: gap) { rehearsalPace.record(pageins: used?.pageins) }
+            lastWarmAt = Date()
+            let buildMs = Int(beforeShow.timeIntervalSince(presentStart) * 1000)
+            Log.info("entry", "随手面板预演 共=\(Int(Date().timeIntervalSince(presentStart) * 1000))ms 组装=\(buildMs)ms 建界面=\(r.map { Int($0.layout * 1000) } ?? -1)ms 上屏=\(r.map { Int($0.draw * 1000) } ?? -1)ms 距上次=\(gap.map { "\(Int($0))s" } ?? "首次") 下次隔=\(Int(rehearsalFixedEvery ?? rehearsalPace.interval))s \(used?.summary ?? "用量=?") 剪贴板历史=\(history.count) 使用记录=\(usage.count) 在世模型=\(PanelHomeModel.liveCount) 内存=\(ProcessClock.footprintMB() ?? -1)MB 慢段=\(lap.slow(over: 0.005))")
+            if rehearsalPace.interval != before { scheduleRehearsal() }
+            return
+        }
         hideBar()
         barFlow = false
         barAnchor = point
+        if mode == .replace {
+            // 原位换内容：不重新计时、不重复记「面板出现」那几条遥测
+            guard panel.replace(model: panelModel) else { return }
+            Log.info("entry", "随手面板已补全 选中=\(model.hasSelection ? "有" : "无") 页面=\(model.pageKind.rawValue) 文件=\(filePaths.count)")
+            pendingEntryShown?(model.pageKind); pendingEntryShown = nil
+            return
+        }
         let beforeShow = Date()
         panel.show(model: panelModel, near: point, topThirdOf: via == .hotkey ? point : nil)
         let shownAt = Date()
+        UserDefaults.standard.set(shownAt.timeIntervalSince1970, forKey: PanelRehearsal.lastSummonKey)
+        let sinceWarm = lastWarmAt.map { "\(Int(shownAt.timeIntervalSince($0)))s" } ?? "无"
+        lastWarmAt = shownAt
+        let usedLine = usageStart.flatMap { a in ProcessClock.usage().map { $0.since(a).summary } } ?? "用量=?"
         // 书签、小工具数据只是给下一次用的缓存：放到上屏之后再刷新，不挡这一次（这次用的是已有的缓存）
         DispatchQueue.main.async { [weak self] in self?.refreshBookmarks(); self?.refreshToolsData() }
+        // 剪贴板 / 笔记的搜索键：后台先折好，用户敲第一个字时多半已经好了（预演做过的这里几乎是空转）
+        DispatchQueue.global(qos: .userInitiated).async { PanelSearch.warmKeys(clips: history, notes: noteItems) }
         let readT = presentStart.timeIntervalSince(started), buildT = beforeShow.timeIntervalSince(presentStart), renderT = shownAt.timeIntervalSince(beforeShow)
         let totalMs = Int(shownAt.timeIntervalSince(started) * 1000)
         let cold = entryShownCount == 0
         entryShownCount += 1
-        Log.info("entry", "随手面板已显示 来源=\(via == .hotkey ? "快捷键" : "长按") 预填=\(prefilled ? "有" : "无") 选中=\(model.hasSelection ? "有" : "无") 刚复制=\(model.hasClip ? "有" : "无") 页面=\(model.pageKind.rawValue) 文件=\(filePaths.count) 类型=\(FinderFileKind.of(filePaths).rawValue) 常用入口=\(model.pinnedCount) 常用App=\(chips.count) App索引=\(appIndex.entries.count) 耗时=\(totalMs)ms 读=\(Int(readT * 1000))ms 组装=\(Int(buildT * 1000))ms 上屏=\(Int(renderT * 1000))ms 启动后第一次=\(cold ? "是" : "否") 慢段=\(lap.slow(over: 0.005))")
+        Log.info("entry", "随手面板已显示 来源=\(via == .hotkey ? "快捷键" : "长按") 预填=\(prefilled ? "有" : "无") 选中=\(model.hasSelection ? "有" : "无") 刚复制=\(model.hasClip ? "有" : "无") 页面=\(model.pageKind.rawValue) 文件=\(filePaths.count) 类型=\(FinderFileKind.of(filePaths).rawValue) 常用入口=\(model.pinnedCount) 常用App=\(chips.count) App索引=\(appIndex.entries.count) 耗时=\(totalMs)ms 读=\(Int(readT * 1000))ms 组装=\(Int(buildT * 1000))ms 上屏=\(Int(renderT * 1000))ms 启动后第一次=\(cold ? "是" : "否") 先上屏=\(mode == .showEarly ? "是" : "否") 距上次走这条路=\(sinceWarm) \(usedLine) 上屏细分[\(panel.lastShowLaps)] 慢段=\(lap.slow(over: 0.005))")
         if !isDemoPanel {
-            Telemetry.shared.track(.panelTiming(via: via, ms: totalMs, cold: cold, stage: PanelTiming.slowest(read: readT, build: buildT, render: renderT)))
+            Telemetry.shared.track(.panelTiming(via: via, ms: totalMs, cold: cold, stage: PanelTiming.slowest(read: readT, build: buildT, render: renderT), partial: mode == .showEarly))
         }
         Telemetry.shared.markActive(via: .use)
-        Telemetry.shared.track(.entryShown(via: via, clip: model.hasClip, page: model.pageKind, pinned: model.pinnedCount))
+        if mode == .showEarly {
+            let hasClip = model.hasClip, pinned = model.pinnedCount, seen = model.pageKind
+            pendingEntryShown = { kind in Telemetry.shared.track(.entryShown(via: via, clip: hasClip, page: kind ?? seen, pinned: pinned)) }
+        } else {
+            Telemetry.shared.track(.entryShown(via: via, clip: model.hasClip, page: model.pageKind, pinned: model.pinnedCount))
+        }
         Telemetry.shared.track(.panelAppRow(shown: home.showsAppRow))
         if !isDemoPanel { OnboardingProgress().mark(.panel); Telemetry.shared.markFirstPanel(via: via) }
         if let b = inputs.banner {
@@ -1002,13 +1206,15 @@ final class AppController {
                     guard let self else { return }
                     let t = PanelSearch.prewarm(apps: self.appIndex.entries, bookmarks: BookmarkIndex.shared.entries)
                     Log.info("appindex", "搜索预热 耗时=\(Int(t * 1000))ms")
+                    // 启动后先在屏幕外把面板做一遍：第一次呼出不再是全冷的（12-22 遥测：启动后第一次呼出，外部用户 32% ≥250ms，本机 100%）
+                    if !CommandLine.arguments.contains("--no-rehearse"), !self.panel.isVisible, !NSApp.isActive { self.rehearsePanel() }
                 }
             }
         }
         // 装了新 App 当场进索引：盯应用目录的变化，变了就后台重建（之前要等 10 分钟过期再开一次面板才搜得到）
         if appIndexWatcher == nil {
             let index = appIndex
-            let w = AppIndexWatcher {
+            let w = AppIndexWatcher(settle: 10) {
                 index.rebuild { count, seconds in Log.info("appindex", "应用目录有变 重建 \(count) 个 耗时=\(Int(seconds * 1000))ms") }
             }
             w.start()

@@ -131,12 +131,41 @@ public final class AppIndexWatcher: @unchecked Sendable {
 
     private let roots: [String]
     private let latency: TimeInterval
+    private let settle: TimeInterval
+    private let maxWait: TimeInterval
     private let onChange: @Sendable () -> Void
     private let queue = DispatchQueue(label: "appindex.watch", qos: .utility)
     private var stream: FSEventStreamRef?
+    // 下面三个只在 `queue` 上读写
+    private var pending: DispatchWorkItem?
+    private var firstPendingAt: Date?
+    /// 统计：一共通知了几次（单测看合并有没有生效）
+    public private(set) var fireCount = 0
 
-    public init(roots: [String] = AppIndexWatcher.defaultRoots(), latency: TimeInterval = 1.0, onChange: @escaping @Sendable () -> Void) {
-        self.roots = roots; self.latency = latency; self.onChange = onChange
+    /// - Parameters:
+    ///   - settle: 目录安静这么久才通知（2026-12-22：一次 App 更新会连着改好几下目录，本机 4.7 小时重建了 51 次、成串出现，
+    ///     每次整扫 700 多个 App 要 1.3～11 秒；合并成等它停下来再扫一次）。0 = 不合并，来一次通知一次。
+    ///   - maxWait: 目录一直在变也最多等这么久，免得永远不通知
+    public init(roots: [String] = AppIndexWatcher.defaultRoots(), latency: TimeInterval = 1.0, settle: TimeInterval = 0, maxWait: TimeInterval = 60,
+                onChange: @escaping @Sendable () -> Void) {
+        self.roots = roots; self.latency = latency; self.settle = settle; self.maxWait = maxWait; self.onChange = onChange
+    }
+
+    /// 来了一条相关的变化（在 `queue` 上调）
+    func noteChange(now: Date = Date()) {
+        guard settle > 0 else { fireCount += 1; onChange(); return }
+        let first = firstPendingAt ?? now
+        firstPendingAt = first
+        pending?.cancel()
+        let delay = max(0, min(settle, maxWait - now.timeIntervalSince(first)))
+        let item = DispatchWorkItem { [weak self] in
+            guard let self else { return }
+            self.pending = nil; self.firstPendingAt = nil
+            self.fireCount += 1
+            self.onChange()
+        }
+        pending = item
+        queue.asyncAfter(deadline: .now() + delay, execute: item)
     }
 
     deinit { stop() }
@@ -147,7 +176,7 @@ public final class AppIndexWatcher: @unchecked Sendable {
         let cb: FSEventStreamCallback = { _, info, _, paths, _, _ in
             guard let info, let list = unsafeBitCast(paths, to: NSArray.self) as? [String] else { return }
             guard list.contains(where: { AppIndexWatcher.isRelevant(eventPath: $0) }) else { return }
-            Unmanaged<AppIndexWatcher>.fromOpaque(info).takeUnretainedValue().onChange()
+            Unmanaged<AppIndexWatcher>.fromOpaque(info).takeUnretainedValue().noteChange()
         }
         guard let s = FSEventStreamCreate(nil, cb, &ctx, roots as CFArray, FSEventStreamEventId(kFSEventStreamEventIdSinceNow), latency,
                                           FSEventStreamCreateFlags(kFSEventStreamCreateFlagUseCFTypes | kFSEventStreamCreateFlagNoDefer)) else { return }
@@ -159,5 +188,6 @@ public final class AppIndexWatcher: @unchecked Sendable {
     public func stop() {
         guard let s = stream else { return }
         FSEventStreamStop(s); FSEventStreamInvalidate(s); FSEventStreamRelease(s); stream = nil
+        queue.async { [pending] in pending?.cancel() }
     }
 }

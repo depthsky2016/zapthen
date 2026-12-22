@@ -53,6 +53,16 @@ enum PressImageText {
     /// 识别一张画了几个字的小图（热的时候约 0.1～0.4 秒）。只在长按右键开着、且已有屏幕录制权限（真会用到识别）时做。
     /// 日志记每次用时：超过 2 秒说明那次是冷的，用来判断间隔还能不能放宽。
     static let keepWarmInterval: TimeInterval = 600
+    /// 2026-12-22：只给近两周用过长按识图的人保温。遥测里外部用户 60 天 0 次长按识图，而保温每 10 分钟一次、本机 28 次里 13 次是冷的
+    ///（重编模型 2～142 秒，吃 CPU 和内存）。没有记录时从装上这一版起算两周，老用户不会因为升级突然变冷。
+    static let lastUsedKey = "pressImageTextLastAt"
+    static let keepWarmWindow: TimeInterval = 14 * 24 * 3600
+    static func noteUsed(now: Date = Date()) { UserDefaults.standard.set(now.timeIntervalSince1970, forKey: lastUsedKey) }
+    static func usedRecently(now: Date = Date()) -> Bool {
+        let d = UserDefaults.standard
+        if d.object(forKey: lastUsedKey) == nil { noteUsed(now: now); return true }
+        return now.timeIntervalSince1970 - d.double(forKey: lastUsedKey) <= keepWarmWindow
+    }
 
     @MainActor private static var keepWarmTimer: Timer?
 
@@ -60,7 +70,7 @@ enum PressImageText {
     @MainActor static func startKeepWarm(enabled: @escaping @MainActor () -> Bool) {
         keepWarmTimer?.invalidate()
         let fire: @MainActor () -> Void = {
-            guard enabled() else { return }
+            guard enabled(), usedRecently() else { return }
             Task.detached(priority: .utility) { await keepWarm() }
         }
         DispatchQueue.main.asyncAfter(deadline: .now() + 30) { MainActor.assumeIsolated { fire() } }

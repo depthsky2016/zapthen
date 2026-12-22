@@ -164,6 +164,8 @@ public struct PanelSearchSources {
     public var now: Date
     /// 卡 17：正在运行的 App（「关闭 微信」要用）与端口查询（「端口 3000」；同步，App 层用 lsof）
     public var runningApps: [RunningAppRef]
+    /// 2026-12-22：正在运行的 App 用到才取（只有打了「关闭 xx」才用得上，不必每次呼出面板都把全部进程问一遍）。`runningApps` 非空时以它为准
+    public var runningAppsProvider: (() -> [RunningAppRef])? = nil
     public var ownBundleID: String?
     public var ownPID: Int32
     public var portLookup: (Int) -> [PortProcess]
@@ -214,6 +216,18 @@ public struct PanelSearchSources {
 }
 
 public enum PanelSearch {
+    /// 2026-12-22：剪贴板历史 / 笔记折好的搜索键（进程里各一份，见 SearchKeys.swift）
+    static let clipKeys = SearchKeyCache<Int64>()
+    static let noteKeys = SearchKeyCache<String>()
+
+    /// 把这批剪贴板历史和笔记的搜索键先折好（预演时做）：用户敲第一个字时不用再等；顺带把已经不在列表里的旧键放掉
+    public static func warmKeys(clips: [ClipItem], notes: [ItemRecord]) {
+        clipKeys.withKeys { key in for c in clips where c.image == nil { _ = key(c.id, c.text) } }
+        clipKeys.prune(keeping: Set(clips.map(\.id)), liveCount: clips.count)
+        noteKeys.withKeys { key in for n in notes { _ = key(n.id, n.text) } }
+        noteKeys.prune(keeping: Set(notes.map(\.id)), liveCount: notes.count)
+    }
+
     /// 2026-11-18：启动后空闲时先把搜索跑一遍（拼音键、设置目录、口令表这些第一次用才建的东西），
     /// 屏幕外探针实测第一个字要 105ms、之后每个字 12ms；预热之后第一个字就和之后一样。只在主线程调，返回耗时（秒）
     @MainActor @discardableResult
@@ -448,7 +462,8 @@ public enum PanelSearch {
             case .quitApp(let name, let force):
                 let nq = Pinyin.normalizeQuery(name)
                 var matched: [(RunningAppRef, Double)] = []
-                for a in s.runningApps where ProcessPolicy.isListable(a, ownBundleID: s.ownBundleID, ownPID: s.ownPID) {
+                let running = s.runningApps.isEmpty ? (s.runningAppsProvider?() ?? []) : s.runningApps
+                for a in running where ProcessPolicy.isListable(a, ownBundleID: s.ownBundleID, ownPID: s.ownPID) {
                     if let tier = NameMatch.best(query: nq, names: a.names) { matched.append((a, tier)) }
                 }
                 if matched.isEmpty {
@@ -590,9 +605,17 @@ public enum PanelSearch {
 
         // 卡 14：笔记 / 摘录——正文或网页标题包含输入；新的在前；在剪贴板历史之前
         let needle = trimmed.lowercased()
+        let needleKey = SearchFold.key(trimmed)          // 2026-12-22：笔记和剪贴板按折好的键找子串，不再每敲一个字把每条现转一遍小写
         var notes: [Draft] = []
-        for n in s.notes where notes.count < perGroup {
-            guard n.text.lowercased().contains(needle) || (n.title?.lowercased().contains(needle) ?? false) else { continue }
+        let noteHits: [ItemRecord] = noteKeys.withKeys { key in
+            var out: [ItemRecord] = []
+            for n in s.notes where out.count < perGroup {
+                // 标题很短，现折就行，不进缓存
+                if SearchFold.contains(key(n.id, n.text), needleKey) || (n.title.map { SearchFold.contains(SearchFold.key($0), needleKey) } ?? false) { out.append(n) }
+            }
+            return out
+        }
+        for n in noteHits {
             let noteText = n.text.isEmpty ? (n.title ?? "") : n.text
             let noteSecret = SecretMask.looksSecret(noteText)
             notes.append(Draft(kind: .note, command: .note(id: n.id), title: noteSecret ? SecretMask.masked(noteText) : ClipListModel.oneLine(noteText, 60),
@@ -615,8 +638,15 @@ public enum PanelSearch {
 
         // 剪贴板历史：文字包含输入；命中敏感规则的不出现；按时间新的在前（score 同档，保持原序）
         var clips: [Draft] = []
-        for c in s.clips where clips.count < perGroup {
-            guard c.image == nil, c.text.lowercased().contains(needle), ClipPrivacy.classify(c.text) == nil else { continue }
+        let clipHits: [ClipItem] = clipKeys.withKeys { key in
+            var out: [ClipItem] = []
+            for c in s.clips where out.count < perGroup {
+                guard c.image == nil, SearchFold.contains(key(c.id, c.text), needleKey), ClipPrivacy.classify(c.text) == nil else { continue }
+                out.append(c)
+            }
+            return out
+        }
+        for c in clipHits {
             let clipSecret = SecretMask.looksSecret(c.text)
             clips.append(Draft(kind: .clip, command: .clip(id: c.id, text: c.text), title: clipSecret ? SecretMask.masked(c.text) : ClipListModel.oneLine(c.text, 60),
                                detail: ClipListModel.detail(app: c.app, at: c.timestamp, now: s.now), symbol: "clock", icon: nil, score: NameMatch.contains))

@@ -1,4 +1,5 @@
 import Foundation
+import os
 import ItemsCore
 
 /// App 内匿名事件（2026-10-22 起）。参照实现是 Twinsub 的 Telemetry.swift：
@@ -167,7 +168,8 @@ public enum TelemetryEvent: Equatable {
     /// 卡 60：启动时延。phase = ready（进程拉起 → 面板快捷键可用）/ settled（主线程第一次连续空闲 500 ms）；ms 只发分档；slowest = 最慢的启动阶段（固定枚举）。不含任何内容
     case launchTiming(phase: LaunchPhase, ms: Int, launch: LaunchKind, slowest: LaunchStep)
     /// 卡 60：叫出面板时延（长按右键 / 快捷键 → 面板可输入）。cold = 启动后第一次；stage = 读选区 / 组装 / 上屏三段里最慢的。不含任何内容
-    case panelTiming(via: EntryVia, ms: Int, cold: Bool, stage: PanelStage)
+    /// partial（2026-12-22）= 读前台 App 超过预算，面板先上屏、选中的文字和当前页后补
+    case panelTiming(via: EntryVia, ms: Int, cold: Bool, stage: PanelStage, partial: Bool = false)
     /// 卡 60：打开小工具窗口的时延。first = 本次运行第一次打开（窗口要现建）
     case toolWindowTiming(first: Bool, ms: Int)
     /// 卡 60：运行满 1 / 6 / 24 小时各记一条内存占用分档（phys_footprint）
@@ -644,7 +646,7 @@ public enum TelemetryEvent: Equatable {
         "pack_error": ["id", "ver", "kind"],
         "pack_catalog": ["ok", "count"],
         "launch_timing": ["phase", "bucket", "launch", "slowest"],
-        "panel_timing": ["via", "bucket", "cold", "stage"],
+        "panel_timing": ["via", "bucket", "cold", "stage", "partial"],
         "tool_window_timing": ["first", "bucket"],
         "memory_footprint": ["bucket", "uptime"],
         "tool_settings_open": ["via"],
@@ -814,8 +816,8 @@ public enum TelemetryEvent: Equatable {
         case .packCatalog(let ok, let count): return ["ok": ok, "count": min(max(count, 0), 99)]
         case .launchTiming(let phase, let ms, let launch, let slowest):
             return ["phase": phase.rawValue, "bucket": LatencyBucket.launch(ms: ms), "launch": launch.rawValue, "slowest": slowest.rawValue]
-        case .panelTiming(let via, let ms, let cold, let stage):
-            return ["via": via.rawValue, "bucket": LatencyBucket.panel(ms: ms), "cold": cold, "stage": stage.rawValue]
+        case .panelTiming(let via, let ms, let cold, let stage, let partial):
+            return ["via": via.rawValue, "bucket": LatencyBucket.panel(ms: ms), "cold": cold, "stage": stage.rawValue, "partial": partial]
         case .toolWindowTiming(let first, let ms): return ["first": first, "bucket": LatencyBucket.panel(ms: ms)]
         case .memoryFootprint(let mb, let uptime): return ["bucket": LatencyBucket.memory(mb: mb), "uptime": uptime.rawValue]
         case .webPanelAdd(let from): return ["from": from.rawValue]
@@ -1016,7 +1018,12 @@ public final class Telemetry: @unchecked Sendable {
     /// App 版本（本机「用过什么」记账用）；App 入口设一次，单测不设就不记
     public var currentVersion: String?
 
+    /// 2026-12-22：随手面板预演正在进行（主线程上同步的一小段）。这段时间里主线程上来的事件一律不记、也不记「用过哪些能力」：
+    /// 预演没有人看，不能算成一次使用。真有事件撞上来会写一行日志，好知道是哪条。别的线程上的事件不受影响
+    public static let rehearsing = OSAllocatedUnfairLock(initialState: false)
+
     public func track(_ event: TelemetryEvent) {
+        if Thread.isMainThread, Self.rehearsing.withLock({ $0 }) { Log.info("telemetry", "预演期间不记 \(event.name)"); return }
         // 0.29.0：本机记账「用过哪些能力」，不管遥测开没开；自然用到本次更新的功能时补发一条 whats_new tried
         if let v = currentVersion { for extra in FeatureUse(defaults: defaults).observe(event, current: v) { track(extra) } }
         guard enabled, let sink, admitInvoke(event) else { return }

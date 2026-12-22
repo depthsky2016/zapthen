@@ -112,6 +112,47 @@ public enum ProcessClock {
         return Date(timeIntervalSince1970: TimeInterval(t.tv_sec) + TimeInterval(t.tv_usec) / 1_000_000)
     }
 
+    /// 2026-12-22：本进程到此刻累计用了多少 CPU（纳秒）、执行了多少条指令、多少个时钟周期、从磁盘读回多少页、其中多少 CPU 时间在性能核上。
+    /// 两次相减就知道一段活儿是「CPU 跑得慢」（指令数一样、周期一样、时间长 = 被放在能效核 / 降频），「多干了活」（指令数多），
+    /// 还是「在等」（CPU 时间远小于墙钟 = 等磁盘读页、等别的进程）。只是本进程的计数器，不含任何内容
+    public struct Usage: Sendable {
+        public var cpuNanos: UInt64 = 0, pCoreNanos: UInt64 = 0, instructions: UInt64 = 0, cycles: UInt64 = 0, pageins: UInt64 = 0
+        public func since(_ a: Usage) -> Usage {
+            Usage(cpuNanos: cpuNanos &- a.cpuNanos, pCoreNanos: pCoreNanos &- a.pCoreNanos, instructions: instructions &- a.instructions, cycles: cycles &- a.cycles, pageins: pageins &- a.pageins)
+        }
+        /// 「CPU=12ms 性能核=90% 指令=38M 周期=21M 读页=0」
+        public var summary: String {
+            let cpuMs = Double(cpuNanos) / 1e6
+            let share = cpuNanos > 0 ? Int((Double(pCoreNanos) / Double(cpuNanos) * 100).rounded()) : 0
+            return "CPU=\(Int(cpuMs.rounded()))ms 性能核=\(share)% 指令=\(instructions / 1_000_000)M 周期=\(cycles / 1_000_000)M 读页=\(pageins)"
+        }
+    }
+    public static func usage() -> Usage? {
+        var info = rusage_info_v6()
+        let kr = withUnsafeMutablePointer(to: &info) {
+            $0.withMemoryRebound(to: rusage_info_t?.self, capacity: 1) { proc_pid_rusage(getpid(), RUSAGE_INFO_V6, $0) }
+        }
+        guard kr == 0 else { return nil }
+        var tb = mach_timebase_info_data_t()
+        mach_timebase_info(&tb)
+        func ns(_ t: UInt64) -> UInt64 { tb.denom == 0 ? t : t &* UInt64(tb.numer) / UInt64(tb.denom) }
+        return Usage(cpuNanos: ns(info.ri_user_time &+ info.ri_system_time), pCoreNanos: ns(info.ri_user_ptime &+ info.ri_system_ptime),
+                     instructions: info.ri_instructions, cycles: info.ri_cycles, pageins: info.ri_pageins)
+    }
+
+    /// 2026-12-22：系统此刻有没有把本进程「压着跑」（App Nap：没有可见窗口的后台 App 会被降 CPU 优先级、定时器被推迟）。
+    /// 返回「压着/降CPU/推迟定时器」三个 0 或非 0 的数，读不到返回 "?"。只读自己这个进程的调度状态，不含任何内容；写进面板耗时那行日志，用来判断慢是不是被压出来的
+    public static func suppression() -> String {
+        var buf = [integer_t](repeating: 0, count: 16)
+        var count = mach_msg_type_number_t(16)
+        var getDefault: boolean_t = 0
+        let kr = buf.withUnsafeMutableBufferPointer { p in
+            task_policy_get(mach_task_self_, task_policy_flavor_t(3) /* TASK_SUPPRESSION_POLICY */, p.baseAddress, &count, &getDefault)
+        }
+        guard kr == KERN_SUCCESS else { return "?" }
+        return "\(buf[0])/\(buf[1])/\(buf[2])"
+    }
+
     /// 进程的物理内存占用（MB），和活动监视器「内存」列同一口径（`phys_footprint`）；读不到返回 nil
     public static func footprintMB() -> Int? {
         var info = task_vm_info_data_t()

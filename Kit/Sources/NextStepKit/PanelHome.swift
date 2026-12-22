@@ -1,4 +1,5 @@
 import SwiftUI
+import os
 import AppKit
 import Combine
 
@@ -43,9 +44,15 @@ public final class PanelHomeModel: ObservableObject {
     /// 输入为空时按下数字，等多久看有没有下一个字符：有就是在打算式（12*3+4），没有才直选
     public static let digitHold: TimeInterval = 0.22
 
+    /// 2026-12-22：这次呼出之后用户动过它没有（打过字、按过键）。读前台 App 慢的时候面板先上屏，读完要不要把内容换成补全后的那份，
+    /// 就看这个：动过就不换，免得行在手底下挪位置。预填不算动过。
+    public private(set) var touched = false
+    private var prefilling = false
+
     @Published public var query: String = "" {
         didSet {
             guard query != oldValue else { return }
+            if !prefilling { touched = true }
             confirming = nil
             gridCursor = nil
             expandedResult = nil
@@ -187,7 +194,11 @@ public final class PanelHomeModel: ObservableObject {
     public var appIconPath: (String) -> String? = { _ in nil }
     private var entrySub: AnyCancellable?
 
+    /// 2026-12-22：此刻还活着几个首页模型。预演每分钟建一个、用完就该放掉；这个数要是一直涨，就是哪里把它留住了（预演日志里写出来）
+    public static var liveCount: Int { liveCounter.withLock { $0 } }
+    private static let liveCounter = OSAllocatedUnfairLock(initialState: 0)
     public init(entry: EntryModel, chips: [AppChip] = [], sources: PanelSearchSources = PanelSearchSources()) {
+        Self.liveCounter.withLock { $0 += 1 }
         self.entry = entry; self.chips = chips; self.sources = sources
         self.pinned = entry.rows.compactMap { if case .pinned(let e) = $0.command { e } else { nil } }
         // 展开 / 收起会改面板高度：转发给面板控制器（它只订阅 home 的变化）
@@ -199,7 +210,10 @@ public final class PanelHomeModel: ObservableObject {
         }
     }
 
-    deinit { if let o = pinObserver { NotificationCenter.default.removeObserver(o) } }
+    deinit {
+        Self.liveCounter.withLock { $0 -= 1 }
+        if let o = pinObserver { NotificationCenter.default.removeObserver(o) }
+    }
 
     // MARK: 0.29.0 首页那一行提示：这次更新 / 场景提示 / 新装第一周的试试
 
@@ -289,7 +303,9 @@ public final class PanelHomeModel: ObservableObject {
     /// 卡 15：⌥空格唤起时预填刚复制的字；输入框拿到焦点后全选，打字即覆盖
     public func prefill(_ text: String) {
         prefilled = true
+        prefilling = true
         query = text
+        prefilling = false
     }
 
     // MARK: 0.48.0（卡 50）范围与胶囊（0.49.0 卡 51：入口挪到首页网格，搜索框里只在范围里才有一个带 × 的胶囊）
@@ -908,6 +924,7 @@ public final class PanelHomeModel: ObservableObject {
     /// 规则：输入框为空时 1–9 直选 ③④ 的行；一旦输入了字，数字进输入框，直选改为 ⌘1–9；↑↓ 移动高亮，回车执行；
     /// Esc 先清空输入、再按一次关面板；输入法组字中（composing）所有按键都交给输入法。
     public func handle(_ k: HomeKey) -> Bool {
+        touched = true
         if k.composing { return false }
         if pendingDigit != nil {
             if k.keyCode == 53 { cancelPendingDigit() } else { flushPendingDigit() }
