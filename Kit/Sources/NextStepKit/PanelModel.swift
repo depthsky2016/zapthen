@@ -181,6 +181,15 @@ public final class AskModel: ObservableObject {
 
     public func cancel() { task?.cancel(); isStreaming = false }
 
+    /// 要不要一直留在屏幕上（点外面不关、新的小条和快捷键也不顶掉它）。
+    /// 「问一下」是对话，常要回源 App 复制东西，留着；翻译看一眼就走，追问过或追问框里打了字才算对话。
+    /// 出错了没有可回头看的内容，不留。
+    public var staysOpen: Bool {
+        guard errorText == nil else { return false }
+        return kind == .ask || turns.contains { $0.role == "user" }
+            || !followUp.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
     public var lastAnswer: String { turns.last(where: { $0.role == "assistant" })?.text ?? "" }
 
     /// 整段对话，复制 / 存档用

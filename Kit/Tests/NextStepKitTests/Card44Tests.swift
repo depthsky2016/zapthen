@@ -38,10 +38,33 @@ final class Card44Tests: XCTestCase {
     func testPanelKeepsItsTwoExceptions() {
         XCTAssertTrue(OutsideClick.panelClosesOnOutside(mode: .home, aiGenerating: false))
         XCTAssertTrue(OutsideClick.panelClosesOnOutside(mode: .list, aiGenerating: false))
-        XCTAssertFalse(OutsideClick.panelClosesOnOutside(mode: .ask(.ask), aiGenerating: false), "对话模式只有 Esc / ✕ 才关")
-        XCTAssertTrue(OutsideClick.panelClosesOnOutside(mode: .ask(.translate), aiGenerating: false, askFailed: true), "对话出错：点外面可以关")
+        XCTAssertFalse(OutsideClick.panelClosesOnOutside(mode: .ask(.ask), aiGenerating: false, askStaysOpen: true), "对话模式只有 Esc / ✕ 才关")
+        XCTAssertTrue(OutsideClick.panelClosesOnOutside(mode: .ask(.translate), aiGenerating: false, askStaysOpen: false), "没追问过的翻译：点外面可以关")
         XCTAssertFalse(OutsideClick.panelClosesOnOutside(mode: .ai, aiGenerating: true), "AI 生成中只有 Esc 能取消")
         XCTAssertTrue(OutsideClick.panelClosesOnOutside(mode: .ai, aiGenerating: false), "AI 生成完了：点外面可以关")
+    }
+
+    @MainActor
+    func testOnlyConversationsStayOpen() async throws {
+        let translate = AskModel(kind: .translate, client: FakeStreamer(pieces: ["你好"]), initialMessages: [])
+        XCTAssertFalse(translate.staysOpen, "翻译刚弹出：点外面就关")
+        translate.start()
+        while translate.isStreaming { try await Task.sleep(for: .milliseconds(5)) }
+        XCTAssertEqual(translate.lastAnswer, "你好")
+        XCTAssertFalse(translate.staysOpen, "翻译出了结果、没追问：点外面就关")
+        translate.followUp = "  "
+        XCTAssertFalse(translate.staysOpen, "追问框里只有空格不算")
+        translate.followUp = "换个说法"
+        XCTAssertTrue(translate.staysOpen, "追问打到一半：不关，免得丢字")
+        translate.sendFollowUp()
+        XCTAssertTrue(translate.staysOpen, "追问过 = 对话")
+        translate.cancel()
+
+        XCTAssertTrue(AskModel(kind: .ask, client: FakeStreamer(pieces: ["x"]), initialMessages: []).staysOpen, "问一下照旧留着")
+        let failed = AskModel(kind: .ask, client: FakeStreamer(pieces: [], failure: LLMError.noAPIKey), initialMessages: [])
+        failed.start()
+        while failed.isStreaming { try await Task.sleep(for: .milliseconds(5)) }
+        XCTAssertFalse(failed.staysOpen, "对话出错：点外面可以关")
     }
 
     func testMonitorEmitsSampleOnMouseUpOnly() {

@@ -210,7 +210,7 @@ public final class PanelController {
         }, onClick: { [weak self] sample in
             guard let self, let model = self.model else { return }
             let generating = model.aiResult?.isGenerating == true || model.aiResult?.refining == true
-            guard OutsideClick.panelClosesOnOutside(mode: model.mode, aiGenerating: generating, askFailed: model.ask?.errorText != nil) else { return }
+            guard OutsideClick.panelClosesOnOutside(mode: model.mode, aiGenerating: generating, askStaysOpen: model.ask?.staysOpen == true) else { return }
             if OutsideClick.shouldDismiss(sample, protected: [self.panel.frame]) { self.close(reason: "outside-click") }
         })
         monitor.start()

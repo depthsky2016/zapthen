@@ -157,9 +157,9 @@ final class AppController {
 
     // MARK: 选中小条
 
-    /// 小条是否能弹：「问一下」对话进行中不打断
+    /// 小条是否能弹：对话进行中不打断（没追问过的翻译不算对话，新的小条直接顶掉它）
     var barAllowed: Bool {
-        if panel.isVisible, case .ask? = panel.model?.mode { return false }
+        if panel.isVisible, case .ask? = panel.model?.mode, panel.model?.ask?.staysOpen == true { return false }
         return true
     }
 

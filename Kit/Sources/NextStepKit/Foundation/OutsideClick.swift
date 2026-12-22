@@ -56,9 +56,9 @@ public enum OutsideClick {
         return true
     }
 
-    /// 随手面板里点外面的两个例外照旧：对话模式（用户常要回源 App 复制东西）、AI 生成中（只有 Esc 能取消）
-    public static func panelClosesOnOutside(mode: PanelMode, aiGenerating: Bool, askFailed: Bool = false) -> Bool {
-        if case .ask = mode { return askFailed }          // 对话出错了就没有要回头复制的内容，点外面也能关，免得报错窗口置顶关不掉
+    /// 随手面板里点外面的两个例外：进行中的对话（`AskModel.staysOpen`，没追问过的翻译不算）、AI 生成中（只有 Esc 能取消）
+    public static func panelClosesOnOutside(mode: PanelMode, aiGenerating: Bool, askStaysOpen: Bool = false) -> Bool {
+        if case .ask = mode { return !askStaysOpen }
         if case .ai = mode, aiGenerating { return false }
         return true
     }
