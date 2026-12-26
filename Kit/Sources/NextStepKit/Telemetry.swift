@@ -364,7 +364,7 @@ public enum TelemetryEvent: Equatable {
     public enum ToolHistorySource: String, Sendable { case panelRecent = "panel_recent", panelFavorite = "panel_favorite", windowMenu = "window_menu" }
     public enum TimerKind: String, Sendable, CaseIterable, Codable { case countdown, stopwatch, pomodoro }
     public enum RandomKind: String, Sendable, CaseIterable { case number, coin, dice, draw }
-    public enum LibraryAction: String { case paste, copy, toNote = "to_note", toSnippet = "to_snippet", pin, delete }
+    public enum LibraryAction: String { case paste, copy, toNote = "to_note", toSnippet = "to_snippet", pin, delete, tag }
     public enum ClipImageResult: String { case saved, tooLarge = "too_large", skippedShotbox = "skipped_shotbox", skippedPrivate = "skipped_private", dedup }
     public enum McpResult: String { case ok, disabled, error }
     public enum EntryVia: String { case right, hotkey }
@@ -408,7 +408,7 @@ public enum TelemetryEvent: Equatable {
             }
         }
     }
-    public enum SettingField: String { case bar, login, autoUpdate, language, translateEngine, clipHistory, clipRetention, rightPress, excerptFormat, linkClean, panelHotkey, snippetExpand, searchEngine, sync, screenshot, toolHistory, homeApps, homeClip, homePage, homeRecent, whatsNewTips, aiFree }
+    public enum SettingField: String { case bar, login, autoUpdate, language, translateEngine, clipHistory, clipRetention, rightPress, excerptFormat, linkClean, panelHotkey, snippetExpand, searchEngine, sync, screenshot, toolHistory, homeApps, homeClip, homePage, homeRecent, whatsNewTips, aiFree, fallbackPlacement, fallbackList, menuList, clipTags }
     public enum UpdateResult: String { case found, none, error }
     /// 0.59：Sparkle 更新检查失败的原因类别。只发枚举，不带错误文字、网址、域名或版本
     public enum BarQuietChange: String, Sendable { case auto, undo, restore }
@@ -781,7 +781,7 @@ public enum TelemetryEvent: Equatable {
         case .netQuery(let kind): return ["kind": ["myip", "ip", "domain", "dns", "cert", "ping", "port", "http", "subnet", "watch"].contains(kind) ? kind : "other"]
         case .netWatch(let bucket): return ["count_bucket": ["0", "1-3", "4-10", "10+"].contains(bucket) ? bucket : "other"]
         case .searchZero(let source): return ["source": SearchSourceCategory(rawValue: source) != nil ? source : "other"]
-        case .searchFallback(let kind): return ["kind": ["note", "todo", "search", "ask", "flomo"].contains(kind) ? kind : "other"]
+        case .searchFallback(let kind): return ["kind": ["note", "todo", "search", "ask", "flomo", "site"].contains(kind) ? kind : "other"]
         case .searchSource(let source, let state): return ["source": SearchSourceCategory(rawValue: source) != nil ? source : "other", "state": ["on", "off", "grid", "command", "prefix", "summary"].contains(state) ? state : "off"]
         case .dailyAction(let action): return ["action": ["known", "next", "copy", "save"].contains(action) ? action : "other"]
         case .quoteWatchlistSize(let bucket): return ["bucket": ["0", "1-5", "6-10", "11-20", "20+"].contains(bucket) ? bucket : "other"]
@@ -949,6 +949,9 @@ public enum TelemetryEvent: Equatable {
         case .excerptFormat: return ExcerptFormat(rawValue: v) != nil ? v : "other"
         case .translateEngine: return slug(v)
         case .searchEngine: return SearchEngine(rawValue: v) != nil ? v : "other"
+        // 0.71.0：备用搜索 / 菜单栏下拉 / 剪贴板标签：只记「做了哪种改动」，不记名字、网址和条数
+        case .fallbackPlacement: return FallbackPlacement(rawValue: v) != nil ? v : "other"
+        case .fallbackList, .menuList, .clipTags: return ["added", "edited", "removed", "sorted", "on", "off", "reset"].contains(v) ? v : "other"
         /// 0.59.0：保留期只放行四个固定档位，不把用户设置里的任意字符串带进遥测
         case .clipRetention: return ClipRetention(rawValue: v) != nil ? v : "other"
         }

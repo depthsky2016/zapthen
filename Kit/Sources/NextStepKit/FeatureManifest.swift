@@ -205,6 +205,10 @@ public enum FeatureManifest {
             // —— 0.53.0
             .init("health-stage", "0.54.0", 3, L("健康提醒改到屏幕上方"), try: .setting(.health, focus: nil), usage: .health),
             .init("packs-salary", "0.53.0", 3, L("打「赚了多少」看今天赚了多少钱"), try: .panel(L("赚了多少")), marks: [NewMark(ToolPlugin.packs.rawValue, .tools)]),
+            // —— 0.71.0
+            .init("fallback-search", "0.71.0", 3, L("搜不到时去哪搜，自己排：百度、淘宝、B 站都能加"), try: .setting(.panel, focus: SettingsFocus.fallbackGroup), marks: [NewMark(SettingsFocus.fallbackGroup, .panel)]),
+            .init("menu-list", "0.71.0", 3, L("菜单栏下拉里放什么、怎么排，自己定"), try: .setting(.menubar, focus: SettingsFocus.menuGroup), marks: [NewMark(SettingsFocus.menuGroup, .menubar)]),
+            .init("clip-tags", "0.71.0", 3, L("给剪贴板记录加标签分组，加了就一直留着"), try: .setting(.clipboard, focus: SettingsFocus.clipTags), marks: [NewMark(SettingsFocus.clipTags, .clipboard)]),
             // 场景提示（不进「这次更新」）：不在输入框里按住右键叫出面板时，告诉用户输入框里怎么直接贴；之后另一天再建议固定「剪贴板」
             .init("tip-paste-in-field", "0.32.0", 1, L("在输入框里按住右键可以直接贴"), try: .none, trigger: .clipNoInput, usage: .clipList, tipOnly: true),
             .init("tip-pin-clip", "0.32.0", 1, L("把「剪贴板」固定到常驻快捷方式，发东西更快"), try: .pinClip, trigger: .clipNoInput, usage: .clipSend, tipOnly: true),

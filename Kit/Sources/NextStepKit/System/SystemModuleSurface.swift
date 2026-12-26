@@ -112,6 +112,11 @@ extension SystemModule {
         menus.register(MenuSection(id: "system-switches", slot: .system, order: 0, plugin: .systemSwitch, maxLines: MenuSectionRegistry.hardMaxLines, lines: { [weak self] in
             self?.switchLines() ?? []
         }))
+        // 测速的进度 / 结果：单独一节，不随开关名单走
+        menus.register(MenuSection(id: "system-speedtest", slot: .system, order: 1, plugin: .systemSwitch, maxLines: 1, lines: { [weak self] in
+            guard let self, self.settings.isOn(.speedtest), let t = self.runner.text(at: self.now()) else { return [] }
+            return [.info(t)]
+        }))
         // 读数节：网速 / CPU / 内存（至多 3 行）、世界时钟（一行）
         menus.register(MenuSection(id: "system-readouts", slot: .readout, order: 20, plugin: .systemReadout, maxLines: 3,
                                    isVisible: { [weak self] in !(self?.meterMenuLines().isEmpty ?? true) },
@@ -121,33 +126,37 @@ extension SystemModule {
                                    lines: { [weak self] in self?.timeMenuLines() ?? [] }))
     }
 
-    func switchLines() -> [MenuLine] {
-        guard let port else { return [] }
-        refreshDevices()
-        var out: [MenuLine] = []
-        if settings.isOn(.output), !devices.filter(\.isOutput).isEmpty {
+    /// 菜单里有自己样子的几个系统开关（子菜单、跟着状态变的字）
+    nonisolated public static let menuKinds: [SystemToggleKind] = [.output, .micMute, .dark, .hideDesktop]
+    nonisolated public static let switchSectionID = "system-switches"
+
+    func switchLines() -> [MenuLine] { Self.menuKinds.compactMap(menuLine) }
+
+    /// 0.71.0：某一个系统开关在菜单里的那一行；此刻不该出现（没加载、关掉了、没有设备）返回 nil
+    public func menuLine(_ kind: SystemToggleKind) -> MenuLine? {
+        guard let port, loaded(.systemSwitch), settings.isOn(kind) else { return nil }
+        switch kind {
+        case .output:
+            refreshDevices()
+            guard !devices.filter(\.isOutput).isEmpty else { return nil }
             let cur = port.defaultDevice(input: false)
             let subs = devices.filter(\.isOutput).map { d in MenuLine(title: d.name, checked: d.id == cur) { [weak self] in self?.setDevice(uid: d.uid, input: false) } }
-            out.append(MenuLine(title: L("输出设备"), symbol: "hifispeaker", submenu: subs))
             shownOnce("menu")
-        }
-        if settings.isOn(.micMute), let mic, mic.canMute() {
+            return MenuLine(title: L("输出设备"), symbol: "hifispeaker", submenu: subs)
+        case .micMute:
+            guard let mic, mic.canMute() else { return nil }
             let muted = mic.isMuted()
-            out.append(MenuLine(title: muted ? L("取消麦克风静音") : L("麦克风静音"), symbol: muted ? "mic" : "mic.slash") { [weak self] in self?.toggleMic() })
-        }
-        if settings.isOn(.dark) {
+            return MenuLine(title: muted ? L("取消麦克风静音") : L("麦克风静音"), symbol: muted ? "mic" : "mic.slash") { [weak self] in self?.toggleMic() }
+        case .dark:
             let denied = permissions.state(.automation) == .denied
             let t = port.isDark() ? L("切到浅色模式") : L("切到深色模式")
-            out.append(denied ? MenuLine(title: t, symbol: "circle.lefthalf.filled", dimmed: true) { [weak self] in self?.commands.run(commandID: "system.authsettings", via: .menu, payload: OptionalAuthKind.automation.rawValue) }
-                              : MenuLine(title: t, symbol: "circle.lefthalf.filled") { [weak self] in self?.toggleDark() })
+            return denied ? MenuLine(title: t, symbol: "circle.lefthalf.filled", dimmed: true) { [weak self] in self?.commands.run(commandID: "system.authsettings", via: .menu, payload: OptionalAuthKind.automation.rawValue) }
+                          : MenuLine(title: t, symbol: "circle.lefthalf.filled") { [weak self] in self?.toggleDark() }
+        case .hideDesktop:
+            guard let finder else { return nil }
+            return MenuLine(title: finder.isActive(.hideDesktop) ? L("显示桌面图标") : L("隐藏桌面图标"), symbol: "menubar.dock.rectangle") { [weak self] in self?.toggleFinder(.hideDesktop) }
+        default: return nil
         }
-        if settings.isOn(.hideDesktop), let finder {
-            out.append(MenuLine(title: finder.isActive(.hideDesktop) ? L("显示桌面图标") : L("隐藏桌面图标"), symbol: "menubar.dock.rectangle") { [weak self] in self?.toggleFinder(.hideDesktop) })
-        }
-        if settings.isOn(.speedtest), let t = runner.text(at: now()) {
-            out.append(MenuLine(title: t, role: .info))
-        }
-        return out
     }
 
     /// 菜单里的读数：只有设置里勾了「进下拉」的。点一下用面板打开同一个读数的口令（不用灰色只读行，免得读数看着像不可用）

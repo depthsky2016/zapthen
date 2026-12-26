@@ -136,7 +136,7 @@ final class Card29Tests: XCTestCase {
         for e in all {
             XCTAssertFalse(e.text.isEmpty, e.id)
             XCTAssertTrue((1...3).contains(e.importance), e.id)
-            XCTAssertFalse(AppVersion.less("0.56.0", e.version), "\(e.id) 的版本不能比当前还新")   // 0.42.0：每日一点卡的清单条目版本是 0.42.0（0.41.0 文本取色钉住、0.40.0 系统包、0.39.0 网站面板、0.38.0 行情）（project.yml 的版本号由 0.42 统一改）
+            XCTAssertFalse(AppVersion.less("0.71.0", e.version), "\(e.id) 的版本不能比当前还新")   // 0.42.0：每日一点卡的清单条目版本是 0.42.0（0.41.0 文本取色钉住、0.40.0 系统包、0.39.0 网站面板、0.38.0 行情）（project.yml 的版本号由 0.42 统一改）
             XCTAssertFalse(AppVersion.less(e.version, "0.17.0"), "\(e.id) 清单从 0.17.0 起")
             XCTAssertLessThanOrEqual(e.text.count, 32, "\(e.id) 一句话要放得进首页一行")
         }
@@ -168,11 +168,12 @@ final class Card29Tests: XCTestCase {
         for e in FeatureManifest.all {
             if case .setting(let page, let focus) = e.tryAction, let focus {
                 let plugin = ToolPlugin(rawValue: focus)
-                let known: Set<String> = [SettingsFocus.pinnedGroup, SettingsFocus.shortcutsOverview, SettingsFocus.whatsNewTips, SettingsFocus.releaseNotes]
+                let known: Set<String> = [SettingsFocus.pinnedGroup, SettingsFocus.shortcutsOverview, SettingsFocus.whatsNewTips, SettingsFocus.releaseNotes,
+                                          SettingsFocus.fallbackGroup, SettingsFocus.menuGroup, SettingsFocus.clipTags]
                 XCTAssertTrue(plugin != nil || known.contains(focus), "\(e.id) 跳转锚点 \(focus) 不认识")
                 if let plugin { XCTAssertEqual(page, plugin.ownSettingsPage ?? .tools, e.id) }
             }
-            for m in e.marks { XCTAssertTrue(ToolPlugin(rawValue: m.id) != nil || m.page == .general || m.page == .shortcuts || m.id == SettingsFocus.pinnedGroup || m.id == SettingsFocus.shelfGroup || m.id == SettingsFocus.searchSources, "\(e.id) 的标记 \(m.id)") }
+            for m in e.marks { XCTAssertTrue(ToolPlugin(rawValue: m.id) != nil || m.page == .general || m.page == .shortcuts || m.id == SettingsFocus.pinnedGroup || [SettingsFocus.fallbackGroup, SettingsFocus.menuGroup, SettingsFocus.clipTags].contains(m.id) || m.id == SettingsFocus.shelfGroup || m.id == SettingsFocus.searchSources, "\(e.id) 的标记 \(m.id)") }
         }
         for t in TipTrigger.allCases { XCTAssertTrue(FeatureManifest.all.contains { $0.trigger == t }, "场景 \(t) 至少接一个功能") }
         XCTAssertGreaterThanOrEqual(Set(FeatureManifest.all.compactMap(\.trigger)).count, 3, "场景提示至少接三个")

@@ -48,7 +48,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let sectionAnchor = NSMenuItem.separator()
     /// 0.37.0：读数节 / 健康节排到原有菜单项上面后，它们后面自带分隔线；这一条（原来分隔横幅和原有菜单项的）在有节时隐藏，免得两条线叠在一起
     private let topSeparator = NSMenuItem.separator()
-    private let menuSections = MenuSectionHost()
+    /// 0.71.0：能点的那几行由用户在设置 → 菜单栏 → 下拉菜单里排（MenuListHost）；系统开关也在那份名单里，不再单独成一节
+    private lazy var menuSections = MenuSectionHost(excluding: [SystemModule.switchSectionID], reserved: { SystemModule.menuKinds.filter { SystemModule.shared.menuLine($0) != nil }.count })
+    private lazy var menuList = MenuListHost(special: { [weak self] in self?.menuItem(for: $0) ?? .hidden }, open: { [weak self] in self?.controller.openPinned($0) })
     /// 长按右键因系统反复判超时被自动关掉时显示（卡 09）
     private let pressPausedItem = NSMenuItem(title: "", action: #selector(openSettings), keyEquivalent: "")
     private let menu = NSMenu()
@@ -926,13 +928,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         sectionAnchor.isHidden = true
         menu.addItem(sectionAnchor)           // 分节（读数 / 健康等）插在这个锚点后面，排在原有菜单项上面，见 registerMenuSections
         menu.addItem(topSeparator)
-        for item in [panelItem, clipListItem, newNoteItem, toolsItem, screenshotItem] { item.target = self; menu.addItem(item) }
-        menu.addItem(keepAwakeItem)
-        menu.addItem(.separator())
-        barToggleItem.target = self
-        menu.addItem(barToggleItem)
-        pauseItem.target = self
-        menu.addItem(pauseItem)
+        // 中间能点的几行（面板、粘贴列表、系统开关、小条…）每次展开前由 menuList 插进来
+        for item in [panelItem, clipListItem, newNoteItem, toolsItem, screenshotItem, barToggleItem, pauseItem] { item.target = self }
         axItem.target = self
         menu.addItem(axItem)
         libraryItem.title = L("剪贴板与笔记")
@@ -989,18 +986,35 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         toolsItem.title = L("小工具")
         newNoteItem.title = L("新建笔记")
         // 0.22.0：截图只在设置里打开后才出现在菜单栏
-        screenshotItem.isHidden = !settings.screenshotEnabled
         screenshotItem.title = center.spec(ShortcutID.screenshot).map { L("截图　%@", $0.display) } ?? L("截图")
         // 0.24.0：防休眠只在加载了「防休眠」小工具后才出现在菜单栏（开着时还有单独的杯子）
         let awake = ToolPluginStore().isEnabled(.keepAwake)
-        keepAwakeItem.isHidden = !awake
         if awake {
             keepAwakeItem.title = controller.keepAwakeController.isOn ? L("防休眠：开着") : L("防休眠")
             keepAwakeItem.submenu = KeepAwakeController.menu(target: controller.keepAwakeController, on: controller.keepAwakeController.isOn)
         }
         menuSections.refresh(in: menu, after: sectionAnchor, trailingSeparators: true)
-        topSeparator.isHidden = menuSections.hasInserted
+        // 上面什么横幅都没有、或已经有分节自带的线时，不画这条
+        topSeparator.isHidden = menuSections.hasInserted || [updateAvailableItem, whatsNewItem, pressPausedItem, popclipWarn].allSatisfy(\.isHidden)
+        menuList.refresh(in: menu, after: topSeparator)
         refreshLegacySecretsItem()
+    }
+
+    /// 名单里有自己样子的几行：现成的菜单项（打勾、子菜单、已暂停到几点）和系统开关
+    private func menuItem(for id: String) -> MenuListHost.Special {
+        switch id {
+        case ShortcutID.panel: return .item(panelItem)
+        case ShortcutID.clip: return .item(clipListItem)
+        case ShortcutID.newNote: return .item(newNoteItem)
+        case ShortcutID.openTools: return .item(toolsItem)
+        case ShortcutID.screenshot: return settings.screenshotEnabled ? .item(screenshotItem) : .hidden
+        case ShortcutID.keepAwake: return ToolPluginStore().isEnabled(.keepAwake) ? .item(keepAwakeItem) : .hidden
+        case MenuListStore.barToggle: return .item(barToggleItem)
+        case MenuListStore.barPause: return .item(pauseItem)
+        default:
+            guard let k = SystemModule.menuKinds.first(where: { $0.commandID == id }) else { return .none }
+            return SystemModule.shared.menuLine(k).map { .line($0) } ?? .hidden
+        }
     }
 
     /// 「通用 → 高级 → 诊断」里那一行：累计弹出与漏弹（原先在菜单栏里）

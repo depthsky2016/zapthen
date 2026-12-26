@@ -270,10 +270,17 @@ struct PinnedEntryEditor: View {
     let cancel: () -> Void
 
     private let initialQuery: String
+    /// 0.71.0：菜单栏下拉的「添加」也用这一页：换标题、不带快捷键、已经有的按那边的名单算
+    private let title: String?
+    private let allowsHotkey: Bool
+    private let taken: Set<String>?
+    private let takenLabel: String?
 
-    init(initial: PinnedEntry? = nil, hotkey: HotKeySpec? = nil, startKind: PinnedEntry.Kind? = nil, featureQuery: String = "", save: @escaping (PinnedEntry, HotKeySpec?) -> Void, cancel: @escaping () -> Void) {
+    init(initial: PinnedEntry? = nil, hotkey: HotKeySpec? = nil, startKind: PinnedEntry.Kind? = nil, featureQuery: String = "", title: String? = nil, allowsHotkey: Bool = true,
+         taken: Set<String>? = nil, takenLabel: String? = nil, save: @escaping (PinnedEntry, HotKeySpec?) -> Void, cancel: @escaping () -> Void) {
         _kind = State(initialValue: initial?.kind ?? startKind ?? .url)
         initialQuery = featureQuery
+        self.title = title; self.allowsHotkey = allowsHotkey; self.taken = taken; self.takenLabel = takenLabel
         _name = State(initialValue: initial?.name ?? "")
         _value = State(initialValue: initial?.value ?? "")
         _entryID = State(initialValue: initial?.id ?? UUID().uuidString)
@@ -290,7 +297,7 @@ struct PinnedEntryEditor: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: ZSpace.s4) {
-            Text(editing ? L("编辑常驻快捷方式") : L("添加常驻快捷方式")).font(.system(size: ZSize.row, weight: .semibold))
+            Text(title ?? (editing ? L("编辑常驻快捷方式") : L("添加常驻快捷方式"))).font(.system(size: ZSize.row, weight: .semibold))
             Picker("", selection: $kind) {
                 ForEach(PinnedEntry.Kind.allCases, id: \.self) { Text(PinnedRow.kindLabel($0)).tag($0) }
             }
@@ -307,14 +314,14 @@ struct PinnedEntryEditor: View {
             case .shortcut:
                 TextField(L("快捷指令名称"), text: $value).textFieldStyle(.roundedBorder)
             case .feature:
-                PinnedFeaturePicker(selected: value, taken: takenFeatures, initialQuery: initialQuery) { c in
+                PinnedFeaturePicker(selected: value, taken: taken ?? takenFeatures, takenLabel: takenLabel ?? L("已固定"), initialQuery: initialQuery) { c in
                     let auto = PinnedFeature.liveName(value)
                     value = c.id
                     if name.trimmingCharacters(in: .whitespaces).isEmpty || name == auto { name = PinnedFeature.name(c) }
                 }
             }
-            SettingsCard {
-                ShortcutRecorderRow(id: ShortcutID.pinned(entryID), title: L("这一项的快捷键"), draft: $hotkey)
+            if allowsHotkey {
+                SettingsCard { ShortcutRecorderRow(id: ShortcutID.pinned(entryID), title: L("这一项的快捷键"), draft: $hotkey) }
             }
             HStack {
                 Spacer()
@@ -345,13 +352,14 @@ struct PinnedEntryEditor: View {
 struct PinnedFeaturePicker: View {
     let selected: String
     let taken: Set<String>
+    var takenLabel = L("已固定")
     var initialQuery = ""
     let choose: (ShortcutCommand) -> Void
     @State private var query: String
     @ObservedObject private var lang = LanguageStore.shared
 
-    init(selected: String, taken: Set<String>, initialQuery: String = "", choose: @escaping (ShortcutCommand) -> Void) {
-        self.selected = selected; self.taken = taken; self.initialQuery = initialQuery; self.choose = choose
+    init(selected: String, taken: Set<String>, takenLabel: String = L("已固定"), initialQuery: String = "", choose: @escaping (ShortcutCommand) -> Void) {
+        self.selected = selected; self.taken = taken; self.takenLabel = takenLabel; self.initialQuery = initialQuery; self.choose = choose
         _query = State(initialValue: initialQuery)
     }
 
@@ -382,7 +390,7 @@ struct PinnedFeaturePicker: View {
             RowIcon(id: PinnedFeature.iconID(for: c.id), size: 24, name: PinnedFeature.name(c))
             Text(PinnedFeature.name(c)).font(.system(size: ZSize.body)).foregroundStyle(isTaken ? ZapthenStyle.text2 : ZapthenStyle.text1).lineLimit(1)
             Spacer(minLength: 0)
-            if isTaken { Text(L("已固定")).font(.system(size: ZSize.label)).foregroundStyle(ZapthenStyle.text3) }
+            if isTaken { Text(takenLabel).font(.system(size: ZSize.label)).foregroundStyle(ZapthenStyle.text3) }
             else if on { Image(systemName: "checkmark").font(.system(size: ZSize.meta, weight: .semibold)).foregroundStyle(ZapthenStyle.text1) }
         }
         .padding(.horizontal, ZSpace.s2).padding(.vertical, 2)

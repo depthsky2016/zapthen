@@ -228,18 +228,19 @@ public final class ItemsDB: @unchecked Sendable {
 
     /// 整类清空，返回被删条目带的附件
     @discardableResult
-    public func deleteAll(kind: ItemKind) throws -> [ItemAttachment] {
+    public func deleteAll(kind: ItemKind, keepTagged: Bool = false) throws -> [ItemAttachment] {
         lock.lock(); defer { lock.unlock() }
         var files: [ItemAttachment] = []
-        try rows("SELECT attachments FROM items WHERE kind = ? AND attachments <> '[]'", [.text(kind.rawValue)]) {
+        try rows("SELECT attachments FROM items WHERE kind = ? AND attachments <> '[]'" + (keepTagged ? " AND tags = '[]'" : ""), [.text(kind.rawValue)]) {
             files += Self.decode([ItemAttachment].self, Self.str($0, 0)) ?? []
         }
-        try run("DELETE FROM items WHERE kind = ?", [.text(kind.rawValue)])
+        try run("DELETE FROM items WHERE kind = ?" + (keepTagged ? " AND tags = '[]'" : ""), [.text(kind.rawValue)])
         if kind == .note || kind == .excerpt { notifyChanged() }
         return files
     }
 
-    static let notPinned = "COALESCE(json_extract(extra, '$.pinned'), '') <> '1'"
+    /// 固定的、带标签的（0.71.0）都不参与自动淘汰
+    static let notPinned = "COALESCE(json_extract(extra, '$.pinned'), '') <> '1' AND tags = '[]'"
 
     /// 剪贴板历史到期（1 天 / 7 天 / 30 天，由用户在设置里选）同步删对应的条目（固定的留着）。
     /// 「永久」档不会调用这里。返回被删条目带的附件，调用方负责删文件
@@ -282,7 +283,7 @@ public final class ItemsDB: @unchecked Sendable {
     public func pinnedAttachmentPaths() throws -> Set<String> {
         lock.lock(); defer { lock.unlock() }
         var out = Set<String>()
-        try rows("SELECT attachments FROM items WHERE attachments <> '[]' AND json_extract(extra, '$.pinned') = '1'", []) {
+        try rows("SELECT attachments FROM items WHERE attachments <> '[]' AND (json_extract(extra, '$.pinned') = '1' OR (kind = 'clip' AND tags <> '[]'))", []) {
             for a in Self.decode([ItemAttachment].self, Self.str($0, 0)) ?? [] { out.insert(a.path) }
         }
         return out
@@ -316,6 +317,7 @@ public final class ItemsDB: @unchecked Sendable {
             }
         }
         if q.pinnedOnly { sql += " AND json_extract(extra, '$.pinned') = '1'" }
+        if let tag = q.tag { sql += " AND EXISTS (SELECT 1 FROM json_each(items.tags) WHERE value = ?)"; binds.append(.text(tag)) }
         if let since = q.since { sql += " AND created >= ?"; binds.append(.real(since.timeIntervalSince1970)) }
         if let until = q.until { sql += " AND created <= ?"; binds.append(.real(until.timeIntervalSince1970)) }
         if let app = q.app?.trimmingCharacters(in: .whitespacesAndNewlines), !app.isEmpty {

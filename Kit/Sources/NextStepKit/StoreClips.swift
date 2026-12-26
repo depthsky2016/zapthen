@@ -181,9 +181,10 @@ extension Store {
     public func clearClips() throws {
         lock.lock(); defer { lock.unlock() }
         var paths: [String] = []
-        try stepRows("SELECT img_path FROM clips WHERE img_state = 1 AND img_path IS NOT NULL", []) { paths.append(String(cString: sqlite3_column_text($0, 0))) }
-        try run("DELETE FROM clips", [])
-        let files = (try? items.deleteAll(kind: .clip)) ?? []        // 卡 14：积累层里的剪贴板条目跟历史同生共死
+        // 0.71.0：带标签的是用户自己归好的，清空历史不动它们
+        try stepRows("SELECT img_path FROM clips WHERE img_state = 1 AND img_path IS NOT NULL AND NOT \(Self.clipIsTagged)", []) { paths.append(String(cString: sqlite3_column_text($0, 0))) }
+        try run("DELETE FROM clips WHERE NOT \(Self.clipIsTagged)", [])
+        let files = (try? items.deleteAll(kind: .clip, keepTagged: true)) ?? []        // 卡 14：积累层里的剪贴板条目跟历史同生共死
         let images = ClipImageStore(root: items.baseDirectory)
         for p in paths { images.remove(p) }
         images.remove(files)
@@ -205,9 +206,9 @@ extension Store {
             let cutoff = now.timeIntervalSince1970 - maxAge
             var victims: [String] = []
             try stepRows("""
-            SELECT img_path FROM clips WHERE img_state = 1 AND img_path IS NOT NULL AND ts < ?
+            SELECT img_path FROM clips WHERE img_state = 1 AND img_path IS NOT NULL AND ts < ? AND NOT \(Self.clipIsTagged)
             """, [.real(cutoff)]) { victims.append(String(cString: sqlite3_column_text($0, 0))) }
-            try run("DELETE FROM clips WHERE ts < ?", [.real(cutoff)])
+            try run("DELETE FROM clips WHERE ts < ? AND NOT \(Self.clipIsTagged)", [.real(cutoff)])
             for p in victims where !pinned.contains(p) { images.remove(p) }
             // 卡 14：剪贴板条目跟历史同一个保留设置，到期就同步删；note / excerpt / selection 不受影响
             images.remove((try? items.pruneClipItems(olderThan: now.addingTimeInterval(-maxAge))) ?? [])

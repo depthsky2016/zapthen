@@ -105,6 +105,8 @@ public struct SearchRow: Identifiable, Equatable {
     public let digit: Int?
     /// 0.22.0：回车 / ⌥回车 / ⇧回车 复制什么（纯数字 / 带单位 / 算式 = 结果）；小工具结果行和算式行才有
     public var copyPlain: String? = nil
+    /// 0.71.0：没有图标时画首字用的名字（网站搜索的行用网站名，不用整句标题）
+    public var iconName: String? = nil
     public var copyWithUnit: String? = nil
     public var copyEquation: String? = nil
     /// 0.22.0：结果下面的附加行（其它常用币种、同类常用单位…）
@@ -203,6 +205,9 @@ public struct PanelSearchSources {
     public var providers: PanelProviderRegistry = .shared
     /// 0.44.0：搜索来源登记表（范围前缀、开关、排序学习；测试里换成自己的）
     public var searchSources: SearchSourceRegistry = .shared
+    /// 0.71.0：备用搜索要出哪几行、什么时候出（App 层从 FallbackStore 取；默认 = 自带五件、结果少时才出）
+    public var fallbacks: [FallbackItem] = FallbackStore.builtins
+    public var fallbackPlacement: FallbackPlacement = .auto
 
     public init(apps: [AppEntry] = [], appBonus: [String: Double] = [:], settings: [SystemSettingsItem] = SystemSettingsCatalog.items,
                 entryRows: [EntryRow] = [], clips: [ClipItem] = [], notes: [ItemRecord] = [], freshClipPreview: String? = nil, now: Date = Date(),
@@ -278,6 +283,7 @@ public enum PanelSearch {
             var providerKey: String? = nil
             var trailing: ProviderTrailing? = nil, charts: [ProviderChart] = [], actions: [ProviderAction] = []
             var learn: String? = nil, filePath: String? = nil
+            var iconName: String? = nil
         }
         var groups: [[Draft]] = []
         /// 同档里名字越短越接近输入（「rl」命中「日历」比「日历清单」更准）：最多 0.05，比常用度加成小
@@ -356,6 +362,30 @@ public enum PanelSearch {
             groups.append([Draft(kind: .fallback, command: .fallbackTranslate(query: text), title: L("翻译：%@", ClipListModel.oneLine(text, 40)),
                                  detail: L("回车翻译，结果可复制"), symbol: "character.bubble", icon: nil, score: QueryIntent.score)])
         case nil: break
+        }
+
+        /// 0.71.0：备用搜索那几行，按用户排的顺序；第一行分最高，全空时回车就是它
+        func fallbackDrafts() -> [Draft] {
+            // 0.50.0：`w 关键词` 只有「在小浏览器里打开」认前缀，其余行用去掉前缀后的词
+            let text = MiniBrowserQuery.strippingPrefix(trimmed)
+            let shortQ = ClipListModel.oneLine(text, 18)
+            let list = s.fallbacks.filter { !($0.kind == .ask && intent != nil) }       // 上面已经有「问 AI」/「翻译」那一行，这里不再重复「问一下」
+            return list.enumerated().compactMap { i, f in
+                let score = s.fallbackPlacement == .before ? NameMatch.contains - Double(i) * 0.01 : 1.2 - Double(i) * 0.1
+                func draft(_ c: SearchCommand, _ title: String, _ detail: String, _ symbol: String) -> Draft { Draft(kind: .fallback, command: c, title: title, detail: detail, symbol: symbol, icon: nil, score: score) }
+                switch f.kind {
+                case .note: return draft(.fallbackNote(query: text), L("记成笔记：%@", shortQ), s.freshClipPreview.map { L("⌥↩ 带上「%@」", $0) } ?? L("⌥↩ 连同刚复制的"), "note.text")
+                case .todo: return draft(.fallbackTodo(query: text), L("记成待办：%@", shortQ), L("提醒事项"), "checklist")
+                case .search: return draft(.fallbackSearch(query: text), L("用搜索引擎搜「%@」", shortQ), "", "magnifyingglass")
+                case .ask: return draft(.fallbackAsk(query: text), L("问一下「%@」", shortQ), "", "sparkles")
+                case .flomo: return draft(.fallbackFlomo(query: text), L("记到 flomo"), ClipListModel.oneLine(text, 18), "square.and.pencil")
+                case .site:
+                    guard let u = f.url(text) else { return nil }
+                    var d = draft(.providerAction(id: FallbackSearch.openCommandID, payload: u.absoluteString), f.rowTitle(shortQ), "", "safari")
+                    d.iconName = f.displayName
+                    return d
+                }
+            }
         }
 
         // 0.23.0：计时器（加载后才有）：一句话直接开始；搜「计时 / 秒表 / 番茄钟」列出几个快捷开始，正在跑时再列暂停 / 停止
@@ -603,6 +633,12 @@ public enum PanelSearch {
             groups.append([Draft(kind: .library, command: .openLibrary, title: L("打开剪贴板与笔记"), detail: L("窗口"), symbol: "rectangle.stack", icon: nil, score: min(tier, 85))])
         }
 
+        // 0.71.0：备用搜索。用户选了「排在笔记和剪贴板前面」就插在这里（下面几组都是「内容里包含」的结果），否则照旧放最后
+        let fallbacksFirst = s.fallbackPlacement == .before
+        let fallbacks = fallbackDrafts()
+        let fallbackIndex = groups.count
+        if fallbacksFirst { groups.append(fallbacks) }
+
         // 卡 14：笔记 / 摘录——正文或网页标题包含输入；新的在前；在剪贴板历史之前
         let needle = trimmed.lowercased()
         let needleKey = SearchFold.key(trimmed)          // 2026-12-22：笔记和剪贴板按折好的键找子串，不再每敲一个字把每条现转一遍小写
@@ -631,7 +667,7 @@ public enum PanelSearch {
                 let tier = NameMatch.best(query: q, names: [b.title]) ?? (b.host.lowercased().contains(needle) ? NameMatch.contains - 5 : nil)
                 guard let tier, seenURL.insert(b.url).inserted else { continue }
                 marks.append(Draft(kind: .bookmark, command: .bookmark(url: b.url, browser: b.browserBundleID, source: b.source),
-                                   title: b.title, detail: L("书签") + " · " + b.host, symbol: "bookmark", icon: nil, score: min(tier, 85)))
+                                   title: b.title, detail: L("书签") + " · " + b.host, symbol: "bookmark", icon: nil, score: min(tier, fallbacksFirst ? NameMatch.contains : 85)))
             }
         }
         groups.append(marks.sorted { $0.score > $1.score })
@@ -671,34 +707,18 @@ public enum PanelSearch {
 
         groups.append(contentsOf: summaryGroups)
 
-        // 总行数封顶：从后面的组往前砍（算式和兜底不动）
-        var total = groups.reduce(0) { $0 + $1.count }
+        // 总行数封顶：从后面的组往前砍（算式和备用搜索不动）。备用搜索总是出现时给它留出位置
+        let shown = groups.enumerated().reduce(0) { $0 + (fallbacksFirst && $1.offset == fallbackIndex ? 0 : $1.element.count) }
+        let budget = s.fallbackPlacement == .auto ? maxRows : max(fallbackThreshold, maxRows - fallbacks.count)
+        var total = shown
         var gi = groups.count - 1
-        while total > maxRows, gi >= 1 {
-            while total > maxRows, groups[gi].count > 1 { groups[gi].removeLast(); total -= 1 }
+        while total > budget, gi >= 1 {
+            if !(fallbacksFirst && gi == fallbackIndex) { while total > budget, groups[gi].count > 1 { groups[gi].removeLast(); total -= 1 } }
             gi -= 1
         }
 
-        // 兜底：结果少于 3 条时追加；全空时就是这三条
-        let shown = groups.reduce(0) { $0 + $1.count }
-        if shown < fallbackThreshold {
-            // 0.50.0：`w 关键词` 只有「在小浏览器里打开」认前缀，其余兜底行用去掉前缀后的词
-            let trimmed = MiniBrowserQuery.strippingPrefix(trimmed)
-            let shortQ = ClipListModel.oneLine(trimmed, 18)
-            groups.append([
-                Draft(kind: .fallback, command: .fallbackNote(query: trimmed), title: L("记成笔记：%@", shortQ),
-                      detail: s.freshClipPreview.map { L("⌥↩ 带上「%@」", $0) } ?? L("⌥↩ 连同刚复制的"), symbol: "note.text", icon: nil, score: 1.2),
-                Draft(kind: .fallback, command: .fallbackTodo(query: trimmed), title: L("记成待办：%@", shortQ), detail: L("提醒事项"), symbol: "checklist", icon: nil, score: 1.15),
-                Draft(kind: .fallback, command: .fallbackSearch(query: trimmed), title: L("用搜索引擎搜「%@」", shortQ), detail: "", symbol: "magnifyingglass", icon: nil, score: 1),
-                Draft(kind: .fallback, command: .fallbackAsk(query: trimmed), title: L("问一下「%@」", shortQ), detail: "", symbol: "sparkles", icon: nil, score: 0.5),
-            ].filter { d in
-                // 上面已经有「问 AI」/「翻译」那一行，兜底里不再重复「问一下」
-                if case .fallbackAsk = d.command, intent != nil { return false }
-                return true
-            } + [
-                Draft(kind: .fallback, command: .fallbackFlomo(query: trimmed), title: L("记到 flomo"), detail: ClipListModel.oneLine(trimmed, 18), symbol: "square.and.pencil", icon: nil, score: 0.1),
-            ])
-        }
+        // 备用搜索：默认结果少于 3 条时追加；全空时就是这几条
+        if s.fallbackPlacement == .after || (s.fallbackPlacement == .auto && shown < fallbackThreshold) { groups.append(fallbacks) }
 
         var rows: [SearchRow] = []
         for d in groups.flatMap({ $0 }) {
@@ -708,7 +728,7 @@ public enum PanelSearch {
             row.copyPlain = d.plain; row.copyWithUnit = d.withUnit; row.copyEquation = d.equation; row.extraLines = d.extra
             row.providerKey = d.providerKey
             row.trailing = d.trailing; row.charts = d.charts; row.actions = d.actions
-            row.learn = d.learn; row.filePath = d.filePath
+            row.learn = d.learn; row.filePath = d.filePath; row.iconName = d.iconName
             rows.append(row)
         }
         return rows

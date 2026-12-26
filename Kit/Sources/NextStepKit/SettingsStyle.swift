@@ -368,6 +368,11 @@ public enum SettingsFocus {
     /// 0.28.0：通用页的「全部快捷键」总览
     public static let shortcutsOverview = "shortcut.overview"
     public static let pinnedGroup = "pinned.group"
+    /// 0.71.0：「随手面板」页的「备用搜索」一组、「菜单栏」页的「下拉菜单」一组
+    public static let fallbackGroup = "panel.fallback"
+    public static let menuGroup = "menubar.menu"
+    /// 0.71.0：「剪贴板」页的「标签」一行
+    public static let clipTags = "clipboard.tags"
     /// 0.33.0：「剪贴板与笔记」页的「文件架」一组
     public static let shelfGroup = "shelf.group"
     /// 0.58.6：「AI 与翻译」页填模型的那一组（没配密钥点「问一下」时直接跳到这里）

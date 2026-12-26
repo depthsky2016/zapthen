@@ -80,11 +80,13 @@ public enum ZapthenSettingsIndex {
             .init(title: L("首页显示"), aliases: ["面板首页", "首页", "常用 App 一排", "补满空位", "最近常用的 App", "刚复制的", "当前页面", "最近笔记与算过", "home", "home screen"], page: .panel, symbol: "rectangle.grid.1x2"),
             .init(title: L("常驻快捷方式"), aliases: ["常用入口", "固定入口", "固定", "快捷方式", "大图标", "pinned", "shortcuts grid", "随手面板", "面板", "panel"], page: .panel, symbol: "pin"),
             .init(title: L("搜索范围"), aliases: ["文件", "本机文件", "文件搜索", "搜文件", "搜索来源", "search scope", "file search", "files"], page: .panel, symbol: "doc.text.magnifyingglass", focus: SettingsFocus.searchSources),
+            .init(title: L("备用搜索"), aliases: ["网站搜索", "添加网站搜索", "搜索网站", "搜不到时", "搜索排序", "默认搜索", "fallback", "fallback search", "web search", "search engines"], page: .panel, symbol: "magnifyingglass", focus: SettingsFocus.fallbackGroup),
             .init(title: L("不搜这些位置"), aliases: ["排除", "排除文件夹", "不搜", "exclude", "excluded folders"], page: .panel, symbol: "eye.slash", focus: "search.exclude"),
             .init(title: L("书签来自"), aliases: ["书签", "bookmarks", "safari 书签"], page: .panel, symbol: "bookmark"),
 
             // ——剪贴板与笔记
             .init(title: L("记下复制过的内容"), aliases: ["剪贴板历史", "剪贴板", "历史", "clipboard history", "clipboard"], page: .clipboard, symbol: "clock.arrow.circlepath"),
+            .init(title: L("剪贴板标签"), aliases: ["标签", "分组", "剪贴板分组", "给剪贴板分组", "收藏剪贴板", "tag", "tags", "clipboard tags", "pinboard"], page: .clipboard, symbol: "tag", focus: SettingsFocus.clipTags),
             .init(title: L("粘贴列表快捷键"), aliases: ["快捷键", "粘贴列表", "改粘贴列表快捷键", "剪贴板快捷键", "hotkey", "shortcut", "shortcuts", "keyboard shortcut"], page: .clipboard, symbol: "list.clipboard", focus: ShortcutID.focus(ShortcutID.clip)),
             .init(title: L("输入缩写自动展开"), aliases: ["缩写", "片段缩写展开", "片段", "展开", "abbreviation", "snippet", "snippets", "expand"], page: .notes, symbol: "text.quote"),
             .init(title: L("文件架"), aliases: ["临时", "常用", "暂存", "文件暂存", "临时文件", "常用文件", "放满几天", "shelf", "file shelf", "temp files", "favorites"], page: .shelf, symbol: "tray.full", focus: SettingsFocus.shelfGroup),
@@ -116,6 +118,7 @@ public enum ZapthenSettingsIndex {
             .init(title: L("添加网站"), aliases: ["加网站", "网站模板", "网站面板加网站", "add website", "add site", "website templates"], page: .web, symbol: "globe", focus: ToolPlugin.web.rawValue, anchor: "add"),
             .init(title: L("清除登录数据"), aliases: ["网站登录", "退出登录", "清除网站登录", "清除 cookie", "clear login data", "sign out of site", "clear cookies"], page: .web, symbol: "trash", focus: ToolPlugin.web.rawValue),
             .init(title: L("图标间距"), aliases: ["菜单栏间距", "图标太宽", "图标靠紧", "icon spacing", "menu bar spacing"], page: .menubar, symbol: "arrow.left.and.right", focus: ToolPlugin.menuBarTidy.rawValue, anchor: "spacing"),
+            .init(title: L("下拉菜单"), aliases: ["菜单栏下拉", "菜单栏菜单", "菜单里放什么", "自定义菜单", "添加到下拉菜单", "menu bar menu", "dropdown", "customize menu"], page: .menubar, symbol: "filemenu.and.selection", focus: SettingsFocus.menuGroup),
             .init(title: L("菜单栏读数"), aliases: ["菜单栏显示", "菜单栏网速", "合并计时器", "menu bar readout", "menu bar speed"], page: .menubar, symbol: "menubar.rectangle", focus: ToolPlugin.menuBarTidy.rawValue, anchor: "readout"),
             .init(title: L("每日一点的内容源"), aliases: ["每日一词", "背单词", "我会了", "清空我会了", "占位符", "clear known words"], page: .tools, symbol: "sparkles", focus: ToolPlugin.spark.rawValue),
             .init(title: L("关注的域名"), aliases: ["域名到期", "证书到期", "到期提醒", "关注域名", "域名提醒", "watch domain", "domain expiry", "certificate expiry"], page: .tools, symbol: "bell", focus: ToolPlugin.network.rawValue),

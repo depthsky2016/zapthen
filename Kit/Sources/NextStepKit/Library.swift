@@ -169,7 +169,7 @@ public final class LibraryModel: ObservableObject {
     /// 卡 19：窗口顶部「存一份到云盘」的提示（App 层注入；没有就不提）
     public var nudge: CloudNudgeModel?
     private let defaults: UserDefaults
-    private let now: () -> Date
+    let now: () -> Date
 
     @Published public var tab: LibraryWindowTab {
         didSet {
@@ -179,6 +179,7 @@ public final class LibraryModel: ObservableObject {
             selection = []
             appFilter = nil
             typeFilter = .all
+            tagFilter = nil
             confirming = nil
             reload()
         }
@@ -186,6 +187,9 @@ public final class LibraryModel: ObservableObject {
     @Published public var query = "" { didSet { if query != oldValue { reload() } } }
     @Published public var typeFilter: LibraryTypeFilter = .all { didSet { if typeFilter != oldValue { reload() } } }
     @Published public var appFilter: String? { didSet { if appFilter != oldValue { reload() } } }
+    /// 0.71.0：剪贴板标签（全部）和此刻只看哪一个（标签 id；nil = 全部）
+    @Published public internal(set) var tags: [ClipTag] = []
+    @Published public var tagFilter: String? { didSet { if tagFilter != oldValue { reload() } } }
     @Published public private(set) var rows: [LibraryRow] = []
     @Published public private(set) var snippets: [SnippetRecord] = []
     @Published public private(set) var appChoices: [LibraryAppChoice] = []
@@ -194,6 +198,8 @@ public final class LibraryModel: ObservableObject {
     /// 二次确认中的危险动作（删除 / 清空历史）：点第一次进入确认，点第二次才执行
     public enum Confirming: Equatable { case delete, clearHistory }
     @Published public var confirming: Confirming?
+    /// 0.71.0：「加标签」小框开没开
+    @Published public var tagPickerShown = false
     @Published public var toast: String?
     @Published public var importNote = ""
 
@@ -259,10 +265,15 @@ public final class LibraryModel: ObservableObject {
             if !selection.isSubset(of: ids) { selection = selection.intersection(ids) }
             return
         }
+        if tab == .clipboard { reloadTags() }
         let shape = tab == .clipboard ? typeFilter.shape : nil
+        let tag = tab == .clipboard ? activeTag?.name : nil
         let text = trimmedQuery.isEmpty ? nil : trimmedQuery
-        let recent = (try? store.items.search(ItemQuery(query: text, kind: kind, app: appFilter, limit: ItemQuery.maxLimit, shape: shape))) ?? []
-        let pinned = (try? store.items.search(ItemQuery(query: text, kind: kind, app: appFilter, limit: ItemQuery.maxLimit, shape: shape, pinnedOnly: true))) ?? []
+        var ask = ItemQuery(query: text, kind: kind, app: appFilter, limit: ItemQuery.maxLimit, shape: shape)
+        ask.tag = tag
+        let recent = (try? store.items.search(ask)) ?? []
+        ask.pinnedOnly = true
+        let pinned = (try? store.items.search(ask)) ?? []
         let t = now()
         let newRows = LibraryList.sorted(LibraryList.merged(recent, pinned)).map { LibraryList.row($0, root: imageRoot, now: t) }
         // 内容没变就不赋值：窗口开着时定时刷新，不让列表跟着闪
@@ -360,12 +371,12 @@ public final class LibraryModel: ObservableObject {
 
     // MARK: 动作：条目
 
-    private func track(_ action: TelemetryEvent.LibraryAction, batch: Int = 1) {
+    func track(_ action: TelemetryEvent.LibraryAction, batch: Int = 1) {
         Telemetry.shared.markActive(via: .use)
         Telemetry.shared.track(.libraryAction(tab: tab, action: action, batch: batch))
     }
 
-    private func flash(_ text: String) {
+    func flash(_ text: String) {
         toast = text
         DispatchQueue.main.asyncAfter(deadline: .now() + 2.2) { [weak self] in if self?.toast == text { self?.toast = nil } }
     }
@@ -509,6 +520,12 @@ public final class LibraryModel: ObservableObject {
         selection = []
         reload()
         flash(L("已清空"))
+    }
+
+    /// 清空前的那句确认：有带标签的就说清会留下几条
+    public var clearHistoryPrompt: String {
+        let n = (try? store.taggedClipCount()) ?? 0
+        return n > 0 ? L("清空历史？带标签的 %lld 条会留下。", n) : L("清空全部历史？")
     }
 
     // MARK: 笔记（0.21.0）
@@ -708,6 +725,7 @@ public final class LibraryModel: ObservableObject {
     /// 列表空态的说明
     public var emptyText: String {
         if !trimmedQuery.isEmpty || appFilter != nil || typeFilter != .all { return L("没有符合条件的内容") }
+        if tab == .clipboard, tagFilter != nil { return L("这个标签下还没有记录。回到「全部」，选中几条，按 ⌘T 加上。") }
         switch tab {
         case .clipboard: return BarSettings(defaults: defaults).clipHistoryEnabled ? L("还没有复制过的内容") : L("剪贴板历史没有打开：在设置 → 剪贴板与笔记里打开后，复制过的文字、链接和图片会出现在这里。")
         case .notes: return L("还没有笔记")

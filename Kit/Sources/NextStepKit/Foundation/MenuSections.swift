@@ -108,10 +108,12 @@ public final class MenuSectionRegistry {
     /// 此刻该出现的节：插件没加载的整节不出现、不可见的不出现、没有行的不出现；每节按上限截断；合计不超过 12 行。
     /// 0.42.0 裁剪规则（全开时才会用到）：行数超出 12 时，先保证每一节至少留第一行（按从上到下的顺序，行数不够就从最下面的节起不出），
     /// 剩下的名额再从上往下补。这样一个读数节再多也不会把健康节整节挤掉；没超出时和以前完全一样
-    public func resolve() -> [ResolvedMenuSection] {
+    /// 0.71.0：excluding = 不在这里画的节（系统开关改由用户自己排的那份名单画）；reserved = 名单里已经占掉的系统开关行数，一起算进 12 行
+    public func resolve(excluding: Set<String> = [], reserved: Int = 0) -> [ResolvedMenuSection] {
         let loaded = plugins()
+        let lineBudget = max(1, Self.totalLineBudget - reserved)
         var cands: [(section: MenuSection, lines: [MenuLine])] = []
-        for (_, s) in ordered() {
+        for (_, s) in ordered() where !excluding.contains(s.id) {
             if let p = s.plugin, !loaded.contains(p) { continue }
             guard s.isVisible() else { continue }
             let lines = Array(s.lines().prefix(s.maxLines))
@@ -119,8 +121,8 @@ public final class MenuSectionRegistry {
             cands.append((s, lines))
         }
         var take = cands.map(\.lines.count)
-        if take.reduce(0, +) > Self.totalLineBudget {
-            var budget = Self.totalLineBudget
+        if take.reduce(0, +) > lineBudget {
+            var budget = lineBudget
             take = cands.map { _ in 0 }
             for i in cands.indices where budget > 0 { take[i] = 1; budget -= 1 }
             for i in cands.indices where budget > 0 {
@@ -178,7 +180,11 @@ public final class MenuSectionHost {
     private var inserted: [NSMenuItem] = []
     private var lineItems: [MenuLineItem] = []
     private var signature: [String] = []
-    public init(registry: MenuSectionRegistry = .shared) { self.registry = registry }
+    private let excluding: Set<String>
+    private let reserved: () -> Int
+    public init(registry: MenuSectionRegistry = .shared, excluding: Set<String> = [], reserved: @escaping () -> Int = { 0 }) {
+        self.registry = registry; self.excluding = excluding; self.reserved = reserved
+    }
     /// 这一次展开有没有插进任何节
     public var hasInserted: Bool { !inserted.isEmpty }
 
@@ -190,7 +196,7 @@ public final class MenuSectionHost {
         signature = []
         var index = menu.index(of: anchor)
         guard index >= 0 else { return }
-        for section in registry.resolve() {
+        for section in registry.resolve(excluding: excluding, reserved: reserved()) {
             let sep = NSMenuItem.separator()
             let items = section.lines.map { MenuLineItem($0) }
             let all: [NSMenuItem] = trailingSeparators ? items.map { $0 as NSMenuItem } + [sep] : [sep] + items.map { $0 as NSMenuItem }
@@ -204,7 +210,7 @@ public final class MenuSectionHost {
     /// 节和行的数量、种类都没变才原地更新文字；变了就等下次展开重来，不在展开时增删行（免得菜单跳动）。返回有没有更新
     @discardableResult
     public func refreshOpen() -> Bool {
-        let resolved = registry.resolve()
+        let resolved = registry.resolve(excluding: excluding, reserved: reserved())
         guard resolved.flatMap({ Self.signature($0) }) == signature else { return false }
         var i = 0
         for section in resolved { for line in section.lines { lineItems[i].update(line); i += 1 } }

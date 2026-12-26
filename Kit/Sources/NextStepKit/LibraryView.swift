@@ -40,6 +40,7 @@ public struct LibraryView: View {
         VStack(spacing: 0) {
             header
             Divider()
+            if model.tab == .clipboard { TagBar(model: model); Divider() }
             if let nudge = model.nudge { CloudNudgeRow(nudge: nudge) }
             HStack(spacing: 0) {
                 leftColumn.frame(width: LibraryMetrics.listWidth)
@@ -82,7 +83,7 @@ public struct LibraryView: View {
 
     @ViewBuilder private var clearHistoryControl: some View {
         if model.confirming == .clearHistory {
-            Text(L("清空全部历史？")).font(.system(size: ZSize.meta)).foregroundStyle(ZapthenStyle.text2)
+            Text(model.clearHistoryPrompt).font(.system(size: ZSize.meta)).foregroundStyle(ZapthenStyle.text2)
             Button(L("清空")) { model.requestClearHistory() }.foregroundStyle(.red)
             Button(L("取消")) { model.cancelConfirm() }
         } else {
@@ -162,7 +163,7 @@ public struct LibraryView: View {
                 emptyState
             } else {
                 List(model.rows, selection: $model.selection) { row in
-                    Group { if model.tab == .notes { NoteRowView(row: row) } else { LibraryRowView(row: row) } }
+                    Group { if model.tab == .notes { NoteRowView(row: row) } else { LibraryRowView(row: row, tags: model.tagColors(of: row)) } }
                         .tag(row.id)
                         .listRowInsets(EdgeInsets(top: 0, leading: 6, bottom: 0, trailing: 6))
                 }
@@ -220,6 +221,15 @@ public struct LibraryView: View {
             if model.tab != .snippets {
                 if model.tab != .notes { Button(L("记成笔记")) { model.saveAsNotes() } }
                 Button(L("存成片段")) { model.saveAsSnippet() }
+            }
+            if model.tab == .clipboard {
+                Menu(L("标签")) {
+                    ForEach(model.tags) { t in
+                        Toggle(t.name, isOn: Binding(get: { model.mark(t) == .all }, set: { _ in model.toggleTag(t) }))
+                    }
+                    if !model.tags.isEmpty { Divider() }
+                    Button(L("加新标签…")) { model.tagPickerShown = true }
+                }
             }
             Button(model.selectionIsPinned ? L("取消固定") : L("固定")) { model.togglePin() }
             Divider()
@@ -290,6 +300,13 @@ public struct LibraryView: View {
                     }
                 }
                 if let s = p.sourceLine { Text(s).font(.system(size: ZSize.label)).foregroundStyle(ZapthenStyle.text2).lineLimit(1) }
+                let mine = model.selectedRows.first.map(model.tagColors) ?? []
+                if model.tab == .clipboard, !mine.isEmpty {
+                    HStack(spacing: ZSpace.s3) {
+                        ForEach(mine) { t in HStack(spacing: ZSpace.s1) { TagDot(color: t.color, size: 8); Text(t.name).font(.system(size: ZSize.label)).foregroundStyle(ZapthenStyle.text2) } }
+                    }
+                    .lineLimit(1).padding(.top, 2)
+                }
             }
             .padding(.horizontal, ZSpace.s4).padding(.top, ZSpace.s4).padding(.bottom, ZSpace.s3)
             Divider().opacity(0.5)
@@ -442,6 +459,10 @@ public struct LibraryView: View {
                 Button { model.copy() } label: { Label(L("复制"), systemImage: "doc.on.doc") }.disabled(!model.canPasteOrCopy)
                 if model.tab != .notes { iconButton("note.text", L("记成笔记")) { model.saveAsNotes() } }
                 iconButton("text.quote", L("存成片段"), disabled: model.selectedRows.allSatisfy { $0.shape == .image }) { model.saveAsSnippet() }
+                if model.tab == .clipboard {
+                    iconButton("tag", L("标签（⌘T）")) { model.tagPickerShown = true }
+                        .popover(isPresented: $model.tagPickerShown, arrowEdge: .top) { TagPicker(model: model, done: { model.tagPickerShown = false }) }
+                }
                 iconButton(model.selectionIsPinned ? "pin.slash" : "pin", model.selectionIsPinned ? L("取消固定") : L("固定")) { model.togglePin() }
                 if let p = model.preview, p.shape == .image, !p.tooLarge {
                     iconButton("folder", L("在访达中显示")) { model.revealImage() }
@@ -599,6 +620,9 @@ public struct LibraryView: View {
             Button("") { model.tab = .notes }.keyboardShortcut("2", modifiers: .command)
             Button("") { model.tab = .excerpts }.keyboardShortcut("3", modifiers: .command)
             Button("") { model.tab = .snippets }.keyboardShortcut("4", modifiers: .command)
+            Button("") { if model.tab == .clipboard, model.selectedCount > 0 { model.tagPickerShown = true } }.keyboardShortcut("t", modifiers: .command)
+            Button("") { model.stepTag(-1) }.keyboardShortcut("[", modifiers: .command)
+            Button("") { model.stepTag(1) }.keyboardShortcut("]", modifiers: .command)
         }
         .opacity(0).allowsHitTesting(false)
     }
@@ -621,6 +645,7 @@ private struct LibraryKeys: ViewModifier {
 
 struct LibraryRowView: View {
     let row: LibraryRow
+    var tags: [ClipTag] = []
 
     var body: some View {
         HStack(spacing: ZSpace.s3) {
@@ -630,6 +655,10 @@ struct LibraryRowView: View {
                 Text(row.detail).font(.system(size: ZSize.label)).foregroundStyle(ZapthenStyle.text3).lineLimit(1)
             }
             Spacer(minLength: 4)
+            if !tags.isEmpty {
+                HStack(spacing: 2) { ForEach(tags.prefix(4)) { TagDot(color: $0.color, size: 8) } }
+                    .help(tags.map(\.name).formatted(.list(type: .and, width: .narrow))).accessibilityElement().accessibilityLabel(tags.map(\.name).formatted(.list(type: .and, width: .narrow)))
+            }
             if row.pinned { Image(systemName: "pin.fill").font(.system(size: ZSize.label)).foregroundStyle(ZapthenStyle.accent) }
         }
         .padding(.vertical, ZSpace.s1)

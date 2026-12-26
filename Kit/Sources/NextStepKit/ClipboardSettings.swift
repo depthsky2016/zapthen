@@ -205,6 +205,10 @@ struct ClipboardPage: View {
                             detail: model.note.isEmpty ? nil : model.note) {
                     Button(L("打开")) { model.onOpenLibrary?(.clipboard) }
                 }
+                SettingsRow(L("标签"), symbol: "tag", detail: L("在剪贴板窗口里给记录分组；带标签的不会到期删掉。"), newID: SettingsFocus.clipTags) {
+                    Button(L("去分组")) { model.onOpenLibrary?(.clipboard) }
+                }
+                .settingsFocus(SettingsFocus.clipTags)
             }
             SettingsGroup(L("截图")) {
                 SettingsRow(L("把屏幕上的一块放进剪贴板"), symbol: "camera.viewfinder",

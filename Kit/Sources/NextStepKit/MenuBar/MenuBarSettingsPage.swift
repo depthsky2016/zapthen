@@ -41,6 +41,7 @@ struct MenuBarSettingsPage: View {
                 }
             }
             if on { iconsGroup }
+            MenuListGroup()
             spacingGroup.settingsFocus(ToolLifecycle.anchorKey(.menuBarTidy, "spacing"))
             BarReadoutGroup(plugins: plugins).settingsFocus(ToolLifecycle.anchorKey(.menuBarTidy, "readout"))
         }

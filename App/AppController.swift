@@ -1039,6 +1039,8 @@ final class AppController {
         sources.calendar = reminders.calendar
         sources.keepAwakeState = keepAwakeController.state
         sources.webShortcuts = WebShortcutStore().active
+        sources.fallbacks = FallbackStore.shared.shown
+        sources.fallbackPlacement = FallbackStore.shared.placement
         sources.commandEntries = CommandTable.shared.panelEntries(plugins: ToolPluginStore().enabled)
         sources.clipboardText = clip.hidden ? nil : clip.text.map { String($0.prefix(200_000)) }
         sources.clipSendAvailable = model.lines.contains { $0.actions.first?.zone == .clip }
@@ -2046,6 +2048,7 @@ final class AppController {
         // 0.43.0：工具生命周期约定——四处入口（列表、结果行、小窗齿轮、口令 / 设置搜索）都从这里进同一个设置详情页
         ToolSettingsRoute.openWindow = { [weak self] focus in self?.onOpenSettings?(.tools, focus) }
         ToolSettingsRoute.install()
+        FallbackSearch.install(openSettings: { [weak self] in self?.onOpenSettings?(.panel, SettingsFocus.fallbackGroup) })
         WebPanelModule.showMessage = { [weak self] in self?.showMessage($0) }
         WebPanelModule.install()
         }

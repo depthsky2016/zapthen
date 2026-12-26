@@ -337,6 +337,7 @@ struct PanelSettingsPage: View {
                 }
             }
             .id(SettingsFocus.pinnedGroup)
+            FallbackSearchGroup(model: model)
             SearchSourcesGroup()
             SettingsGroup(L("书签来自")) {
                 SettingsRow(L("Chrome、Edge、Firefox 等浏览器"), symbol: "globe", detail: L("装了就直接搜得到。")) {

@@ -1,4 +1,16 @@
 {
+ "0.71.0": {
+  "zh": [
+   "面板里搜不到东西时，去哪搜由你排。能加百度、淘宝、京东、B 站、YouTube 等一百多个网站，也能自己填网址；拖到第一位，回车就去。在「设置 → 随手面板 → 备用搜索」。",
+   "菜单栏下拉里放什么、什么顺序，自己定。Zapthen 的功能、App、网址、快捷指令都能放。在「设置 → 菜单栏 → 下拉菜单」。",
+   "剪贴板记录可以加标签分组。选中记录按 ⌘T，顶部点标签切换；带标签的不会到期删掉，清空历史也会留下。"
+  ],
+  "en": [
+   "Choose where to search when the panel finds nothing. Add YouTube, Amazon, Google Maps and over a hundred more sites, or your own address. Drag your favorite to the top and press Return. See Settings → Quick Panel → Fallback searches.",
+   "Decide what goes in the menu bar menu and in what order: Zapthen features, apps, web addresses and shortcuts. See Settings → Menu Bar → Drop-down menu.",
+   "Group clipboard items with tags. Select items and press ⌘T, then switch between tags at the top. Tagged items don’t expire and stay when you clear history."
+  ]
+ },
  "0.70.11": {
   "zh": [
    "呼出面板更快了。以前隔一会儿没用再按快捷键会慢一下，现在快得多。",

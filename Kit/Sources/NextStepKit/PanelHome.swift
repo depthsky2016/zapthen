@@ -632,7 +632,7 @@ public final class PanelHomeModel: ObservableObject {
     public func plainLines(_ row: SearchRow) -> [PlainLine] {
         var out: [PlainLine] = [.open]
         if pinState(row) != .notPinnable { out.append(.pin) }
-        if settingsPluginFor(row) != nil || isSearchSourceRow(row) { out.append(.settings) }
+        if settingsPluginFor(row) != nil || isSearchSourceRow(row) || row.isFallbackListRow { out.append(.settings) }
         return out
     }
 
@@ -658,10 +658,13 @@ public final class PanelHomeModel: ObservableObject {
         case .pin: togglePin(row: results[row])
         case .settings:
             if settingsPluginFor(results[row]) == nil, isSearchSourceRow(results[row]) { openSearchSettings(row: row); return }
-            guard let p = settingsPluginFor(results[row]) else { return }
+            // 0.71.0：备用搜索的行：去设置里改这张表
+            let target: (String, String)? = settingsPluginFor(results[row]).map { (ToolLifecycle.settingsCommandID, $0.rawValue) }
+                ?? (results[row].isFallbackListRow ? (FallbackSearch.settingsCommandID, "") : nil)
+            guard let target else { return }
             expandedResult = nil
             let r = results[row]
-            let sr = SearchRow(id: r.id, kind: r.kind, command: .providerAction(id: ToolLifecycle.settingsCommandID, payload: p.rawValue), title: r.title, detail: r.detail,
+            let sr = SearchRow(id: r.id, kind: r.kind, command: .providerAction(id: target.0, payload: target.1), title: r.title, detail: r.detail,
                                symbol: r.symbol, iconPath: nil, score: r.score, digit: nil)
             onChooseResult?(sr, row + 1, false)
         }
@@ -895,6 +898,7 @@ public final class PanelHomeModel: ObservableObject {
         case .fallbackAsk: "ask"
         case .fallbackTranslate: "translate"
         case .fallbackFlomo: "flomo"
+        case .providerAction(let id, _) where id == FallbackSearch.openCommandID: "site"
         default: nil
         }
     }
@@ -1220,6 +1224,9 @@ public struct PanelHomeView: View {
             }
             // 0.42.0：口令提供者的结果行（行情）按自己的类型给提示，不出现与它们无关的「记成笔记」「连同刚复制的」
             if model.results.indices.contains(model.highlighted), model.results[model.highlighted].fromProvider {
+                if model.expansionActions(model.results[model.highlighted]).isEmpty, model.results[model.highlighted].isFallbackListRow {
+                    return model.expandedResult == nil ? L("↩ 执行 · → 展开 · Esc 清空") : L("↩ 确定 · ↑↓ 选择 · Esc 收起")
+                }
                 if model.expansionActions(model.results[model.highlighted]).isEmpty { return L("↩ 执行 · Esc 清空") }
                 return model.expandedResult == nil ? L("↩ 执行 · → 展开 · Esc 清空") : L("↩ 确定 · ↑↓ 选择 · Esc 收起")
             }
@@ -1490,7 +1497,7 @@ struct SearchRowView: View {
         } else if let k = RowIdentity.kind(forSearch: row.kind) {
             RowIcon(kind: k, symbol: row.symbol, secret: row.secretMasked, size: 28)     // 0.45.0：搜索行的图标经 RowIdentity 取类型色
         } else {
-            RowIcon(id: row.iconID ?? "", size: 28, name: row.title)       // 0.47.0：固定行专属图标，其余首字图标
+            RowIcon(id: row.iconID ?? "", size: 28, host: row.iconHost, name: row.iconName ?? row.title)       // 0.47.0：固定行专属图标，其余首字图标
         }
     }
 }
@@ -1616,6 +1623,13 @@ struct ResultActionsView: View {
 }
 
 extension SearchRow {
+    /// 0.71.0：备用搜索那张表里出来的行（不含上面单独出的「问 AI」「翻译」）
+    var isFallbackListRow: Bool { kind == .fallback && score <= NameMatch.contains }
+    /// 0.71.0：网站搜索的行用那个网站自己的图标
+    var iconHost: String? {
+        if case .providerAction(let id, let payload) = command, id == FallbackSearch.openCommandID { return SiteIconStore.host(of: payload) }
+        return nil
+    }
     /// 0.46.0：小工具行的专属图标——按命令里的工具定，不按符号猜（dice 等符号被好几个工具共用）。
     /// 0.47.0：非工具的固定行（兜底的记笔记 / 待办 / 搜索 / 问 / flomo、Zapthen 设置项、打开窗口、去网页）也各有专属图标；没有的返回 nil（走首字图标）
     var iconID: String? {

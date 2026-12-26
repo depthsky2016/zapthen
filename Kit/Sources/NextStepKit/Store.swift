@@ -97,6 +97,7 @@ public final class Store: @unchecked Sendable {
         try createAppUsageTable()
         try createSyncTables()
         for sql in ItemsDB.schema { try exec(sql) }
+        try createClipTagTable()
         // 2026-12-02 装上以来：按月累计表（只存数字）。增量建表，失败不挡打开
         createMonthlyTallyTables()
         items = ItemsDB(sharing: db, lock: lock, baseDirectory: URL(fileURLWithPath: path).deletingLastPathComponent())

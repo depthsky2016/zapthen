@@ -422,8 +422,9 @@ final class Card30Tests: XCTestCase {
         let (h, _, _) = home(results: PanelSearchSources(now: now))
         h.query = "zzzzqq不存在"          // 只有兜底行
         h.caretAtEnd = { true }
-        XCTAssertFalse(h.handle(key(124)))
-        XCTAssertNil(h.expandedResult)
+        // 0.71.0：备用搜索的行按 → 展开，里面有「设置…」；仍然不能固定
+        XCTAssertTrue(h.handle(key(124)))
+        XCTAssertEqual(h.plainLines(h.results[h.highlighted]), [.open, .settings])
         // 小工具结果行：→ 仍然展开到小工具窗口，不是固定
         let (t, _, _) = home(results: { var s = PanelSearchSources(now: now); s.toolContext = ToolContext(now: now, language: "zh-Hans", enabled: [.fx]); return s }())
         t.query = "100 美元"

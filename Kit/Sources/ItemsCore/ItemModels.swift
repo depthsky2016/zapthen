@@ -65,6 +65,8 @@ public struct ItemQuery: Equatable, Sendable {
     public var shape: Shape?
     /// true = 只要固定的
     public var pinnedOnly = false
+    /// 0.71.0：只要带这个标签的（剪贴板窗口顶部的标签）
+    public var tag: String?
     public var app: String?
     public var site: String?
     public var since: Date?
