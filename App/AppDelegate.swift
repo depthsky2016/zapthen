@@ -43,7 +43,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let toolsItem = NSMenuItem(title: "", action: #selector(openToolsFromMenu), keyEquivalent: "")
     private let newNoteItem = NSMenuItem(title: "", action: #selector(newNoteFromMenu), keyEquivalent: "")
     private let screenshotItem = NSMenuItem(title: "", action: #selector(screenshotFromMenu), keyEquivalent: "")
-    private let keepAwakeItem = NSMenuItem(title: "", action: nil, keyEquivalent: "")
     // 0.34.0：菜单栏下拉的分节（读数 / 健康 / 系统开关…）由 MenuSectionRegistry 注册，这里只留一个插入锚点
     private let sectionAnchor = NSMenuItem.separator()
     /// 0.37.0：读数节 / 健康节排到原有菜单项上面后，它们后面自带分隔线；这一条（原来分隔横幅和原有菜单项的）在有节时隐藏，免得两条线叠在一起
@@ -988,11 +987,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         // 0.22.0：截图只在设置里打开后才出现在菜单栏
         screenshotItem.title = center.spec(ShortcutID.screenshot).map { L("截图　%@", $0.display) } ?? L("截图")
         // 0.24.0：防休眠只在加载了「防休眠」小工具后才出现在菜单栏（开着时还有单独的杯子）
-        let awake = ToolPluginStore().isEnabled(.keepAwake)
-        if awake {
-            keepAwakeItem.title = controller.keepAwakeController.isOn ? L("防休眠：开着") : L("防休眠")
-            keepAwakeItem.submenu = KeepAwakeController.menu(target: controller.keepAwakeController, on: controller.keepAwakeController.isOn)
-        }
+        controller.keepAwakeController.menuRow.update(controller.keepAwakeController.state)
         menuSections.refresh(in: menu, after: sectionAnchor, trailingSeparators: true)
         // 上面什么横幅都没有、或已经有分节自带的线时，不画这条
         topSeparator.isHidden = menuSections.hasInserted || [updateAvailableItem, whatsNewItem, pressPausedItem, popclipWarn].allSatisfy(\.isHidden)
@@ -1008,7 +1003,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         case ShortcutID.newNote: return .item(newNoteItem)
         case ShortcutID.openTools: return .item(toolsItem)
         case ShortcutID.screenshot: return settings.screenshotEnabled ? .item(screenshotItem) : .hidden
-        case ShortcutID.keepAwake: return ToolPluginStore().isEnabled(.keepAwake) ? .item(keepAwakeItem) : .hidden
+        case ShortcutID.keepAwake: return ToolPluginStore().isEnabled(.keepAwake) ? .item(controller.keepAwakeController.menuRow) : .hidden
         case MenuListStore.barToggle: return .item(barToggleItem)
         case MenuListStore.barPause: return .item(pauseItem)
         default:

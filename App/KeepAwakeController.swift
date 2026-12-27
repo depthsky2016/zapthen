@@ -8,6 +8,13 @@ import NextStepKit
 final class KeepAwakeController: NSObject {
     private let engine = KeepAwakeEngine()
     private var item: NSStatusItem?
+    /// 主菜单里的那一行：名字下面一排时长，点一下就开
+    private(set) lazy var menuRow = KeepAwakeMenuItem { [weak self] what in
+        switch what {
+        case .start(let c): self?.start(c)
+        case .stop: self?.stop()
+        }
+    }
 
     var state: KeepAwakeEngine.State? { engine.state }
     var isOn: Bool { engine.isOn }
@@ -25,6 +32,7 @@ final class KeepAwakeController: NSObject {
     func stop(track: Bool = true) {
         let was = engine.state
         engine.stop()
+        menuRow.update(nil)
         if let item { NSStatusBar.system.removeStatusItem(item) }
         item = nil
         TickScheduler.shared.poke()
@@ -42,6 +50,7 @@ final class KeepAwakeController: NSObject {
     func scheduledTick() {
         if engine.tick() {
             Log.info("keepawake", "到点，防休眠已自动放开")
+            menuRow.update(nil)
             Telemetry.shared.track(.keepAwakeToggled(on: false, duration: .indefinite))
             if let item { NSStatusBar.system.removeStatusItem(item) }
             item = nil
@@ -73,13 +82,14 @@ final class KeepAwakeController: NSObject {
     }
 
     private func refresh() {
+        menuRow.update(engine.state)
         if merged { SystemModule.shared.refreshBar(); return }
         guard let it = item, let readout = ReadoutProviders.keepAwake(engine.state, now: Date()) else { return }
         it.button?.title = " " + readout.barText
         it.menu = Self.menu(target: self, on: true)
     }
 
-    /// 菜单栏杯子和主菜单里的「防休眠」子菜单共用
+    /// 菜单栏杯子和菜单栏读数里的「防休眠」子菜单共用
     static func menu(target: KeepAwakeController, on: Bool) -> NSMenu {
         let m = NSMenu()
         for c in KeepAwakeChoice.allCases {

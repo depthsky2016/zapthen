@@ -1,4 +1,12 @@
 {
+ "0.71.1": {
+  "zh": [
+   "菜单栏下拉里的「防休眠」直接列出时长，点一下就开，再点一次关掉，开着时能看到还剩多久。先在「设置 → 小工具」里加载「防休眠」。"
+  ],
+  "en": [
+   "Keep awake now shows its durations right in the menu bar menu. Click one to turn it on, click it again to turn it off, and see the time left while it’s on. Load Keep awake in Settings → Tools first."
+  ]
+ },
  "0.71.0": {
   "zh": [
    "面板里搜不到东西时，去哪搜由你排。能加百度、淘宝、京东、B 站、YouTube 等一百多个网站，也能自己填网址；拖到第一位，回车就去。在「设置 → 随手面板 → 备用搜索」。",
