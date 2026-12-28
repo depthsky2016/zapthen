@@ -59,7 +59,11 @@ final class MenuBarVisibilityController {
                 MainActor.assumeIsolated { self?.scheduleReapply() }
             })
         }
-        MenuBarTidyState.shared.useList { [weak self] in self?.scheduleReapply(after: 0.2) }
+        MenuBarTidyState.shared.useList { [weak self] in
+            guard let self else { return }
+            self.onChange(self.isCollapsed)      // 自己的主图标换了组：收着时马上跟着变
+            self.scheduleReapply(after: 0.2)
+        }
         MenuBarTidyState.shared.onGrant = { [weak self] in self?.askForAccess() }
         MenuBarListAccess.resume()
         // `ZAPTHEN_TIDY_SWITCHES=1`：在还没被系统拒绝的版本上强制走新引擎，排查时用
@@ -113,8 +117,8 @@ final class MenuBarVisibilityController {
     private var mode: TelemetryEvent.TidyMode { usesSwitches ? .switches : .list }
     private var screenWidth: Int { Int((item?.button?.window?.screen ?? NSScreen.main)?.frame.width ?? 0) }
 
-    /// 「收起时藏起」那组 App 的路径
-    private var hiddenPaths: Set<String> { Set(MenuBarTidyState.shared.hiddenList.map(\.id).filter { !$0.hasPrefix(MenuBarSystemItem.idPrefix) }) }
+    /// 「收起时藏起」那组 App 的路径。不含 Zapthen 自己：系统开关按整个 App 管，会连 « 一起藏掉，自己的主图标由 `MenuBarTidyController.syncMain` 收
+    private var hiddenPaths: Set<String> { Set(MenuBarTidyState.shared.hiddenList.map(\.id).filter { !$0.hasPrefix(MenuBarSystemItem.idPrefix) && $0 != MenuBarTidyState.ownPath }) }
     private var hiddenSystem: Set<MenuBarSystemItem> { Set(MenuBarTidyState.shared.hiddenList.compactMap { MenuBarSystemItem(id: $0.id) }) }
 
     private func allowedNow() -> [String] {

@@ -9,9 +9,13 @@ import NextStepKit
 enum ZapthenStatusItem {
     @MainActor static func make(_ name: String) -> NSStatusItem {
         let pin = ToolPluginStore().isEnabled(.menuBarTidy)
-        if pin { MenuBarTidy.seedPosition(name) }
+        if pin {
+            MenuBarTidy.restoreMainPosition()
+            MenuBarTidy.seedPosition(name)
+        }
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         if pin { item.autosaveName = name }
+        item.isVisible = true      // 上次收着时退出，系统会记住「不可见」；启动一律先显示，收起时再藏
         return item
     }
 }
@@ -53,6 +57,24 @@ final class MenuBarTidyController: NSObject {
     private static let arrangeLimit = 180
     /// 主图标（AppDelegate 建好后给）：打开收纳时把它移到细线右边
     var mainItem: () -> NSStatusItem? = { nil }
+
+    /// 0.71.2：用户把 Zapthen 自己的图标放进「收起时藏起」时，收起就把主图标拿掉，只留 «；其余任何情况都显示。
+    /// 前提是 « 在菜单栏上（`native.isActive`），否则没有地方点回来
+    private func syncMain() {
+        guard let main = mainItem() else { return }
+        let visible = !(isCollapsed && native?.isActive == true && MenuBarTidyState.shared.hidesOwnIcon)
+        guard main.isVisible != visible else { return }
+        // 系统在项消失时会清掉它的位置记录：先记下再写回，放出后还在用户原来摆的地方
+        let key = MenuBarTidy.positionKey(main.autosaveName ?? MenuBarTidy.mainName)
+        let position = UserDefaults.standard.object(forKey: key)
+        if visible { MenuBarTidy.restoreMainPosition() }      // 收着重启后记录会被系统再清一次，放出前补上
+        main.isVisible = visible
+        if !visible, let position {
+            UserDefaults.standard.set(position, forKey: key)
+            UserDefaults.standard.set(position, forKey: MenuBarTidy.mainPositionKey)      // 收着时退出，系统还会再清一次：另存一份给下次启动用
+        }
+        Log.info("menubar", "自己的图标=\(visible ? "显示" : "收起")")
+    }
 
     private(set) var isCollapsed = false { didSet { report() } }
     /// 设置页按了「调整图标」：图标全放出来，自动收起暂停，点「完成」或 3 分钟后结束
@@ -174,7 +196,10 @@ final class MenuBarTidyController: NSObject {
         }
     }
 
-    private func report() { MenuBarTidyState.shared.report(collapsed: isCollapsed, arranging: isArranging) }
+    private func report() {
+        MenuBarTidyState.shared.report(collapsed: isCollapsed, arranging: isArranging)
+        syncMain()
+    }
 
     private func overflowOpened(_ window: NSWindow?) {
         // 填充段进出隐藏区（右边图标增减、前台菜单变长变短）：马上重看该用哪个 «，不等 30 秒复查

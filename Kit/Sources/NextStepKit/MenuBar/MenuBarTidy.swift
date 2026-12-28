@@ -65,6 +65,13 @@ public enum MenuBarTidy {
         if defaults.object(forKey: key) == nil { defaults.set(defaultPosition(name), forKey: key) }
     }
 
+    /// 主图标收着时退出，系统会清掉它的位置记录；收起时另存的那份在下次启动时补回去，用户自己摆的位置不丢
+    public static let mainPositionKey = "menuBarTidyMainPosition"
+    public static func restoreMainPosition(_ d: UserDefaults = .standard) {
+        let key = positionKey(mainName)
+        if d.object(forKey: key) == nil, let saved = d.object(forKey: mainPositionKey) { d.set(saved, forKey: key) }
+    }
+
     public static func autoSeconds(defaults: UserDefaults = .standard) -> Int {
         guard defaults.object(forKey: autoSecondsKey) != nil else { return defaultAutoSeconds }
         return max(0, defaults.integer(forKey: autoSecondsKey))

@@ -302,6 +302,39 @@ final class MenuBarTidyTests: XCTestCase {
         XCTAssertFalse(moverCalled.value, "模拟拖动在 macOS 27.2 上不起作用，名单制不再尝试")
     }
 
+    @MainActor func testOwnIconCanBeHiddenInListModeOnly() {
+        let suite = UserDefaults(suiteName: "zapthen.tidy.own.\(UUID().uuidString)")!
+        suite.set(true, forKey: MenuBarTidyState.systemDefaultKey)
+        let own = MenuBarIcon(id: MenuBarTidyState.ownPath, name: "Zapthen", x: 10)
+        let state = MenuBarTidyState(defaults: suite, icons: MenuBarIconList(shown: [own]), reader: { ([], nil, true) }, mover: { _, _ in .moved })
+        XCTAssertFalse(state.canMove(own), "旧做法里固定在细线右边")
+        state.move(id: own.id, toHidden: true)
+        XCTAssertFalse(state.hidesOwnIcon)
+        var changes = 0
+        state.useList { changes += 1 }
+        XCTAssertTrue(state.canMove(own))
+        state.move(id: own.id, toHidden: true)
+        XCTAssertTrue(state.hidesOwnIcon)
+        XCTAssertEqual(state.icons.hidden.map(\.id), [own.id])
+        state.move(id: own.id, toHidden: false)
+        XCTAssertFalse(state.hidesOwnIcon)
+        XCTAssertEqual(state.icons.shown.map(\.id), [own.id])
+        XCTAssertEqual(changes, 2)
+    }
+
+    func testMainPositionSurvivesQuitWhileHidden() {
+        let d = UserDefaults(suiteName: "zapthen.tidy.pos.\(UUID().uuidString)")!
+        let key = MenuBarTidy.positionKey(MenuBarTidy.mainName)
+        MenuBarTidy.restoreMainPosition(d)
+        XCTAssertNil(d.object(forKey: key))
+        d.set(333.0, forKey: MenuBarTidy.mainPositionKey)
+        MenuBarTidy.restoreMainPosition(d)
+        XCTAssertEqual(d.double(forKey: key), 333)
+        d.set(50.0, forKey: key)
+        MenuBarTidy.restoreMainPosition(d)
+        XCTAssertEqual(d.double(forKey: key), 50, "系统还记着时以系统的为准")
+    }
+
     @MainActor func testKeyboardRelabelMigratesToInputMenuOnce() {
         let suite = UserDefaults(suiteName: "zapthen.tidy.list.\(UUID().uuidString)")!
         let old = [MenuBarIcon(id: MenuBarSystemItem.keyboard.id, name: "输入法", x: 1)]

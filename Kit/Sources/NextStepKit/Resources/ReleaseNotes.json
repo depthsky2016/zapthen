@@ -1,4 +1,12 @@
 {
+ "0.71.2": {
+  "zh": [
+   "Zapthen 自己的图标也能收起来了。在「设置 → 菜单栏」里把它拖到「收起时藏起」，收起后只留一个 «，点一下就回来。需要 macOS 27 或更新版本。"
+  ],
+  "en": [
+   "You can now hide Zapthen’s own menu bar icon too. In Settings → Menu Bar, drag it into “Hidden when tidied”. Only the « stays, and one click brings everything back. Requires macOS 27 or later."
+  ]
+ },
  "0.71.1": {
   "zh": [
    "菜单栏下拉里的「防休眠」直接列出时长，点一下就开，再点一次关掉，开着时能看到还剩多久。先在「设置 → 小工具」里加载「防休眠」。"

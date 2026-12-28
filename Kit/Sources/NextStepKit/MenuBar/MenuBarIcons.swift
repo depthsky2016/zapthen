@@ -190,13 +190,15 @@ public final class MenuBarTidyState: ObservableObject {
     public func toggle() { onToggle() }
     public func arrange(_ on: Bool) { onArrange(on) }
 
-    /// Zapthen 自己的图标固定在细线右边，不能挪
-    public func canMove(_ icon: MenuBarIcon) -> Bool { icon.id != Self.ownPath }
-    static let ownPath = MenuBarIconSplit.outerApp(Bundle.main.bundlePath)
+    /// 0.71.2：名单制里 Zapthen 自己的图标也能收（收起后只留 «）；旧做法（细线）里它固定在细线右边，不能挪
+    public func canMove(_ icon: MenuBarIcon) -> Bool { listMode || icon.id != Self.ownPath }
+    public static let ownPath = MenuBarIconSplit.outerApp(Bundle.main.bundlePath)
+    /// Zapthen 自己的图标在「收起时藏起」那组
+    public var hidesOwnIcon: Bool { listMode && remembered.contains { $0.id == Self.ownPath } }
 
     /// 设置页里把一个图标拖到另一组。图标要在菜单栏上才拖得动，收着时先放出
     public func move(id: String, toHidden: Bool) {
-        guard movingID == nil, id != Self.ownPath, (toHidden ? icons.shown : icons.hidden).contains(where: { $0.id == id }) else { return }
+        guard movingID == nil, listMode || id != Self.ownPath, (toHidden ? icons.shown : icons.hidden).contains(where: { $0.id == id }) else { return }
         if listMode {
             var hidden = remembered
             if toHidden, let icon = icons.shown.first(where: { $0.id == id }) { hidden.append(icon) } else { hidden.removeAll { $0.id == id } }
